@@ -10,12 +10,9 @@
     "seed": "node scripts/seed.js"
   },
   "dependencies": {
-    "@strapi/strapi": "5.7.0",
-    "@strapi/plugin-users-permissions": "5.7.0",
-    "@strapi/plugin-i18n": "5.7.0",
-    "@strapi/plugin-email": "5.7.0",
-    "@strapi/provider-email-nodemailer": "5.7.0",
-    "better-sqlite3": "9.4.3",
+    "@strapi/strapi": "5.58.0",
+    "@strapi/plugin-users-permissions": "5.58.0",
+    "@strapi/provider-email-nodemailer": "5.58.0",
     "pg": "8.12.0",
     "nodemailer": "6.9.14",
     "axios": "1.7.2",
@@ -23,6 +20,6 @@
     "sharp": "0.33.4"
   },
   "devDependencies": {},
-  "engines": { "node": ">=18.0.0 <=20.x.x", "npm": ">=6.0.0" },
+  "engines": { "node": ">=18.0.0 <=22.x.x", "npm": ">=6.0.0" },
   "strapi": { "uuid": "ntcpwc-cms-2024" }
 }

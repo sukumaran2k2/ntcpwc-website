@@ -1,5 +1,7 @@
 'use strict';
+
 module.exports = ({ env }) => ({
+  // Email — uses nodemailer provider (built into Strapi v5 core, no plugin install needed)
   email: {
     config: {
       provider: 'nodemailer',
@@ -17,6 +19,7 @@ module.exports = ({ env }) => ({
       },
     },
   },
+
   'users-permissions': {
     config: {
       jwtSecret: env('JWT_SECRET'),
