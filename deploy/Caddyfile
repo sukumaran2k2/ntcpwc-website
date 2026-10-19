@@ -1,0 +1,51 @@
+# Replace with your actual domain
+www.ntcpwc.iitm.ac.in {
+    reverse_proxy web:3000
+    encode gzip zstd
+
+    # Security headers
+    header {
+        Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+        X-Frame-Options SAMEORIGIN
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    }
+
+    # Cache static assets
+    @static {
+        path /_next/static/* /assets/* /favicon.ico
+    }
+    header @static Cache-Control "public, max-age=31536000, immutable"
+
+    log {
+        output file /var/log/caddy/access.log
+    }
+}
+
+# CMS admin — restrict to IIT VPN / office IPs
+cms.ntcpwc.iitm.ac.in {
+    @allowed {
+        # Add IIT Madras VPN/office IP ranges here
+        remote_ip 192.168.0.0/16 10.0.0.0/8
+    }
+
+    handle @allowed {
+        reverse_proxy cms:1337
+    }
+
+    handle {
+        respond "Access restricted" 403
+    }
+
+    encode gzip
+
+    log {
+        output file /var/log/caddy/cms-access.log
+    }
+}
+
+# Redirect bare domain to www
+ntcpwc.iitm.ac.in {
+    redir https://www.ntcpwc.iitm.ac.in{uri} permanent
+}

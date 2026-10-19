@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_shared_spec_items",
+  "info": { "displayName": "Spec Item", "icon": "list" },
+  "options": {},
+  "attributes": {
+    "label": { "type": "string", "required": true, "maxLength": 200 },
+    "value": { "type": "string", "required": true, "maxLength": 500 }
+  }
+}

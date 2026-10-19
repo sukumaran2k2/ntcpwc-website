@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "trainings",
+  "info": { "singularName": "training", "pluralName": "trainings", "displayName": "Training" },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "title": { "type": "string", "required": true, "maxLength": 300 },
+    "slug": { "type": "uid", "targetField": "title", "required": true },
+    "type": {
+      "type": "enumeration",
+      "enum": ["short_course", "workshop", "certificate", "degree"],
+      "default": "short_course"
+    },
+    "eligibility": { "type": "text" },
+    "duration": { "type": "string", "maxLength": 100 },
+    "fee": { "type": "decimal" },
+    "startDate": { "type": "date" },
+    "endDate": { "type": "date" },
+    "registrationOpen": { "type": "boolean", "default": false },
+    "registrationDeadline": { "type": "date" },
+    "summary": { "type": "text", "maxLength": 500 },
+    "body": { "type": "richtext" },
+    "brochure": { "type": "media", "multiple": false, "allowedTypes": ["files"] },
+    "coverImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "reviewStatus": {
+      "type": "enumeration",
+      "enum": ["draft", "pending_review", "approved", "rejected"],
+      "default": "draft"
+    },
+    "reviewNote": { "type": "text" },
+    "seo": { "type": "component", "repeatable": false, "component": "shared.seo" }
+  }
+}

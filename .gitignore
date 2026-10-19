@@ -24,3 +24,28 @@ dist-ssr
 *.sw?
 
 package-lock.json
+
+# CMS
+cms/node_modules/
+cms/.tmp/
+cms/build/
+cms/.cache/
+cms/exports/
+cms/.env
+cms/public/uploads/*
+!cms/public/uploads/.gitkeep
+
+# Web (Next.js)
+web/node_modules/
+web/.next/
+web/out/
+web/.env.local
+web/.env*.local
+
+# Deploy
+deploy/.env
+deploy/scripts/*.log
+
+# Secrets
+*.pem
+*.key

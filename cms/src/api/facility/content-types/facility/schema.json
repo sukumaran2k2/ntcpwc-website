@@ -1,0 +1,27 @@
+{
+  "kind": "collectionType",
+  "collectionName": "facilities",
+  "info": { "singularName": "facility", "pluralName": "facilities", "displayName": "Facility" },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "name": { "type": "string", "required": true, "maxLength": 200 },
+    "slug": { "type": "uid", "targetField": "name", "required": true },
+    "category": { "type": "string", "maxLength": 100 },
+    "summary": { "type": "text", "maxLength": 500 },
+    "body": { "type": "richtext" },
+    "coverImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "images": { "type": "media", "multiple": true, "allowedTypes": ["images"] },
+    "specs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.spec-item"
+    },
+    "reviewStatus": {
+      "type": "enumeration",
+      "enum": ["draft", "pending_review", "approved", "rejected"],
+      "default": "draft"
+    },
+    "reviewNote": { "type": "text" },
+    "seo": { "type": "component", "repeatable": false, "component": "shared.seo" }
+  }
+}

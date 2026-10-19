@@ -1,0 +1,21 @@
+{
+  "kind": "collectionType",
+  "collectionName": "gallery_albums",
+  "info": { "singularName": "gallery-album", "pluralName": "gallery-albums", "displayName": "Gallery Album" },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "title": { "type": "string", "required": true, "maxLength": 200 },
+    "slug": { "type": "uid", "targetField": "title", "required": true },
+    "date": { "type": "date" },
+    "category": { "type": "string", "maxLength": 100 },
+    "description": { "type": "text", "maxLength": 500 },
+    "coverImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "images": { "type": "media", "multiple": true, "allowedTypes": ["images"] },
+    "reviewStatus": {
+      "type": "enumeration",
+      "enum": ["draft", "pending_review", "approved", "rejected"],
+      "default": "draft"
+    },
+    "reviewNote": { "type": "text" }
+  }
+}

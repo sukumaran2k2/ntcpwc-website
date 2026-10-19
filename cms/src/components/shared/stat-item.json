@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_shared_stat_items",
+  "info": { "displayName": "Stat Item", "icon": "chart-bar" },
+  "options": {},
+  "attributes": {
+    "label": { "type": "string", "required": true, "maxLength": 100 },
+    "value": { "type": "string", "required": true, "maxLength": 100 },
+    "icon": { "type": "string", "maxLength": 50 }
+  }
+}

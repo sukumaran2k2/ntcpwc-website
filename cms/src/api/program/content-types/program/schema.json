@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "programs",
+  "info": { "singularName": "program", "pluralName": "programs", "displayName": "Program" },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "title": { "type": "string", "required": true, "maxLength": 300 },
+    "slug": { "type": "uid", "targetField": "title", "required": true },
+    "level": {
+      "type": "enumeration",
+      "enum": ["undergraduate", "postgraduate", "doctoral", "professional"],
+      "default": "postgraduate"
+    },
+    "duration": { "type": "string", "maxLength": 100 },
+    "eligibility": { "type": "text" },
+    "seats": { "type": "integer" },
+    "summary": { "type": "text", "maxLength": 500 },
+    "body": { "type": "richtext" },
+    "brochure": { "type": "media", "multiple": false, "allowedTypes": ["files"] },
+    "coverImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "reviewStatus": {
+      "type": "enumeration",
+      "enum": ["draft", "pending_review", "approved", "rejected"],
+      "default": "draft"
+    },
+    "reviewNote": { "type": "text" },
+    "seo": { "type": "component", "repeatable": false, "component": "shared.seo" }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "collectionType",
+  "collectionName": "news_items",
+  "info": { "singularName": "news", "pluralName": "news-items", "displayName": "News" },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "title": { "type": "string", "required": true, "maxLength": 300 },
+    "slug": { "type": "uid", "targetField": "title", "required": true },
+    "category": {
+      "type": "enumeration",
+      "enum": ["news", "press_release", "event", "achievement", "announcement"],
+      "default": "news"
+    },
+    "date": { "type": "date", "required": true },
+    "summary": { "type": "text", "maxLength": 500 },
+    "body": { "type": "richtext" },
+    "coverImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "externalLink": { "type": "string", "maxLength": 500 },
+    "reviewStatus": {
+      "type": "enumeration",
+      "enum": ["draft", "pending_review", "approved", "rejected"],
+      "default": "draft"
+    },
+    "reviewNote": { "type": "text" },
+    "seo": { "type": "component", "repeatable": false, "component": "shared.seo" }
+  }
+}

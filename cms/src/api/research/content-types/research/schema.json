@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "researches",
+  "info": { "singularName": "research", "pluralName": "researches", "displayName": "Research" },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "title": { "type": "string", "required": true, "maxLength": 300 },
+    "slug": { "type": "uid", "targetField": "title", "required": true },
+    "status": {
+      "type": "enumeration",
+      "enum": ["ongoing", "completed", "upcoming"],
+      "default": "ongoing"
+    },
+    "domain": { "type": "string", "maxLength": 100 },
+    "summary": { "type": "text", "maxLength": 600 },
+    "body": { "type": "richtext" },
+    "startYear": { "type": "integer" },
+    "endYear": { "type": "integer" },
+    "fundingAgency": { "type": "string", "maxLength": 200 },
+    "coverImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "documents": { "type": "media", "multiple": true, "allowedTypes": ["files"] },
+    "team": { "type": "relation", "relation": "manyToMany", "target": "api::person.person", "mappedBy": "research" },
+    "reviewStatus": {
+      "type": "enumeration",
+      "enum": ["draft", "pending_review", "approved", "rejected"],
+      "default": "draft"
+    },
+    "reviewNote": { "type": "text" },
+    "seo": { "type": "component", "repeatable": false, "component": "shared.seo" }
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+build/
+.tmp/
+.cache/
+.env
+*.local
+dist/
+exports/
+*.icloud
