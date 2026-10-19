@@ -1,31 +1,75 @@
 {
   "kind": "collectionType",
   "collectionName": "job_openings",
-  "info": { "singularName": "job-opening", "pluralName": "job-openings", "displayName": "Job Opening" },
-  "options": { "draftAndPublish": true },
+  "info": {
+    "singularName": "job-opening",
+    "pluralName": "job-openings",
+    "displayName": "Job Opening"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
   "attributes": {
-    "title": { "type": "string", "required": true, "maxLength": 300 },
-    "slug": { "type": "uid", "targetField": "title", "required": true },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "department": {
+      "type": "enumeration",
+      "enum": [
+        "research",
+        "technology",
+        "projects",
+        "internship"
+      ],
+      "default": "research",
+      "required": true
+    },
     "type": {
       "type": "enumeration",
-      "enum": ["permanent", "contract", "internship", "project_staff"],
-      "default": "permanent"
+      "enum": [
+        "full_time",
+        "fellowship",
+        "contract",
+        "internship"
+      ],
+      "default": "full_time",
+      "required": true
     },
-    "department": { "type": "string", "maxLength": 200 },
-    "qualification": { "type": "text" },
-    "experience": { "type": "string", "maxLength": 200 },
-    "salary": { "type": "string", "maxLength": 200 },
-    "deadline": { "type": "date" },
-    "vacancies": { "type": "integer", "default": 1 },
-    "body": { "type": "richtext" },
-    "applicationLink": { "type": "string", "maxLength": 500 },
-    "isOpen": { "type": "boolean", "default": true },
+    "location": {
+      "type": "string"
+    },
+    "postedDate": {
+      "type": "date",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "skills": {
+      "type": "text"
+    },
+    "order": {
+      "type": "integer",
+      "default": 0
+    },
     "reviewStatus": {
       "type": "enumeration",
-      "enum": ["draft", "pending_review", "approved", "rejected"],
+      "enum": [
+        "draft",
+        "pending_review",
+        "approved",
+        "rejected"
+      ],
       "default": "draft"
     },
-    "reviewNote": { "type": "text" },
-    "seo": { "type": "component", "repeatable": false, "component": "shared.seo" }
+    "reviewNote": {
+      "type": "text"
+    }
   }
 }

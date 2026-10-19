@@ -1,0 +1,276 @@
+{
+  "facilitiesData": {
+    "ship-simulator": {
+      "name": "360° Ship Simulator",
+      "tag": "Simulation",
+      "accent": "#4A9ECC",
+      "overview": "NTCPWC, IIT Madras has commissioned a large 360° projection-based Full Mission Ship Handling Simulator for conducting complex navigation feasibility studies for port development projects, including Inland Waterways. The state-of-the-art simulator is also used for R&D projects at IITM. It is among the largest simulators of its kind in the region, employing the latest marine simulation technology available worldwide. Over 30 navigational studies and more than 200 entry-level pilot training sessions have been successfully conducted using this facility.",
+      "specs": [
+        {
+          "label": "Visual System",
+          "value": "360° full-mission projection, 12-projector array"
+        },
+        {
+          "label": "Simulation Fidelity",
+          "value": "Centimetre-level accuracy with real port bathymetry"
+        },
+        {
+          "label": "Vessel Models",
+          "value": "150+ vessel types including VLCCs, container ships, tugs"
+        },
+        {
+          "label": "Scenarios",
+          "value": "25+ Indian port environments pre-loaded"
+        },
+        {
+          "label": "Motion Platform",
+          "value": "6-DOF motion platform for sea state simulation"
+        },
+        {
+          "label": "Capacity",
+          "value": "Full bridge team training — pilot + officers + VTS"
+        }
+      ],
+      "research": [
+        "Port approach optimisation for new berth designs",
+        "Tug assistance requirement studies",
+        "Navigation channel width and depth assessment",
+        "Manoeuvring studies for new vessel classes",
+        "Pilot training programme development"
+      ],
+      "photos": [
+        {
+          "src": "/assets/images/Facility/360/1.jpg",
+          "caption": "360° projection system — full bridge view"
+        },
+        {
+          "src": "/assets/images/Facility/360/2.jpg",
+          "caption": "Bridge console with navigational instruments"
+        },
+        {
+          "src": "/assets/images/Facility/360/3.jpg",
+          "caption": "Instructor station and scenario control"
+        },
+        {
+          "src": "/assets/images/Facility/360/4.jpg",
+          "caption": "Port approach simulation — Chennai Port"
+        },
+        {
+          "src": "/assets/images/Facility/360/5.jpg",
+          "caption": "Pilot training session in progress"
+        },
+        {
+          "src": "/assets/images/Facility/360/6.jpg",
+          "caption": "Night-time simulation with port lighting"
+        },
+        {
+          "src": "/assets/images/Facility/360/7.jpg",
+          "caption": "Night-time simulation with port lighting"
+        },
+        {
+          "src": "/assets/images/Facility/360/8.jpg",
+          "caption": "Night-time simulation with port lighting"
+        },
+        {
+          "src": "/assets/images/Facility/360/9.jpg",
+          "caption": "Night-time simulation with port lighting"
+        },
+        {
+          "src": "/assets/images/Facility/360/10.jpg",
+          "caption": "Night-time simulation with port lighting"
+        },
+        {
+          "src": "/assets/images/Facility/360/11.jpg",
+          "caption": "Night-time simulation with port lighting"
+        },
+        {
+          "src": "/assets/images/Facility/360/12.jpg",
+          "caption": "Night-time simulation with port lighting"
+        }
+      ],
+      "video": null
+    },
+    "wave-basin": {
+      "name": "Sedimentation & Erosion Management Test Basin",
+      "tag": "Testing & Research",
+      "accent": "#5BB8B2",
+      "overview": "The Wave Basin at NTCPWC is a large-scale physical modelling facility designed for studying sediment transport, dredging behaviour, and port siltation. It enables scaled physical reproduction of harbour and channel conditions for comprehensive testing before deployment.\n\nThe basin supports long-duration experiments to understand how sediment moves under tidal, wave and current forcing — critical for designing dredging schedules, estimating maintenance costs, and planning port expansion projects.",
+      "specs": [
+        {
+          "label": "Size",
+          "value": "65 m x 90 m x 2 m"
+        },
+        {
+          "label": "Wavemakers",
+          "value": "152 element"
+        },
+        {
+          "label": "Working Depth",
+          "value": "Up to 1 m"
+        },
+        {
+          "label": "Wave Types",
+          "value": "Regular, Random, Cnoidal, or Higher Order"
+        },
+        {
+          "label": "Wave Orientation",
+          "value": "Long-crested or Short-crested"
+        }
+      ],
+      "research": [
+        "Port siltation rate estimation and dredging optimisation",
+        "Sediment budget studies for coastal inlets",
+        "Navigation channel maintenance planning",
+        "Harbour resonance and wave penetration studies",
+        "Coastal erosion and accretion modelling"
+      ],
+      "photos": [
+        {
+          "src": "/assets/images/Facility/semteb/wb1.jpg",
+          "caption": "Sedimentation basin — full view"
+        },
+        {
+          "src": "/assets/images/Facility/semteb/wb2.jpg",
+          "caption": "Sediment transport experiment in progress"
+        },
+        {
+          "src": "/assets/images/Facility/semteb/wb3.jpg",
+          "caption": "Scaled port model setup"
+        }
+      ],
+      "video": null
+    },
+    "marine-ict-lab": {
+      "name": "Marine ICT Lab",
+      "tag": "Digital",
+      "accent": "#9B7FE8",
+      "overview": "The Marine Engineering and ICT Lab integrates a broad spectrum of coastal and marine sciences, ports, and waterway research through a multidisciplinary approach. It is equipped with a variety of instruments for environmental sensing, data collection, communication, and dissemination. The lab leverages large-scale infrastructure and geospatial technologies for monitoring and analysis of marine systems.",
+      "specs": [
+        {
+          "label": "Development Areas",
+          "value": "VTS software, Port OS, Digital Twin, AIS processing"
+        },
+        {
+          "label": "Compute Infrastructure",
+          "value": "High-performance GPU cluster for simulation & AI"
+        },
+        {
+          "label": "Sensor Integration",
+          "value": "AIS, radar, CCTV, IoT, weather sensor fusion"
+        },
+        {
+          "label": "GIS Platform",
+          "value": "Real-time hydrographic and nautical chart processing"
+        },
+        {
+          "label": "AI/ML Capability",
+          "value": "Vessel behaviour prediction, anomaly detection"
+        },
+        {
+          "label": "Testing & Research Environment",
+          "value": "Hardware-in-the-loop testing for embedded systems"
+        }
+      ],
+      "research": [
+        "Intelligent vessel traffic management algorithms",
+        "Real-time port operational dashboards",
+        "AI-based berth allocation and scheduling optimisation",
+        "Digital twin development for port infrastructure",
+        "Autonomous harbour vessel guidance systems"
+      ],
+      "photos": [
+        {
+          "src": "/assets/Wavebasin.jpg",
+          "caption": "Marine ICT Lab — development workspace"
+        },
+        {
+          "src": "/assets/Wavebasin.jpg",
+          "caption": "VTS software demonstration"
+        },
+        {
+          "src": "/assets/Wavebasin.jpg",
+          "caption": "Digital twin visualisation on display"
+        },
+        {
+          "src": "/assets/Wavebasin.jpg",
+          "caption": "Sensor integration testbed"
+        },
+        {
+          "src": "/assets/Wavebasin.jpg",
+          "caption": "AI model training infrastructure"
+        },
+        {
+          "src": "/assets/Wavebasin.jpg",
+          "caption": "AIS data processing platform"
+        }
+      ],
+      "video": null
+    },
+    "field-research-lab": {
+      "name": "Field Research Lab",
+      "tag": "Research",
+      "accent": "#E8A730",
+      "overview": "NTCPWC is equipped with a modern Field Research Laboratory (FRL) to conduct advanced field-based measurements in coastal, marine, and inland water environments. The lab focuses on mapping, water sampling, and monitoring nearshore and inland waterway characteristics. It houses a wide range of instruments for measuring waves, currents, tides, and various marine and atmospheric parameters, backed by dedicated manpower and software infrastructure.",
+      "specs": [
+        {
+          "label": "Survey Equipment",
+          "value": "Multi-beam and single-beam echo sounders, side-scan sonar"
+        },
+        {
+          "label": "Wave Monitoring",
+          "value": "Directional wave buoys, pressure transducers"
+        },
+        {
+          "label": "Current Profiling",
+          "value": "Vessel-mounted and moored ADCPs"
+        },
+        {
+          "label": "Sediment Sampling",
+          "value": "Vibrocorers, grab samplers, bed profilers"
+        },
+        {
+          "label": "Remote Sensing",
+          "value": "Drone-based coastal mapping and LiDAR surveys"
+        },
+        {
+          "label": "Data Telemetry",
+          "value": "Real-time IoT sensor networks at port locations"
+        }
+      ],
+      "research": [
+        "Long-term coastal erosion and shoreline change monitoring",
+        "Port approach channel bathymetric surveys",
+        "Wave climate characterisation for port design",
+        "Sediment transport pathway mapping",
+        "Real-time weather and oceanographic data networks"
+      ],
+      "photos": [
+        {
+          "src": "/assets/Wavebasin.jpg",
+          "caption": "Field survey vessel at work"
+        },
+        {
+          "src": "/assets/Wavebasin.jpg",
+          "caption": "Wave buoy deployment"
+        },
+        {
+          "src": "/assets/Wavebasin.jpg",
+          "caption": "Coastal LiDAR survey by drone"
+        },
+        {
+          "src": "/assets/Wavebasin.jpg",
+          "caption": "Sediment core sampling"
+        },
+        {
+          "src": "/assets/Wavebasin.jpg",
+          "caption": "Multi-beam survey data visualisation"
+        },
+        {
+          "src": "/assets/Wavebasin.jpg",
+          "caption": "Real-time sensor telemetry station"
+        }
+      ],
+      "video": null
+    }
+  }
+}

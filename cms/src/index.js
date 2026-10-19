@@ -1,23 +1,26 @@
 'use strict';
 
+const REVIEWABLE = [
+  'api::service.service',
+  'api::research.research',
+  'api::facility.facility',
+  'api::training.training',
+  'api::program.program',
+  'api::news.news',
+  'api::gallery-album.gallery-album',
+  'api::job-opening.job-opening',
+  'api::person.person',
+  'api::product.product',
+];
+
+// Everything the public website reads through the REST API.
+const PUBLIC_READ = [...REVIEWABLE, 'api::home-page.home-page', 'api::gallery-page.gallery-page'];
+
 module.exports = {
-  register({ strapi }) {},
+  register() {},
 
   async bootstrap({ strapi }) {
-    const reviewableTypes = [
-      'api::service.service',
-      'api::research.research',
-      'api::facility.facility',
-      'api::training.training',
-      'api::program.program',
-      'api::news.news',
-      'api::gallery-album.gallery-album',
-      'api::job-opening.job-opening',
-      'api::person.person',
-      'api::product.product',
-    ];
-
-    reviewableTypes.forEach((uid) => {
+    REVIEWABLE.forEach((uid) => {
       strapi.db.lifecycles.subscribe({
         models: [uid],
         async afterCreate(event) {
@@ -31,8 +34,55 @@ module.exports = {
         },
       });
     });
+
+    await grantPublicRead(strapi);
+    await ensureRevalidateWebhook(strapi);
   },
 };
+
+// The website fetches without credentials, so the Public role needs read access to published content.
+async function grantPublicRead(strapi) {
+  const role = await strapi.db
+    .query('plugin::users-permissions.role')
+    .findOne({ where: { type: 'public' } });
+  if (!role) return;
+
+  const actions = PUBLIC_READ.flatMap((uid) =>
+    strapi.contentType(uid).kind === 'singleType' ? [`${uid}.find`] : [`${uid}.find`, `${uid}.findOne`]
+  );
+  const permissions = strapi.db.query('plugin::users-permissions.permission');
+  const existing = await permissions.findMany({
+    where: { role: { id: role.id }, action: { $in: actions } },
+  });
+  const granted = new Set(existing.map((p) => p.action));
+  for (const action of actions) {
+    if (!granted.has(action)) await permissions.create({ data: { action, role: role.id } });
+  }
+}
+
+// Tells the website to refresh affected pages as soon as an editor publishes (web/app/api/revalidate).
+async function ensureRevalidateWebhook(strapi) {
+  const url = process.env.WEBSITE_REVALIDATE_URL;
+  const secret = process.env.STRAPI_REVALIDATE_SECRET;
+  if (!url || !secret) return;
+
+  const store = strapi.get('webhookStore');
+  const runner = strapi.get('webhookRunner');
+  const data = {
+    name: 'Website revalidation',
+    url,
+    headers: { 'x-revalidate-secret': secret },
+    events: ['entry.create', 'entry.update', 'entry.delete', 'entry.publish', 'entry.unpublish'],
+    isEnabled: true,
+  };
+
+  const existing = (await store.findWebhooks()).find((w) => w.name === data.name);
+  if (!existing) {
+    runner.add(await store.createWebhook(data));
+  } else if (existing.url !== url || existing.headers?.['x-revalidate-secret'] !== secret) {
+    runner.update(await store.updateWebhook(existing.id, data));
+  }
+}
 
 async function notifyReviewers(strapi, entry, uid, action) {
   const reviewerEmails = (process.env.REVIEWER_EMAILS || '')
@@ -43,11 +93,10 @@ async function notifyReviewers(strapi, entry, uid, action) {
   if (!reviewerEmails.length) return;
 
   const typeName = uid.split('.').pop();
-  const adminUrl = `${process.env.STRAPI_ADMIN_URL || 'http://localhost:1337'}/admin/content-manager/collection-types/${uid}/${entry.id}`;
+  const adminUrl = `${process.env.STRAPI_ADMIN_URL || 'http://localhost:1337'}/admin/content-manager/collection-types/${uid}/${entry.documentId || entry.id}`;
   const entryTitle = entry.title || entry.name || `#${entry.id}`;
 
   try {
-    // Strapi v5: email service via plugin
     await strapi.plugin('email').service('email').send({
       to: reviewerEmails,
       subject: `[NTCPWC CMS] Review needed: ${typeName} "${entryTitle}" ${action}`,

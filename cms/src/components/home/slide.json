@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_home_slides",
+  "info": {
+    "displayName": "Hero Slide",
+    "icon": "landscape"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "ctaLabel": {
+      "type": "string"
+    },
+    "link": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "accent": {
+      "type": "string",
+      "regex": "^#[0-9A-Fa-f]{6}$",
+      "maxLength": 7
+    }
+  }
+}

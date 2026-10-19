@@ -1,15 +1,44 @@
 {
   "kind": "singleType",
   "collectionName": "home_page",
-  "info": { "singularName": "home-page", "pluralName": "home-pages", "displayName": "Home Page" },
-  "options": { "draftAndPublish": true },
+  "info": {
+    "singularName": "home-page",
+    "pluralName": "home-pages",
+    "displayName": "Home Page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
   "attributes": {
-    "heroTitle": { "type": "string", "maxLength": 200 },
-    "heroSubtitle": { "type": "text" },
-    "heroImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
-    "stats": { "type": "component", "repeatable": true, "component": "shared.stat-item" },
-    "announcementBanner": { "type": "string", "maxLength": 500 },
-    "announcementActive": { "type": "boolean", "default": false },
-    "seo": { "type": "component", "repeatable": false, "component": "shared.seo" }
+    "slides": {
+      "type": "component",
+      "repeatable": true,
+      "component": "home.slide"
+    },
+    "features": {
+      "type": "component",
+      "repeatable": true,
+      "component": "home.feature"
+    },
+    "facilityTiles": {
+      "type": "component",
+      "repeatable": true,
+      "component": "home.facility-tile"
+    },
+    "clients": {
+      "type": "component",
+      "repeatable": true,
+      "component": "home.client"
+    },
+    "faqs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "home.faq"
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
   }
 }

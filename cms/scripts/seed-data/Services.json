@@ -1,0 +1,36 @@
+{
+  "services": [
+    {
+      "id": "design-engineering",
+      "name": "Preparation of Detailed Project Report (DPR)",
+      "tag": "Engineering",
+      "tagline": "End-to-end design solutions for ports, jetties and coastal infrastructure.",
+      "cover": "/assets/images/services/DPR.jpg",
+      "accent": "#4A9ECC"
+    },
+    {
+      "id": "project-management",
+      "name": "Floating Jetties",
+      "tag": "Consultancy",
+      "tagline": "Expert advisory and management for successful project execution.",
+      "cover": "/assets/images/services/Floating Jetty.png",
+      "accent": "#5BB8B2"
+    },
+    {
+      "id": "condition-assessment",
+      "name": "Project Management Consultancy",
+      "tag": "Assessment",
+      "tagline": "Scientific evaluation of port and coastal structure integrity.",
+      "cover": "/assets/images/services/ConditionAssesment.png",
+      "accent": "#9B7FE8"
+    },
+    {
+      "id": "project-managements",
+      "name": "Project Management Consultancy",
+      "tag": "Assessment",
+      "tagline": "Scientific evaluation of port and coastal structure integrity.",
+      "cover": "/assets/images/services/ConditionAssesment.png",
+      "accent": "#9B7FE8"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "facilitiesItems": [
+    {
+      "img": "/assets/images/Facility/360/1.jpg",
+      "title": "360° Full Bridge Ship Simulator",
+      "sub": "Simulation",
+      "href": "/facilities/ship-simulator"
+    },
+    {
+      "img": "/assets/images/Facility/semteb/Semateb.jpg",
+      "title": "Sedimentation & Erosion Management Test Basin",
+      "sub": "Testing",
+      "href": "/facilities/wave-basin"
+    },
+    {
+      "img": "/assets/images/Facility/ict.png",
+      "title": "Marine Engineering and ICT Laboratory",
+      "sub": "Digital",
+      "href": "/facilities/marine-ict-lab"
+    },
+    {
+      "img": "/assets/images/Facility/frl.png",
+      "title": "Field Research Laboratory",
+      "sub": "Research",
+      "href": "/facilities/field-research-lab"
+    }
+  ],
+  "productsItems": [
+    {
+      "title": "Hydrometerology",
+      "img": "/assets/images/product/hydrometerology/Picture1.png",
+      "href": "/products/hydrometerology"
+    },
+    {
+      "title": "Survey Vessel",
+      "img": "/assets/images/product/USV-01-ASB/usv.jpg",
+      "href": "/products/survey-vessel"
+    },
+    {
+      "title": "Dredging System",
+      "img": "/assets/images/product/online-dredging/2.png",
+      "href": "/products/dredging-system"
+    },
+    {
+      "title": "Sagarmanthan",
+      "img": "/assets/images/product/sagarmanthan/sagar_1.png",
+      "href": "/products/sagarmanthan"
+    },
+    {
+      "title": "Smart Docking",
+      "img": "/assets/images/product/smart-docking/Picture2.png",
+      "href": "/products/smart-docking"
+    },
+    {
+      "title": "Keel Clearance",
+      "img": "/assets/images/product/keel-clearance/Picture2.png",
+      "href": "/products/keel-clearance"
+    },
+    {
+      "title": "JIT Vessel",
+      "img": "/assets/images/product/jit/Picture1.png",
+      "href": "/products/jit-vessel"
+    },
+    {
+      "title": "Indigenous VTS",
+      "img": "/assets/images/product/vessel-traffic/IVTS.jpeg",
+      "href": "/products/indigeneous-vts"
+    },
+    {
+      "title": "3D - VTMS",
+      "img": "/assets/images/product/3D-VTMS/Picture1.png",
+      "href": "/products/3d-vtms"
+    },
+    {
+      "title": "Command Center",
+      "img": "/assets/images/product/control-center/Picture1.png",
+      "href": "/products/command-center"
+    },
+    {
+      "title": "Digital Twin",
+      "img": "/assets/images/product/digital-twin/Digital Twin_1.gif",
+      "href": "/products/digital-twin"
+    },
+    {
+      "title": "Vessel Tracker",
+      "img": "/assets/images/product/vessel-tracker/Picture3.png",
+      "href": "/products/vessel-tracker"
+    },
+    {
+      "title": "Smart Port OS",
+      "img": "/assets/images/product/smart-port/Vessel Tracker.jpg",
+      "href": "/products/smart-port-os"
+    },
+    {
+      "title": "Marina AI",
+      "img": "/assets/images/product/marina-ai/MarinaAi.png",
+      "href": "/products/marina-ai"
+    }
+  ],
+  "moreItems": [
+    {
+      "label": "Training & Education",
+      "href": "/training"
+    },
+    {
+      "label": "People",
+      "href": "/people"
+    },
+    {
+      "label": "Gallery",
+      "href": "/gallery"
+    },
+    {
+      "label": "Media",
+      "href": "/media"
+    },
+    {
+      "label": "Programs",
+      "href": "/programs"
+    },
+    {
+      "label": "Careers",
+      "href": "/careers"
+    }
+  ]
+}

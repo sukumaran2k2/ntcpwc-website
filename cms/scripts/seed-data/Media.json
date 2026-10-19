@@ -1,0 +1,167 @@
+{
+  "articles": [
+    {
+      "id": 1,
+      "category": "Press Coverage",
+      "source": "The Hindu",
+      "sourceLogo": null,
+      "date": "2025-09-12",
+      "title": "Secretary, MoPSW Reviews performance,Inaugurates Projects at Chennai Port Authority",
+      "excerpt": "NTCPWC has developed a fully indigenous VTS system now deployed across three major Indian ports, reducing vessel wait times by up to 40%.",
+      "image": "/assets/images/PressRelease/MoPSW.jpg",
+      "featured": true,
+      "href": "/assets/pdf/Press Release/Press Release_Press Information Bureau.pdf"
+    },
+    {
+      "id": 2,
+      "category": "Press Release",
+      "source": "NTCPWC",
+      "sourceLogo": null,
+      "date": "2025-11-26",
+      "title": "IIT-Madras develops and deploys India’s first indigenous Vessel Traffic Management System for ports",
+      "excerpt": "The Sagarmanthan platform integrates real-time hydrographic data, vessel scheduling and berth management in a single unified interface.",
+      "image": "/assets/images/PressRelease/vesselTrafficManagement.png",
+      "featured": false,
+      "href": "https://www.thehindubusinessline.com/economy/logistics/iit-madras-develops-and-deploys-indias-first-indigenous-vessel-traffic-management-system-for-ports/article70325756.ece"
+    },
+    {
+      "id": 3,
+      "category": "Press Coverage",
+      "source": "Times of India",
+      "sourceLogo": null,
+      "date": "2025-11-27",
+      "title": "IIT-M develops, deploys indigenous vessel traffic management system",
+      "excerpt": "The world-class simulator facility replicates real port conditions with centimetre-level accuracy, training over 200 pilots annually.",
+      "image": "/assets/images/PressRelease/vesselTrafficManagement1.png",
+      "featured": false,
+      "href": "https://www.newindianexpress.com/amp/story/states/tamil-nadu/2025/Nov/27/iit-m-develops-deploys-indigenous-vessel-traffic-management-system"
+    },
+    {
+      "id": 4,
+      "category": "Award",
+      "source": "Ministry of Ports",
+      "sourceLogo": null,
+      "date": "2025-11-27",
+      "title": "IIT-M develops and deploys vessel management system for ports",
+      "excerpt": "Recognised at the National Maritime Day ceremony for outstanding contribution to smart port infrastructure and indigenous technology.",
+      "image": "/assets/images/PressRelease/vesselTrafficManagement2.png",
+      "featured": false,
+      "href": "https://www.thehindu.com/news/national/tamil-nadu/iit-m-develops-and-deploys-vessel-management-system-for-ports/article70327230.ece/amp/"
+    },
+    {
+      "id": 5,
+      "category": "Press Coverage",
+      "source": "Doordarshan",
+      "sourceLogo": null,
+      "date": "2024-12-18",
+      "title": "Mormugao Port Authority Hosts Grand ‘Roadshow’ Event Ahead of ‘India Maritime Week 2025",
+      "excerpt": "A 12-minute prime-time feature covering the wave basin, digital twin research, and the Keel Clearance system deployed at Paradip Port.",
+      "image": "/assets/images/PressRelease/roadShow.jpg",
+      "featured": false,
+      "href": "/assets/pdf/Press Release/Press Release_Press Information Bureau.pdf"
+    },
+    {
+      "id": 6,
+      "category": "Press Coverage",
+      "source": "Economic Times",
+      "sourceLogo": null,
+      "date": "2025-08-12",
+      "title": "Fast-track funds for ferry service to Lanka",
+      "excerpt": "NTCPWC's decade of research into autonomous harbour systems and hydrodynamic modelling is now influencing national port policy.",
+      "image": "/assets/images/PressRelease/fastTrackFunds.png",
+      "featured": false,
+      "href": "https://www.newindianexpress.com/states/tamil-nadu/2025/Aug/12/fast-track-funds-for-ferry-service-to-lanka-minister-ev-velu"
+    },
+    {
+      "id": 7,
+      "category": "Press Release",
+      "source": "NTCPWC",
+      "sourceLogo": null,
+      "date": "2025-10-25",
+      "title": "MoPSW Launches MAR-a-THON 2025 at IIT Madras to Foster Maritime Innovation",
+      "excerpt": "The agreement covers joint development of an AI-assisted smart docking system aimed at eliminating manual berthing errors.",
+      "image": "/assets/images/PressRelease/marathon.jpg",
+      "featured": false,
+      "href": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2160758&reg=3&lang=2"
+    },
+    {
+      "id": 8,
+      "category": "Press Coverage",
+      "source": "Mint",
+      "sourceLogo": null,
+      "date": "2025-07-21",
+      "title": "CSL Hosts First Edition of USHUS SANGAMAM Showcasing Startup Innovations",
+      "excerpt": "The centre's 3D-VTMS and digital twin platform is being evaluated for adoption at six major ports under Sagarmala.",
+      "image": "/assets/images/PressRelease/ushusSangam.png",
+      "featured": false,
+      "href": "/assets/pdf/Press Release/Press Release_ CSL NTCPWC IITM- July 21,2025-2.pdf"
+    },
+    {
+      "id": 9,
+      "category": "Award",
+      "source": "IIT Madras",
+      "sourceLogo": null,
+      "date": "2025-03-5",
+      "title": "Kolkata Port launches night navigation on River Hooghly,significant increase in trade expected",
+      "excerpt": "The JIT Vessel Arrival system was recognised as the most impactful port efficiency innovation among 120 competing entries.",
+      "image": "/assets/images/PressRelease/nightNavigation.png",
+      "featured": false,
+      "href": "/assets/pdf/Press Release/8. Kolkata Port launches night navigation on River Hooghly, significant increase in trade expected _ Kolkata News - The Indian Express.pdf"
+    },
+    {
+      "id": 10,
+      "category": "Press Coverage",
+      "source": "NDTV",
+      "sourceLogo": null,
+      "date": "2025-01-07",
+      "title": "Vizhinjam port to use radar-based technology & AI",
+      "excerpt": "Reporter Priya Menon gets exclusive access to the wave basin and ship simulator — facilities that benchmark with global leaders.",
+      "image": "/assets/images/PressRelease/radarBasedAI.png",
+      "featured": false,
+      "href": "/assets/pdf/Press Release/7. Vizhinjam Port_ Vizhinjam Port Implements AI and Radar Technology for Efficient Container Management _ Thiruvananthapuram News - Times of India.pdf"
+    },
+    {
+      "id": 11,
+      "category": "Press Coverage",
+      "source": "Business Standard",
+      "sourceLogo": null,
+      "date": "2025-01-7",
+      "title": "IWAI takes key decisions for advancing Inland Water Transport in its 197th Board Meeting",
+      "excerpt": "Deployed at three ports, the under-keel clearance management system has prevented grounding incidents and improved cargo throughput.",
+      "image": "/assets/images/PressRelease/inlandWaterTransport.png",
+      "featured": false,
+      "href": "/assets/pdf/Press Release/10. Press Release_Press Information Bureau_IWT borad meeting.pdf"
+    }
+  ],
+  "CATEGORIES": [
+    "All",
+    "Press Coverage",
+    "Press Release",
+    "Video",
+    "Award"
+  ],
+  "YEARS": [
+    "All",
+    "2025",
+    "2024",
+    "2023"
+  ],
+  "categoryColors": {
+    "Press Coverage": {
+      "bg": "#e8f0fe",
+      "text": "#1a3762"
+    },
+    "Press Release": {
+      "bg": "#e6f4ea",
+      "text": "#1e6b3c"
+    },
+    "Video": {
+      "bg": "#fce8e6",
+      "text": "#8b1a1a"
+    },
+    "Award": {
+      "bg": "#fef7e0",
+      "text": "#7d5c00"
+    }
+  }
+}

@@ -1,0 +1,695 @@
+{
+  "people1": [
+    {
+      "name": "Dr. K.Murali",
+      "role": "Professor"
+    },
+    {
+      "name": "Dr. S.A.Sannasiraj",
+      "role": "Professor"
+    },
+    {
+      "name": "Dr. V.Sriram",
+      "role": "Professor"
+    },
+    {
+      "name": "Dr. D Kumaran Raju",
+      "role": "Principal Project Scientist"
+    },
+    {
+      "name": "Srinivasakannan R",
+      "role": "Senior Project Advisor"
+    },
+    {
+      "name": "Dr. Sri Ganesh J",
+      "role": "Principal Project Scientist"
+    }
+  ],
+  "people": [
+    {
+      "name": "Dr. K.MURALI",
+      "role": "Professor"
+    },
+    {
+      "name": "Dr. S.A.SANNASIRAJ",
+      "role": "Professor"
+    },
+    {
+      "name": "Dr. V.SRIRAM",
+      "role": "Professor"
+    },
+    {
+      "name": "Dr. D KUMARAN RAJU",
+      "role": "Principal Project Scientist"
+    },
+    {
+      "name": "SRINIVASAKANNAN R",
+      "role": "Senior Project Advisor"
+    },
+    {
+      "name": "JEGANATH J B",
+      "role": "Project Advisor"
+    },
+    {
+      "name": "Dr. SRI GANESH J",
+      "role": "Principal Project Scientist"
+    },
+    {
+      "name": "MAHESHVARAN V",
+      "role": "Principal Project Officer"
+    },
+    {
+      "name": "MUTHUKUMAR M J",
+      "role": "Principal Project Officer"
+    },
+    {
+      "name": "CHANDRASEKAR JAYARAJ J",
+      "role": "Principal Project Officer"
+    },
+    {
+      "name": "K ARUN KUMAR",
+      "role": "Project Advisor"
+    },
+    {
+      "name": "RAJEEV KUMAR TIPNIS",
+      "role": "Project Advisor"
+    },
+    {
+      "name": "RANJITH KUMAR S",
+      "role": "Senior Project Officer"
+    },
+    {
+      "name": "PATIL PARTHASARATHI",
+      "role": "Senior Project Officer"
+    },
+    {
+      "name": "VINAYKUMAR VARMA K",
+      "role": "Senior Project Officer"
+    },
+    {
+      "name": "THIRUGNANAM R",
+      "role": "Senior Project Officer"
+    },
+    {
+      "name": "VARADHARAJULU V",
+      "role": "Project Manager"
+    },
+    {
+      "name": "APARNA M",
+      "role": "Project Officer"
+    },
+    {
+      "name": "PUSHPAVATHY A",
+      "role": "Accountant"
+    },
+    {
+      "name": "PARTHASARATHY G",
+      "role": "System Administrator"
+    },
+    {
+      "name": "AJITH SELVA VIGNESHWARAN S",
+      "role": "Senior Project Engineer"
+    },
+    {
+      "name": "R NARESH KUMAR",
+      "role": "Server Administrator"
+    },
+    {
+      "name": "PRIYA SOMASUNDARAN",
+      "role": "Senior Project Officer"
+    },
+    {
+      "name": "SUDHARSAN PRABHU",
+      "role": "Senior Software Engineer"
+    },
+    {
+      "name": "PRADHIKSHA R S",
+      "role": "Project Officer"
+    },
+    {
+      "name": "HAARIS MOHAIDEEN A",
+      "role": "Project Manager"
+    },
+    {
+      "name": "NITIN PRAVEEN SUBASH CHANDRABOSE",
+      "role": "Marine Officer"
+    },
+    {
+      "name": "ARUN S",
+      "role": "Project Officer"
+    },
+    {
+      "name": "MUTHUSARAN MUTHUKUMAR",
+      "role": "Hydrographic Surveyor"
+    },
+    {
+      "name": "SHYAM WILLIAM",
+      "role": "Senior Engineer"
+    },
+    {
+      "name": "JAYASHANKAR M",
+      "role": "Project Officer"
+    },
+    {
+      "name": "MATHAVAN MANI",
+      "role": "Project Officer"
+    },
+    {
+      "name": "SEKAR ANNAMALAI",
+      "role": "Project Officer"
+    },
+    {
+      "name": "VIVEK NARAYANAN J",
+      "role": "Senior Project Engineer"
+    },
+    {
+      "name": "KARKUVEL MUTHURAJA",
+      "role": "Senior Project Engineer"
+    },
+    {
+      "name": "MURUGAN K",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "KAVIDAS A",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "MOHAMED AKRAM N",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "FELIX JOHNSON",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "MD IRSHAD ALAM",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "CHOCKKALINGAM R",
+      "role": "Project Manager"
+    },
+    {
+      "name": "MANIKANDAN",
+      "role": "Unity Developer"
+    },
+    {
+      "name": "SELVARAJ",
+      "role": "Unity 3D Developer"
+    },
+    {
+      "name": "SELVAGANESH",
+      "role": "Unity Developer"
+    },
+    {
+      "name": "VINOBALAN RANGANATHAN",
+      "role": "Technical Artist"
+    },
+    {
+      "name": "RATHNA KUMAR RAJENDRAN",
+      "role": "Project Officer"
+    },
+    {
+      "name": "MANIKANDAN RAMAMOORTHY",
+      "role": "Project Officer"
+    },
+    {
+      "name": "G DAKSHIN RAGAV",
+      "role": "Project Officer"
+    },
+    {
+      "name": "SOPHIA M",
+      "role": "Senior Technician"
+    },
+    {
+      "name": "GURUNATHAN M",
+      "role": "Senior Engineer"
+    },
+    {
+      "name": "BOOBALAN V",
+      "role": "Senior Engineer"
+    },
+    {
+      "name": "MUTHU KRISHNAN P",
+      "role": "Senior Executive"
+    },
+    {
+      "name": "JOSHUA J",
+      "role": "Project Officer"
+    },
+    {
+      "name": "YASHWONTH H",
+      "role": "Project Associate"
+    },
+    {
+      "name": "SANGEETHA",
+      "role": "Senior Software Developer"
+    },
+    {
+      "name": "DHARANI BALAKRISHNAN",
+      "role": "Project Associate"
+    },
+    {
+      "name": "HARISH R",
+      "role": "Project Associate"
+    },
+    {
+      "name": "HEMANTH S",
+      "role": "Project Associate"
+    },
+    {
+      "name": "SUSMITHA THANKACHAN",
+      "role": "Project Officer"
+    },
+    {
+      "name": "MOHANRAJ R",
+      "role": "Senior Executive"
+    },
+    {
+      "name": "J JAYANTH",
+      "role": "Junior Executive"
+    },
+    {
+      "name": "MOHAMED SHAHARUDEEN MOHAMED RAWOOF",
+      "role": "Junior Executive"
+    },
+    {
+      "name": "SREENIVASAN J",
+      "role": "Software Analyst"
+    },
+    {
+      "name": "SAI SHRAVANI S",
+      "role": "Project Associate"
+    },
+    {
+      "name": "JAYACHANDRAN N",
+      "role": "Project Associate"
+    },
+    {
+      "name": "VENKATESH A",
+      "role": "Project Manager"
+    },
+    {
+      "name": "RANJITHKUMAR",
+      "role": "Project Associate"
+    },
+    {
+      "name": "JERSAL MANO RANJAGAN P",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "DARVIN V",
+      "role": "Junior Engineer"
+    },
+    {
+      "name": "ROWAN MATHEW B",
+      "role": "3D Artist"
+    },
+    {
+      "name": "ADHITHIYA ASHOK",
+      "role": "Project Associate"
+    },
+    {
+      "name": "AGNES RUFINA I",
+      "role": "Senior Executive"
+    },
+    {
+      "name": "PIU DAS",
+      "role": "Junior Technical Artist"
+    },
+    {
+      "name": "NANDHINI RAVI",
+      "role": "Junior Executive"
+    },
+    {
+      "name": "AMALESH TRIPATHY",
+      "role": "Senior Site Engineer"
+    },
+    {
+      "name": "MAHABUB HUSSAIN",
+      "role": "Junior Executive"
+    },
+    {
+      "name": "M KHANESHKA",
+      "role": "Junior Executive"
+    },
+    {
+      "name": "JEEVAN NITHIYANANDAM",
+      "role": "Junior Executive"
+    },
+    {
+      "name": "PETCHI MUTHU KUMAR S",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "RAMPRASATH V",
+      "role": "Project Officer"
+    },
+    {
+      "name": "MD SAJID ALI",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "ARUN M",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "SAURAV SURENDRAN",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "MANIBALAN M",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "NEEMA K",
+      "role": "Project Officer"
+    },
+    {
+      "name": "AJAY ARAVINTHAN SELVARAJ",
+      "role": "Project Officer"
+    },
+    {
+      "name": "MOHAMED REZA TAUFIQ M",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "VIJO V",
+      "role": "Project Associate"
+    },
+    {
+      "name": "PRAGADEESH C M",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "ASWANTHI",
+      "role": "Project Officer"
+    },
+    {
+      "name": "RIZWAN NIZAARAHAMED",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "PRAVIN L",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "SAKTHIVEL RAVICHANDRAN",
+      "role": "Project Officer"
+    },
+    {
+      "name": "SAKTHIVEL S",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "PRAVEEN ARUMUGAM",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "PREETHAN",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "MANOJKUMAR C",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "SENDURA VEL A",
+      "role": "Safety Officer"
+    },
+    {
+      "name": "ARUNKUMAR",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "SELVARAJIV V",
+      "role": "Project Officer"
+    },
+    {
+      "name": "MANOJKUMAR",
+      "role": "Project Associate"
+    },
+    {
+      "name": "NANDHAKUMAR M",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "HARISH P",
+      "role": "Project Associate"
+    },
+    {
+      "name": "POOVARASAN G",
+      "role": "Project Officer"
+    },
+    {
+      "name": "SUDHARCHAND C",
+      "role": "Project Officer"
+    },
+    {
+      "name": "PARTHASARATHY K",
+      "role": "Project Officer"
+    },
+    {
+      "name": "PAVITHRA M",
+      "role": "Project Officer"
+    },
+    {
+      "name": "JADAV KHUSHAL KESHAVJI",
+      "role": "Project Officer"
+    },
+    {
+      "name": "P SUBASH",
+      "role": "Junior Engineer"
+    },
+    {
+      "name": "NEVEDHAN V",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "SRINIVASAN SETHURAMAN",
+      "role": "Junior Engineer"
+    },
+    {
+      "name": "SARAN S",
+      "role": "Junior Engineer"
+    },
+    {
+      "name": "BALA BOMMA GIRIDHARAN",
+      "role": "Junior Engineer"
+    },
+    {
+      "name": "ANTO LOUDHU RICHARD",
+      "role": "Hydrographic Surveyor"
+    },
+    {
+      "name": "MAHENDRA SURESH",
+      "role": "Senior Engineer"
+    },
+    {
+      "name": "ASHOK D ALMEIDA",
+      "role": "Senior Engineer"
+    },
+    {
+      "name": "ARUP PRADHAN",
+      "role": "System Administrator"
+    },
+    {
+      "name": "BISHNUPADA CHAKRABORTY",
+      "role": "Office Assistant"
+    },
+    {
+      "name": "A. MANISHA",
+      "role": "Project Officer"
+    },
+    {
+      "name": "ADITYA KESARWANI",
+      "role": "Project Associate"
+    },
+    {
+      "name": "DURAIMURUGAN T",
+      "role": "Project Officer"
+    },
+    {
+      "name": "HARISHMARAN MANIMARAN",
+      "role": "Project Associate"
+    },
+    {
+      "name": "K VARATHARAJ",
+      "role": "Project Associate"
+    },
+    {
+      "name": "VARSHA JAYAKUMAR",
+      "role": "Project Associate"
+    },
+    {
+      "name": "SOORAJ S",
+      "role": "Project Associate"
+    },
+    {
+      "name": "PRAKASH KANNAN",
+      "role": "Project Officer"
+    },
+    {
+      "name": "AMARNATH T",
+      "role": "Project Associate"
+    },
+    {
+      "name": "MANU PRIYAM SINHA",
+      "role": "Project Associate"
+    },
+    {
+      "name": "VIGNESH RAVI",
+      "role": "Project Associate"
+    },
+    {
+      "name": "BHARATHI C",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "SUDARSUN",
+      "role": "Project Associate"
+    },
+    {
+      "name": "SASI G",
+      "role": "Project Associate"
+    },
+    {
+      "name": "AKSAYA B",
+      "role": "Project Associate"
+    },
+    {
+      "name": "VASAN G K",
+      "role": "Junior Software Developer"
+    },
+    {
+      "name": "GOKUL AMIRTHALINGAM",
+      "role": "Full Stack Developer"
+    },
+    {
+      "name": "PRAVEEN",
+      "role": "Computer Vision Engineer"
+    },
+    {
+      "name": "ABINAYA CHANDRASEKAR",
+      "role": "Project Associate"
+    },
+    {
+      "name": "SHAKTHI K",
+      "role": "Junior Software Developer"
+    },
+    {
+      "name": "THAMIZHVANAN R",
+      "role": "Office Assistant"
+    },
+    {
+      "name": "D YUVARAJ",
+      "role": "Laboratory Assistant"
+    },
+    {
+      "name": "T JOHN BRIGHT",
+      "role": "Office Assistant"
+    },
+    {
+      "name": "SENTHILKUMAR P",
+      "role": "Office Assistant"
+    },
+    {
+      "name": "MATHIVANAN K",
+      "role": "Laboratory Assistant"
+    },
+    {
+      "name": "ARULRAJ RAJAMANI",
+      "role": "Laboratory Assistant"
+    },
+    {
+      "name": "K RAMESH",
+      "role": "Office Assistant"
+    },
+    {
+      "name": "VIJAYASEKAR P",
+      "role": "Secretarial Assistant"
+    },
+    {
+      "name": "CHITHRA P",
+      "role": "Office Assistant"
+    },
+    {
+      "name": "Yogeshwaran A",
+      "role": "Project Officer"
+    },
+    {
+      "name": "Mohana Lakshmi Tk",
+      "role": "Project Manager"
+    },
+    {
+      "name": "Gopinath S K",
+      "role": "Project Engineer"
+    },
+    {
+      "name": "Akhil A S",
+      "role": "Project Associate"
+    },
+    {
+      "name": "Sneha Selvam",
+      "role": "Project Associate"
+    },
+    {
+      "name": "Malavika H",
+      "role": "Project Associate"
+    },
+    {
+      "name": "Kowshik M",
+      "role": "Project Associate"
+    },
+    {
+      "name": "Siva Jp",
+      "role": "Project Officer"
+    },
+    {
+      "name": "Amal Pradeep",
+      "role": "Surveyor"
+    }
+  ],
+  "ROLES": [
+    "All",
+    "3D Artist",
+    "Accountant",
+    "Computer Vision Engineer",
+    "Full Stack Developer",
+    "Hydrographic Surveyor",
+    "Junior Engineer",
+    "Junior Executive",
+    "Junior Software Developer",
+    "Junior Technical Artist",
+    "Laboratory Assistant",
+    "Marine Officer",
+    "Office Assistant",
+    "Principal Project Officer",
+    "Principal Project Scientist",
+    "Professor",
+    "Project Advisor",
+    "Project Associate",
+    "Project Engineer",
+    "Project Manager",
+    "Project Officer",
+    "Safety Officer",
+    "Secretarial Assistant",
+    "Senior Engineer",
+    "Senior Executive",
+    "Senior Project Advisor",
+    "Senior Project Engineer",
+    "Senior Project Officer",
+    "Senior Site Engineer",
+    "Senior Software Developer",
+    "Senior Software Engineer",
+    "Senior Technician",
+    "Server Administrator",
+    "Software Analyst",
+    "Surveyor",
+    "System Administrator",
+    "Technical Artist",
+    "Unity 3D Developer",
+    "Unity Developer"
+  ]
+}

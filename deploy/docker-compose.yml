@@ -48,6 +48,8 @@ services:
       NEXT_PUBLIC_URL: ${NEXT_PUBLIC_URL:-https://www.ntcpwc.iitm.ac.in}
       STRAPI_PREVIEW_SECRET: ${STRAPI_PREVIEW_SECRET}
       STRAPI_REVALIDATE_SECRET: ${STRAPI_REVALIDATE_SECRET}
+      # Strapi registers this webhook on startup so published changes show on the site immediately.
+      WEBSITE_REVALIDATE_URL: http://web:3000/api/revalidate
     volumes:
       - cms_uploads:/opt/app/public/uploads
     ports:
@@ -59,6 +61,8 @@ services:
     build:
       context: ../web
       dockerfile: Dockerfile
+      args:
+        STRAPI_URL: http://cms:1337
     restart: unless-stopped
     depends_on:
       - cms
@@ -67,7 +71,6 @@ services:
       STRAPI_URL: http://cms:1337
       STRAPI_API_TOKEN: ${STRAPI_API_TOKEN}
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_URL:-https://www.ntcpwc.iitm.ac.in}
-      NEXT_PUBLIC_STRAPI_URL: ${NEXT_PUBLIC_CMS_URL:-https://cms.ntcpwc.iitm.ac.in}
       REVALIDATE_SECRET: ${STRAPI_REVALIDATE_SECRET}
       DRAFT_SECRET: ${STRAPI_PREVIEW_SECRET}
     ports:

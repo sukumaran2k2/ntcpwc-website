@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_home_features",
+  "info": {
+    "displayName": "Feature",
+    "icon": "star"
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "product_development",
+        "smart_port",
+        "vessel_traffic",
+        "coastal_engineering",
+        "research_facilities",
+        "digital_twin",
+        "capacity_building"
+      ],
+      "default": "product_development"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "text"
+    }
+  }
+}

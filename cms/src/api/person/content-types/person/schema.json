@@ -1,28 +1,43 @@
 {
   "kind": "collectionType",
   "collectionName": "persons",
-  "info": { "singularName": "person", "pluralName": "persons", "displayName": "Person" },
-  "options": { "draftAndPublish": true },
+  "info": {
+    "singularName": "person",
+    "pluralName": "persons",
+    "displayName": "Person"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
   "attributes": {
-    "name": { "type": "string", "required": true, "maxLength": 200 },
-    "slug": { "type": "uid", "targetField": "name", "required": true },
-    "designation": { "type": "string", "maxLength": 200 },
-    "group": {
-      "type": "enumeration",
-      "enum": ["leadership", "faculty", "scientist", "engineer", "staff", "phd_scholar", "project_staff"],
-      "default": "staff"
+    "name": {
+      "type": "string",
+      "required": true
     },
-    "email": { "type": "email" },
-    "phone": { "type": "string", "maxLength": 20 },
-    "bio": { "type": "richtext" },
-    "photo": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
-    "order": { "type": "integer", "default": 100 },
-    "research": { "type": "relation", "relation": "manyToMany", "target": "api::research.research", "inversedBy": "team" },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true
+    },
+    "designation": {
+      "type": "string"
+    },
+    "order": {
+      "type": "integer",
+      "default": 100
+    },
     "reviewStatus": {
       "type": "enumeration",
-      "enum": ["draft", "pending_review", "approved", "rejected"],
+      "enum": [
+        "draft",
+        "pending_review",
+        "approved",
+        "rejected"
+      ],
       "default": "draft"
     },
-    "reviewNote": { "type": "text" }
+    "reviewNote": {
+      "type": "text"
+    }
   }
 }

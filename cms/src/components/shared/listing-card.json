@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_shared_listing_cards",
+  "info": {
+    "displayName": "Listing Card Overrides",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "tag": {
+      "type": "string"
+    },
+    "accent": {
+      "type": "string",
+      "regex": "^#[0-9A-Fa-f]{6}$",
+      "maxLength": 7
+    }
+  }
+}

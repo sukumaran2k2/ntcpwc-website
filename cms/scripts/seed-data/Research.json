@@ -1,0 +1,44 @@
+{
+  "services": [
+    {
+      "id": "3D-numerical",
+      "name": "DEVELOPMENT OF A CUSTOMIZABLE 3D NUMERICAL HYDRODYNAMICS AND SILTATION TOOL",
+      "tag": "Engineering",
+      "tagline": "End-to-end design solutions for ports, jetties and coastal infrastructure.",
+      "cover": "/assets/images/research/1.jpg",
+      "accent": "#4A9ECC"
+    },
+    {
+      "id": "inlet-dynamics",
+      "name": "Inlet dynamics and shoal processes a complete numerical laboratory and field study",
+      "tag": "Consultancy",
+      "tagline": "Expert advisory and management for successful project execution.",
+      "cover": "/assets/images/research/2.jpg",
+      "accent": "#5BB8B2"
+    },
+    {
+      "id": "inland-waterways",
+      "name": "Assessment tool for assessing the impact of ShipBoat Wake Waves on the banks and protection measures for Inland Waterways",
+      "tag": "Assessment",
+      "tagline": "Scientific evaluation of port and coastal structure integrity.",
+      "cover": "/assets/images/research/3.jpg",
+      "accent": "#9B7FE8"
+    },
+    {
+      "id": "hydrodynamic",
+      "name": "Hydrodynamic study and simulation of multiple ship interactions in inland waterways and shallow waters",
+      "tag": "Assessment",
+      "tagline": "Scientific evaluation of port and coastal structure integrity.",
+      "cover": "/assets/images/research/4.jpg",
+      "accent": "#9B7FE8"
+    },
+    {
+      "id": "maintenance-dredging",
+      "name": "Comprehensive study of the maintenance dredging requirements of all major ports and national waterways and strategies and technical solutions to reduce the cost in short term and long term",
+      "tag": "Assessment",
+      "tagline": "Scientific evaluation of port and coastal structure integrity.",
+      "cover": "assets/images/research/5.jpg",
+      "accent": "#9B7FE8"
+    }
+  ]
+}

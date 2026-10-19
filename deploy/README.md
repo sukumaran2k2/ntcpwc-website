@@ -21,26 +21,31 @@ docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.dev.yml up
 Visit http://localhost:1337/admin and create your admin account.
 
 ### 4. Configure roles in Strapi admin
-- Settings → Roles → Editor: grant Create/Update on all content types, NO publish permission
-- Settings → Roles → Reviewer: grant Read/Update/Publish on all content types
-- Settings → Roles → Public: grant Read-only (find, findOne) on all PUBLISHED content types
+- Settings → Administration Panel → Roles → Editor: grant Create/Update on all content types, NO publish permission
+- Settings → Administration Panel → Roles → Reviewer: grant Read/Update/Publish on all content types
 
-### 5. Create a read-only API token
-Settings → API Tokens → Create new token → Full access = Read only
-Copy the token → add to `STRAPI_API_TOKEN` in `.env`
+Done automatically when Strapi starts (`cms/src/index.js`):
+- the Public role gets read access (find/findOne) to the website's content types;
+- a "Website revalidation" webhook to `WEBSITE_REVALIDATE_URL` is created, so published changes appear on the site within seconds.
 
-### 6. Configure webhook in Strapi
-Settings → Webhooks → Create:
-- URL: `http://web:3000/api/revalidate`
-- Headers: `x-revalidate-secret: <your STRAPI_REVALIDATE_SECRET>`
-- Events: entry.publish, entry.unpublish, entry.delete
+Anonymous API requests can never read drafts (`cms/src/middlewares/published-only.js`).
 
-### 7. Run the seed script (one time)
+### 5. Optional: API token for draft preview
+Settings → API Tokens → Create new token → Token type = Read-only.
+Add it as `STRAPI_API_TOKEN` in `.env`. Only needed to preview unpublished drafts on the website.
+
+### 6. Import the original website content (fresh database only)
+The importer reads `cms/scripts/seed-data/*.json` (the original website's content) and uploads images from `web/public`. Entries that already exist are skipped.
 ```bash
-docker compose -f deploy/docker-compose.yml exec cms node scripts/seed.js
-```
+# local development
+cd cms && npm run seed
 
-### 8. Production deploy
+# inside Docker, with the website's images mounted
+docker compose -f deploy/docker-compose.yml run --rm -v "$(pwd)/web/public:/opt/web-public" cms npm run seed -- --assets=/opt/web-public
+```
+When moving to the IIT server, restore a backup instead (see below).
+
+### 7. Production deploy
 ```bash
 docker compose -f deploy/docker-compose.yml up -d --build
 ```

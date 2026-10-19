@@ -1,0 +1,116 @@
+{
+  "products": [
+    {
+      "id": "hydrometerology",
+      "name": "Next Generation Technology for Hydrometerology monitoring",
+      "tag": "Traffic Management",
+      "tagline": "India's first fully indigenous Vessel Traffic Management System.",
+      "cover": "/assets/images/product/hydrometerology/Picture1.png",
+      "accent": "#4A9ECC"
+    },
+    {
+      "id": "survey-vessel",
+      "name": "USV-01-ASB – Autonomous Survey Vessel",
+      "tag": "Port Operating System",
+      "tagline": "AI-powered smart port operating platform for Indian ports.",
+      "cover": "/assets/images/product/USV-01-ASB/usv.jpg",
+      "accent": "#5BB8B2"
+    },
+    {
+      "id": "dredging-system",
+      "name": "Online Dredging Monitoring System",
+      "tag": "Simulation",
+      "tagline": "Real-time 3D digital twin for port infrastructure management.",
+      "cover": "/assets/images/product/online-dredging/2.png",
+      "accent": "#9B7FE8"
+    },
+    {
+      "id": "sagarmanthan",
+      "name": "Sagarmanthan – MoPSW Unified Portal",
+      "tag": "Navigation Safety",
+      "tagline": "Real-time under-keel clearance management for safe vessel transit.",
+      "cover": "/assets/images/product/sagarmanthan/sagar_1.png",
+      "accent": "#E8A730"
+    },
+    {
+      "id": "smart-docking",
+      "name": "Implementation Of Indigenous Smart Docking AID Berthing",
+      "tag": "Traffic Management",
+      "tagline": "3D vessel traffic monitoring and management system.",
+      "cover": "/assets/images/product/smart-docking/Picture2.png",
+      "accent": "#4A9ECC"
+    },
+    {
+      "id": "keel-clearance",
+      "name": "REAL TIME – Underwater Keel Clearance",
+      "tag": "Operations",
+      "tagline": "Unified port command and control centre platform.",
+      "cover": "/assets/images/product/keel-clearance/Picture2.png",
+      "accent": "#E87070"
+    },
+    {
+      "id": "jit-vessel",
+      "name": "Just in Time (JIT) Arrival/Departure of Vessels",
+      "tag": "Tracking & Monitoring",
+      "tagline": "Real-time AIS-based vessel tracking and monitoring system.",
+      "cover": "/assets/images/product/jit/Picture1.png",
+      "accent": "#5BB8B2"
+    },
+    {
+      "id": "indigeneous-vts",
+      "name": "Indigenous development of Vessel Traffic Services (iVTS)",
+      "tag": "Port Operations",
+      "tagline": "Precision berthing assistance and smart docking management.",
+      "cover": "/assets/images/product/vessel-traffic/IVTS.jpeg",
+      "accent": "#9B7FE8"
+    },
+    {
+      "id": "3d-vtms",
+      "name": "3D - VTMS",
+      "tag": "Port Operating System",
+      "tagline": "Next-generation operating system for intelligent port management.",
+      "cover": "/assets/images/product/3D-VTMS/Picture1.png",
+      "accent": "#E8A730"
+    },
+    {
+      "id": "command-center",
+      "name": "Integrated Command and Control Center",
+      "tag": "Optimisation",
+      "tagline": "Just-in-time vessel arrival optimisation to reduce port congestion.",
+      "cover": "/assets/images/product/control-center/Picture1.png",
+      "accent": "#4A9ECC"
+    },
+    {
+      "id": "digital-twin",
+      "name": "Digital Twin for Ports developed by NTCPWC",
+      "tag": "Environmental Monitoring",
+      "tagline": "Integrated hydro-meteorological monitoring for port safety.",
+      "cover": "/assets/images/product/digital-twin/Digital Twin_1.gif",
+      "accent": "#5BB8B2"
+    },
+    {
+      "id": "vessel-tracker",
+      "name": "Vessel Tracker – Inland Waterways",
+      "tag": "Hydrographic Survey",
+      "tagline": "Autonomous survey vessel for coastal and port hydrographic surveys.",
+      "cover": "/assets/images/product/vessel-tracker/Picture3.png",
+      "accent": "#E87070"
+    },
+    {
+      "id": "smart-port-os",
+      "name": "Smart port operating system",
+      "tag": "Maintenance",
+      "tagline": "Intelligent dredging management and monitoring system.",
+      "cover": "/assets/images/product/smart-port/Vessel Tracker.jpg",
+      "accent": "#9B7FE8"
+    },
+    {
+      "id": "marina-ai",
+      "name": "Marina AI",
+      "tag": "Artificial Intelligence",
+      "tagline": "AI-driven marina management and berth allocation platform.",
+      "cover": "/assets/images/product/marina-ai/MarinaAi.png",
+      "accent": "#E8A730"
+    }
+  ]
+}

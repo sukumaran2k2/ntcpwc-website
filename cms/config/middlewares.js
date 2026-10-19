@@ -19,7 +19,6 @@ module.exports = [
   {
     name: 'strapi::cors',
     config: {
-      enabled: true,
       headers: '*',
       origin: [
         'http://localhost:3000',
@@ -30,6 +29,7 @@ module.exports = [
   },
   'strapi::poweredBy',
   'strapi::query',
+  'global::published-only',
   'strapi::body',
   'strapi::session',
   'strapi::favicon',

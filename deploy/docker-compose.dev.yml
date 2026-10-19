@@ -11,8 +11,6 @@ services:
       - cms_dev_uploads:/opt/app/public/uploads
     environment:
       NODE_ENV: development
-      DATABASE_CLIENT: sqlite
-      DATABASE_FILENAME: .tmp/data.db
     ports:
       - "1337:1337"
 

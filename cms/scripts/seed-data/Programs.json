@@ -1,0 +1,22 @@
+{
+  "facilities": [
+    {
+      "id": "ship-simulator",
+      "name": "MBA Digital Maritime & Supply Chain",
+      "tag": "MBA",
+      "tagline": "Digital Maritime and Supply Chain - tailored for professionals in shipping, logistics, and maritime sectors.",
+      "cover": "/assets/images/Programs/MBA.jpg",
+      "accent": "#4A9ECC",
+      "path": "https://code.iitm.ac.in/mbadmsc"
+    },
+    {
+      "id": "PTP",
+      "name": "USHUS - IIT Madras",
+      "tag": "USHUS",
+      "tagline": "Maritime Startup engagement program of cochin shipyard limited",
+      "cover": "/assets/images/Programs/ushus.png",
+      "accent": "#5BB8B2",
+      "path": "https://ntcpwcit.in/ushus/"
+    }
+  ]
+}

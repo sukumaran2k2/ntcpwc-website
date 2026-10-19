@@ -1,28 +1,44 @@
+import Script from 'next/script';
 import './globals.css';
+import { AppProvider } from '@/context/AppContext';
+
+const SITE_TITLE = 'NTCPWC - National Technology Centre for Ports, Waterways and Coasts';
 
 export const metadata = {
-  title: {
-    default: 'NTCPWC — National Technology Centre for Ports, Waterways and Coasts',
-    template: '%s | NTCPWC',
-  },
-  description: 'NTCPWC is a premier technical institution at IIT Madras dedicated to research, consultancy and training for ports, waterways and coastal infrastructure.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  title: { default: SITE_TITLE, template: '%s | NTCPWC' },
+  description:
+    'National Technology Centre for Ports, Waterways and Coasts (NTCPWC) at IIT Madras — indigenous maritime technology, research, consultancy and training for India\'s ports, waterways and coasts.',
+  icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' } },
   openGraph: { siteName: 'NTCPWC', locale: 'en_IN', type: 'website' },
-  robots: { index: true, follow: true },
 };
+
+// Applies saved theme/font size before first paint (AppContext takes over after hydration).
+const prefsScript = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('ntcpwc-theme');if(t)d.setAttribute('data-theme',t);var f=parseInt(localStorage.getItem('ntcpwc-fontsize')||'',10);if(f){d.style.setProperty('--fs-base',f+'px');d.style.fontSize=f+'px';}}catch(e){}})();`;
+
+const translateInit = `function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'hi,ta,te,kn,ml,mr,bn,gu,pa,or,ur,en',layout:google.translate.TranslateElement.InlineLayout.SIMPLE,autoDisplay:false},'google_translate_element');}`;
+
+const translateStyle = `.goog-te-banner-frame.skiptranslate{display:none!important}.goog-te-menu-value:before{display:none}body{top:0!important}#google_translate_element{display:none!important}`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
-        {/* Inline theme script prevents flash-of-wrong-theme on first paint */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=document.cookie.match(/ntcpwc-theme=([^;]+)/)?.[1]||localStorage.getItem('ntcpwc-theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`,
-          }}
+        <Script id="ntcpwc-prefs" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: prefsScript }} />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,200;6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap"
+          rel="stylesheet"
         />
+        <style dangerouslySetInnerHTML={{ __html: translateStyle }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <div id="google_translate_element" />
+        <div id="root">
+          <AppProvider>{children}</AppProvider>
+        </div>
+        <Script id="google-translate-init" dangerouslySetInnerHTML={{ __html: translateInit }} />
+        <Script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" />
+      </body>
     </html>
   );
 }

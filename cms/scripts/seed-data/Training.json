@@ -1,0 +1,49 @@
+{
+  "facilities": [
+    {
+      "id": "ship-simulator",
+      "name": "Bridge Team Navigational Assessment Programme (BTNAP)",
+      "tag": "BTNAP",
+      "tagline": "The most advanced ship simulation facility in South Asia.",
+      "cover": "/assets/images/Training/1/1_page-0001.jpg",
+      "accent": "#4A9ECC",
+      "path": "/assets/pdf/Training/BTNAP Course Descriptor.pdf"
+    },
+    {
+      "id": "PTP",
+      "name": "PILOTS TRAINING PROGRAMME (PTP)",
+      "tag": "PTP",
+      "tagline": "Large-scale physical modelling for port and coastal studies.",
+      "cover": "/assets/images/Training/1b/1b_page-0001.jpg",
+      "accent": "#5BB8B2",
+      "path": "/assets/pdf/Training/PTP Course Descriptor.pdf"
+    },
+    {
+      "id": "TMT",
+      "name": "TUG MASTER TRAINING (TMT)",
+      "tag": "TMT",
+      "tagline": "Next-generation maritime ICT research and development.",
+      "cover": "/assets/images/Training/2/2_page-0001.jpg",
+      "accent": "#9B7FE8",
+      "path": "/assets/pdf/Training/TMT Course Descriptor.pdf"
+    },
+    {
+      "id": "BWPC",
+      "name": "BRIDGE WATCHKEEPING PREPARATORY COURSE (BWPC)",
+      "tag": "BWPC",
+      "tagline": "Real-world coastal and port data collection at scale.",
+      "cover": "/assets/images/Training/3-01.jpg",
+      "accent": "#E8A730",
+      "path": "/assets/pdf/Training/BWPC Course Descriptor.pdf"
+    },
+    {
+      "id": "ELPT",
+      "name": "ELPT Course Descriptor (ELPT)",
+      "tag": "ELPT",
+      "tagline": "Real-world coastal and port data collection at scale.",
+      "cover": "/assets/images/Training/4-01.jpg",
+      "accent": "#E8A730",
+      "path": "/assets/pdf/Training/ELPT Course Descriptor.pdf"
+    }
+  ]
+}

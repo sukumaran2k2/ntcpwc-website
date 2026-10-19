@@ -1,0 +1,19 @@
+{
+  "kind": "singleType",
+  "collectionName": "gallery_page",
+  "info": {
+    "singularName": "gallery-page",
+    "pluralName": "gallery-pages",
+    "displayName": "Gallery Page",
+    "description": "Layout the website's Gallery page opens with (visitors can switch with the New / Classic buttons): mosaic = full-width tiles, classic = the original card grid"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "layout": {
+      "type": "enumeration",
+      "enum": ["mosaic", "classic"],
+      "default": "mosaic",
+      "required": true
+    }
+  }
+}

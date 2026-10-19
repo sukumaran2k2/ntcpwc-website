@@ -1,0 +1,36 @@
+{
+  "facilities": [
+    {
+      "id": "ship-simulator",
+      "name": "360° Ship Simulator",
+      "tag": "Simulation",
+      "tagline": "The most advanced ship simulation facility in South Asia.",
+      "cover": "/assets/images/Facility/360/1.jpg",
+      "accent": "#4A9ECC"
+    },
+    {
+      "id": "wave-basin",
+      "name": "Sedimentation & Erosion Management Test Basin",
+      "tag": "Testing & Research",
+      "tagline": "Large-scale physical modelling for port and coastal studies.",
+      "cover": "/assets/images/Facility/semteb/Semateb.jpg",
+      "accent": "#5BB8B2"
+    },
+    {
+      "id": "marine-ict-lab",
+      "name": "Marine Engineering and ICT Laboratory",
+      "tag": "Digital",
+      "tagline": "Next-generation maritime ICT research and development.",
+      "cover": "/assets/images/Facility/ict.png",
+      "accent": "#9B7FE8"
+    },
+    {
+      "id": "field-research-lab",
+      "name": "Field Research Lab",
+      "tag": "Research",
+      "tagline": "Real-world coastal and port data collection at scale.",
+      "cover": "/assets/images/Facility/frl.png",
+      "accent": "#E8A730"
+    }
+  ]
+}

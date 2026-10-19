@@ -1,0 +1,588 @@
+{
+  "events": [
+    {
+      "id": 1,
+      "title": "Secretary, MoPSW Inaugurates iVTS at Chennai Port Authority",
+      "date": "2026-03-01",
+      "category": "Visit",
+      "cover": "/assets/images/gallery/iVTS - inaguration/1.jpg",
+      "photos": [
+        {
+          "id": 101,
+          "src": "/assets/images/gallery/iVTS - inaguration/1.jpg",
+          "caption": "Chairman IWAI Shri Sunil Paliwal at NTCPWC"
+        },
+        {
+          "id": 102,
+          "src": "/assets/images/gallery/iVTS - inaguration/2.jpg",
+          "caption": "Facility walkthrough at the Port Centre"
+        },
+        {
+          "id": 103,
+          "src": "/assets/images/gallery/iVTS - inaguration/3.jpg",
+          "caption": "Briefing on NTCPWC research and products"
+        },
+        {
+          "id": 104,
+          "src": "/assets/images/gallery/iVTS - inaguration/4.jpg",
+          "caption": "Discussion with NTCPWC leadership"
+        },
+        {
+          "id": 105,
+          "src": "/assets/images/gallery/iVTS - inaguration/5.jpg",
+          "caption": "Demonstration of indigenous technology"
+        },
+        {
+          "id": 106,
+          "src": "/assets/images/gallery/iVTS - inaguration/6.jpg",
+          "caption": "Group photograph with visiting delegation"
+        },
+        {
+          "id": 107,
+          "src": "/assets/images/gallery/iVTS - inaguration/7.jpg",
+          "caption": "Group photograph with visiting delegation"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "MBA - DMSC students from IIT Madras Visit to Port Centre",
+      "date": "2026-01-15",
+      "category": "Inauguration",
+      "cover": "/assets/images/gallery/MBA Visit/1.jpg",
+      "photos": [
+        {
+          "id": 201,
+          "src": "/assets/images/gallery/MBA Visit/1.jpg",
+          "caption": "Secretary MoPSW addressing the gathering"
+        },
+        {
+          "id": 202,
+          "src": "/assets/images/gallery/MBA Visit/2.jpg",
+          "caption": "iVTS system demonstration at Chennai Port"
+        },
+        {
+          "id": 203,
+          "src": "/assets/images/gallery/MBA Visit/3.jpg",
+          "caption": "Officials inspecting the new VTS setup"
+        },
+        {
+          "id": 204,
+          "src": "/assets/images/gallery/MBA Visit/4.jpg",
+          "caption": "Panel discussion post inauguration"
+        },
+        {
+          "id": 205,
+          "src": "/assets/images/gallery/MBA Visit/5.jpg",
+          "caption": "Group photo with dignitaries"
+        },
+        {
+          "id": 206,
+          "src": "/assets/images/gallery/MBA Visit/6.jpg",
+          "caption": "Live monitoring display at iVTS centre"
+        },
+        {
+          "id": 207,
+          "src": "/assets/images/gallery/MBA Visit/7.jpg",
+          "caption": "Live monitoring display at iVTS centre"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Institute Open House 2026 (Shaastra, IIT Madras)",
+      "date": "2026-01-08",
+      "category": "Event",
+      "cover": "/assets/images/gallery/Institute Open House 2026/IOH5.jpg",
+      "photos": [
+        {
+          "id": 301,
+          "src": "/assets/images/gallery/Institute Open House 2026/IOH5.jpg",
+          "caption": "NTCPWC stall at Shaastra Open House"
+        },
+        {
+          "id": 302,
+          "src": "/assets/images/gallery/Institute Open House 2026/IOH2.jpg",
+          "caption": "Wave basin demonstration for visitors"
+        },
+        {
+          "id": 303,
+          "src": "/assets/images/gallery/Institute Open House 2026/IOH3.jpg",
+          "caption": "Students interacting with the ship simulator"
+        },
+        {
+          "id": 304,
+          "src": "/assets/images/gallery/Institute Open House 2026/IOH4.jpg",
+          "caption": "Research poster presentations"
+        },
+        {
+          "id": 305,
+          "src": "/assets/images/gallery/Institute Open House 2026/IOH6.jpg",
+          "caption": "Director addressing the open house crowd"
+        },
+        {
+          "id": 306,
+          "src": "/assets/images/gallery/Institute Open House 2026/IOH1.jpg",
+          "caption": "Director addressing the open house crowd"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "HD Korea Shipbuilding and Offshore Engineering (HD KSOE) Team Visit to IIT Madras and NTCPWC",
+      "date": "2025-11-20",
+      "category": "Visit",
+      "cover": "/assets/images/gallery/HDKSOE/1.jpg",
+      "photos": [
+        {
+          "id": 401,
+          "src": "/assets/images/gallery/HDKSOE/1.jpg",
+          "caption": "MBA students in the control room"
+        },
+        {
+          "id": 402,
+          "src": "/assets/images/gallery/HDKSOE/2.jpg",
+          "caption": "Group interaction at the wave basin"
+        },
+        {
+          "id": 403,
+          "src": "/assets/images/gallery/HDKSOE/3.jpg",
+          "caption": "Briefing session on port operations"
+        },
+        {
+          "id": 404,
+          "src": "/assets/images/gallery/HDKSOE/4.jpg",
+          "caption": "Students at the ship simulator"
+        },
+        {
+          "id": 405,
+          "src": "/assets/images/gallery/HDKSOE/5.jpg",
+          "caption": "Q&A with NTCPWC researchers"
+        },
+        {
+          "id": 406,
+          "src": "/assets/images/gallery/HDKSOE/6.jpg",
+          "caption": "Group photograph at the facility"
+        },
+        {
+          "id": 406,
+          "src": "/assets/images/gallery/HDKSOE/7.jpg",
+          "caption": "Group photograph at the facility"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "NTCPWC at India Maritime Week 2025",
+      "date": "2025-10-05",
+      "category": "Event",
+      "cover": "/assets/images/gallery/India Maritime Week 2025/Image1.jpg",
+      "photos": [
+        {
+          "id": 501,
+          "src": "/assets/images/gallery/India Maritime Week 2025/Image1.jpg",
+          "caption": "Award ceremony at Maritime India Summit"
+        },
+        {
+          "id": 502,
+          "src": "/assets/images/gallery/India Maritime Week 2025/Image2.jpg",
+          "caption": "Director receiving the excellence award"
+        },
+        {
+          "id": 503,
+          "src": "/assets/images/gallery/India Maritime Week 2025/Image3.jpg",
+          "caption": "NTCPWC delegation at the summit"
+        },
+        {
+          "id": 504,
+          "src": "/assets/images/gallery/India Maritime Week 2025/Image4.jpg",
+          "caption": "Product demonstration at the exhibition"
+        },
+        {
+          "id": 505,
+          "src": "/assets/images/gallery/India Maritime Week 2025/Image5.jpg",
+          "caption": "Product demonstration at the exhibition"
+        },
+        {
+          "id": 506,
+          "src": "/assets/images/gallery/India Maritime Week 2025/Image6.jpg",
+          "caption": "Product demonstration at the exhibition"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "NTCPWC, IIT MADRAS signs MOU with New Mangalore Port Authority to establish the Port Automation Unit",
+      "date": "2025-04-05",
+      "category": "Event",
+      "cover": "/assets/images/gallery/MOU Signing/Image1.jfif",
+      "photos": [
+        {
+          "id": 601,
+          "src": "/assets/images/gallery/MOU Signing/Image1.jfif",
+          "caption": "Flag hoisting ceremony at NTCPWC"
+        },
+        {
+          "id": 602,
+          "src": "/assets/images/gallery/MOU Signing/Image2.jfif",
+          "caption": "Cultural programme by staff"
+        },
+        {
+          "id": 603,
+          "src": "/assets/images/gallery/MOU Signing/Image3.jfif",
+          "caption": "Felicitation of long-serving employees"
+        },
+        {
+          "id": 604,
+          "src": "/assets/images/gallery/MOU Signing/Image4.jfif",
+          "caption": "Group photograph on National Maritime Day"
+        },
+        {
+          "id": 605,
+          "src": "/assets/images/gallery/MOU Signing/Image5.jfif",
+          "caption": "Group photograph on National Maritime Day"
+        },
+        {
+          "id": 606,
+          "src": "/assets/images/gallery/MOU Signing/Image6.jfif",
+          "caption": "Group photograph on National Maritime Day"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Director General of Shipping Visit to Port Center",
+      "date": "2025-04-05",
+      "category": "Event",
+      "cover": "/assets/images/gallery/Director General of Shipping/1.jpg",
+      "photos": [
+        {
+          "id": 701,
+          "src": "/assets/images/gallery/Director General of Shipping/1.jpg",
+          "caption": "Flag hoisting ceremony at NTCPWC"
+        },
+        {
+          "id": 702,
+          "src": "/assets/images/gallery/Director General of Shipping/2.jpg",
+          "caption": "Cultural programme by staff"
+        },
+        {
+          "id": 703,
+          "src": "/assets/images/gallery/Director General of Shipping/3.jpg",
+          "caption": "Felicitation of long-serving employees"
+        },
+        {
+          "id": 704,
+          "src": "/assets/images/gallery/Director General of Shipping/4.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        },
+        {
+          "id": 705,
+          "src": "/assets/images/gallery/Director General of Shipping/5.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        },
+        {
+          "id": 706,
+          "src": "/assets/images/gallery/Director General of Shipping/6.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        },
+        {
+          "id": 706,
+          "src": "/assets/images/gallery/Director General of Shipping/7.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "MAR-a-THON 2025",
+      "date": "2025-04-05",
+      "category": "Event",
+      "cover": "/assets/images/gallery/MARA-a-THON/Image 1.jpg",
+      "photos": [
+        {
+          "id": 801,
+          "src": "/assets/images/gallery/MARA-a-THON/Image 1.jpg",
+          "caption": "Flag hoisting ceremony at NTCPWC"
+        },
+        {
+          "id": 802,
+          "src": "/assets/images/gallery/MARA-a-THON/Image 2.jpg",
+          "caption": "Cultural programme by staff"
+        },
+        {
+          "id": 803,
+          "src": "/assets/images/gallery/MARA-a-THON/Image 3.jpg",
+          "caption": "Felicitation of long-serving employees"
+        },
+        {
+          "id": 804,
+          "src": "/assets/images/gallery/MARA-a-THON/Image 4.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        },
+        {
+          "id": 805,
+          "src": "/assets/images/gallery/MARA-a-THON/Image 5.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        },
+        {
+          "id": 806,
+          "src": "/assets/images/gallery/MARA-a-THON/Image 6.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Lt Col Kavitha Nair Visit 23-05-2025",
+      "date": "2025-04-05",
+      "category": "Event",
+      "cover": "/assets/images/gallery/Lt Col Kavitha Nair Visit/1.jpg",
+      "photos": [
+        {
+          "id": 901,
+          "src": "/assets/images/gallery/Lt Col Kavitha Nair Visit/1.jpg",
+          "caption": "Flag hoisting ceremony at NTCPWC"
+        },
+        {
+          "id": 902,
+          "src": "/assets/images/gallery/Lt Col Kavitha Nair Visit/2.jpg",
+          "caption": "Cultural programme by staff"
+        },
+        {
+          "id": 903,
+          "src": "/assets/images/gallery/Lt Col Kavitha Nair Visit/3.jpg",
+          "caption": "Felicitation of long-serving employees"
+        },
+        {
+          "id": 904,
+          "src": "/assets/images/gallery/Lt Col Kavitha Nair Visit/4.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        },
+        {
+          "id": 905,
+          "src": "/assets/images/gallery/Lt Col Kavitha Nair Visit/5.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Meeting for setting up Maritime Innovation Hub @ IITM 08-01-2025",
+      "date": "2025-04-05",
+      "category": "Event",
+      "cover": "/assets/images/gallery/Sh. T K Ramachandran - Secretary (08-01-2025)/1.jpg",
+      "photos": [
+        {
+          "id": 1001,
+          "src": "/assets/images/gallery/Sh. T K Ramachandran - Secretary (08-01-2025)/1.jpg",
+          "caption": "Flag hoisting ceremony at NTCPWC"
+        },
+        {
+          "id": 1002,
+          "src": "/assets/images/gallery/Sh. T K Ramachandran - Secretary (08-01-2025)/2.jpg",
+          "caption": "Cultural programme by staff"
+        },
+        {
+          "id": 1003,
+          "src": "/assets/images/gallery/Sh. T K Ramachandran - Secretary (08-01-2025)/3.jpg",
+          "caption": "Felicitation of long-serving employees"
+        },
+        {
+          "id": 1004,
+          "src": "/assets/images/gallery/Sh. T K Ramachandran - Secretary (08-01-2025)/4.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        },
+        {
+          "id": 1005,
+          "src": "/assets/images/gallery/Sh. T K Ramachandran - Secretary (08-01-2025)/5.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Joint Secretary, Sagarmala, MoPSW visit 05-01-2025",
+      "date": "2025-04-05",
+      "category": "Event",
+      "cover": "/assets/images/gallery/JS Visit/1.jpg",
+      "photos": [
+        {
+          "id": 1101,
+          "src": "/assets/images/gallery/JS Visit/1.jpg",
+          "caption": "Flag hoisting ceremony at NTCPWC"
+        },
+        {
+          "id": 1102,
+          "src": "/assets/images/gallery/JS Visit/2.jpg",
+          "caption": "Cultural programme by staff"
+        },
+        {
+          "id": 1103,
+          "src": "/assets/images/gallery/JS Visit/3.jpg",
+          "caption": "Felicitation of long-serving employees"
+        },
+        {
+          "id": 1104,
+          "src": "/assets/images/gallery/JS Visit/4.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        },
+        {
+          "id": 1105,
+          "src": "/assets/images/gallery/JS Visit/5.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        },
+        {
+          "id": 1106,
+          "src": "/assets/images/gallery/JS Visit/6.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Ministry of Defence Visit 24.06.2024",
+      "date": "2025-04-05",
+      "category": "Event",
+      "cover": "/assets/images/gallery/Ministery of Defence - 24 June 2025/1.jpg",
+      "photos": [
+        {
+          "id": 1201,
+          "src": "/assets/images/gallery/Ministery of Defence - 24 June 2025/1.jpg",
+          "caption": "Flag hoisting ceremony at NTCPWC"
+        },
+        {
+          "id": 1202,
+          "src": "/assets/images/gallery/Ministery of Defence - 24 June 2025/2.jpg",
+          "caption": "Cultural programme by staff"
+        },
+        {
+          "id": 1203,
+          "src": "/assets/images/gallery/Ministery of Defence - 24 June 2025/3.jpg",
+          "caption": "Felicitation of long-serving employees"
+        },
+        {
+          "id": 1204,
+          "src": "/assets/images/gallery/Ministery of Defence - 24 June 2025/4.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        },
+        {
+          "id": 1205,
+          "src": "/assets/images/gallery/Ministery of Defence - 24 June 2025/5.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        },
+        {
+          "id": 1206,
+          "src": "/assets/images/gallery/Ministery of Defence - 24 June 2025/6.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Secretary, Ministry of Education visit 06.04.2024",
+      "date": "2025-04-05",
+      "category": "Event",
+      "cover": "/assets/images/gallery/Min of Education/1.jpg",
+      "photos": [
+        {
+          "id": 1301,
+          "src": "/assets/images/gallery/Min of Education/1.jpg",
+          "caption": "Flag hoisting ceremony at NTCPWC"
+        },
+        {
+          "id": 1302,
+          "src": "/assets/images/gallery/Min of Education/2.jpg",
+          "caption": "Cultural programme by staff"
+        },
+        {
+          "id": 1303,
+          "src": "/assets/images/gallery/Min of Education/3.jpg",
+          "caption": "Felicitation of long-serving employees"
+        },
+        {
+          "id": 1304,
+          "src": "/assets/images/gallery/Min of Education/4.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        },
+        {
+          "id": 1305,
+          "src": "/assets/images/gallery/Min of Education/5.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        },
+        {
+          "id": 1306,
+          "src": "/assets/images/gallery/Min of Education/6.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Joint Secretary, Sagarmala, MoPSW visit 14.09.2023",
+      "date": "2025-04-05",
+      "category": "Event",
+      "cover": "/assets/images/gallery/JS MEET/1.jpg",
+      "photos": [
+        {
+          "id": 1401,
+          "src": "/assets/images/gallery/JS MEET/1.jpg",
+          "caption": "Flag hoisting ceremony at NTCPWC"
+        },
+        {
+          "id": 1402,
+          "src": "/assets/images/gallery/JS MEET/2.jpg",
+          "caption": "Cultural programme by staff"
+        },
+        {
+          "id": 1403,
+          "src": "/assets/images/gallery/JS MEET/3.jpg",
+          "caption": "Felicitation of long-serving employees"
+        },
+        {
+          "id": 1404,
+          "src": "/assets/images/gallery/JS MEET/4.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        },
+        {
+          "id": 1405,
+          "src": "/assets/images/gallery/JS MEET/5.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        },
+        {
+          "id": 1406,
+          "src": "/assets/images/gallery/JS MEET/6.jpg",
+          "caption": "Group photograph on National Maritime Day"
+        }
+      ]
+    }
+  ],
+  "CATEGORIES": [
+    "All",
+    "Inauguration",
+    "Visit",
+    "Event"
+  ],
+  "YEARS": [
+    "All",
+    "2026",
+    "2025",
+    "2024"
+  ],
+  "catColor": {
+    "Inauguration": "#e8f0fe",
+    "Open House": "#fce8e6",
+    "Visit": "#e6f4ea",
+    "Award": "#fef7e0",
+    "Launch": "#f3e8fd",
+    "Event": "#e8f4fd"
+  },
+  "catText": {
+    "Inauguration": "#1a3762",
+    "Open House": "#8b1a1a",
+    "Visit": "#1e6b3c",
+    "Award": "#7d5c00",
+    "Launch": "#5b189b",
+    "Event": "#0a5a8a"
+  }
+}
