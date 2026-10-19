@@ -62,9 +62,7 @@ header {
 
 .nav-inner {
   width: 100%;
-  max-width: 1750px;
-  margin: 0 auto;
-  padding: 0 4%;
+  padding: 0 var(--edge-gutter);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -593,6 +591,15 @@ header {
 [data-theme="dark"] .mob-btn { background: rgba(255,255,255,0.08) !important; }
 .mob-btn:hover { background: #e2e6ea !important; }
 
+.mob-fullscreen-btn {
+  width: 100% !important;
+  margin-bottom: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+
 .staff-login-mobile {
   width: 100% !important;
   background: var(--primary) !important;
@@ -604,6 +611,17 @@ header {
 /* ════════════════════════════════════
    RESPONSIVE
 ════════════════════════════════════ */
+/* Ten top-level links: tighten spacing on narrower desktops so everything stays on one line */
+@media (max-width: 1600px) {
+  .nav-main { gap: 0 !important; }
+  .nav-main > li > a { padding: 12px 9px !important; letter-spacing: 0.4px !important; }
+  .nav-utils { padding-left: 12px !important; margin-left: 6px !important; }
+}
+
+@media (max-width: 1440px) {
+  .nav-logo-img { height: 42px !important; }
+}
+
 @media (max-width: 1350px) {
   .right-group { display: none !important; }
   .hamburger  { display: block !important; }

@@ -566,7 +566,7 @@
 .gal-layout--mosaic { padding: clamp(20px, 3vw, 40px) 0 clamp(56px, 7vw, 96px); }
 
 .gal-layout--mosaic .gal-content-inner {
-  padding: 0 clamp(12px, 1.6vw, 28px);
+  padding: 0 var(--edge-gutter);
 }
 
 .gal-layout--mosaic .gal-grid {

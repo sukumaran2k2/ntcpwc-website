@@ -15,6 +15,8 @@
   --nav-bg:     rgba(255,255,255,0.92);
   --card-bg:    #ffffff;
   --fs-base:    16px;
+  /* side spacing for full-width sections (navbar, gallery mosaic) so their edges line up */
+  --edge-gutter: clamp(12px, 1.6vw, 28px);
 }
 
 /* ── DARK ── */

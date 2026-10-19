@@ -14,14 +14,36 @@ const moreItems = [
   { label: "Training & Education", href: "/training" },
   { label: "People", href: "/people" },
   { label: "Media", href: "/media" },
-  { label: "Programs", href: "/programs" },
-  { label: "Careers", href: "/careers" },
 ];
 
 // ─── HELPERS ─────────────────────────────────────────────────────────────────
 
 function Chevron() {
   return <div className="chevron" />;
+}
+
+function FullscreenIcon({ exit }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      width="15"
+      height="15"
+      aria-hidden="true"
+    >
+      <path
+        d={
+          exit
+            ? "M8 3v3a2 2 0 01-2 2H3m18 0h-3a2 2 0 01-2-2V3m0 18v-3a2 2 0 012-2h3M3 16h3a2 2 0 012 2v3"
+            : "M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"
+        }
+      />
+    </svg>
+  );
 }
 
 // ─── MOBILE ACCORDION ────────────────────────────────────────────────────────
@@ -155,6 +177,33 @@ export default function Navbar({ facilitiesItems, productsItems }) {
 
   const currentLang = languages.find((l) => l.code === activeLang);
 
+  // Full screen via the Fullscreen API (Safari/iPad still need the webkit-prefixed version).
+  // The button only renders where it works — e.g. not on iPhone.
+  const [canFullscreen, setCanFullscreen] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  useEffect(() => {
+    setCanFullscreen(Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled));
+    // also fires when the visitor leaves full screen with Esc
+    const sync = () =>
+      setIsFullscreen(Boolean(document.fullscreenElement || document.webkitFullscreenElement));
+    document.addEventListener("fullscreenchange", sync);
+    document.addEventListener("webkitfullscreenchange", sync);
+    return () => {
+      document.removeEventListener("fullscreenchange", sync);
+      document.removeEventListener("webkitfullscreenchange", sync);
+    };
+  }, []);
+
+  const toggleFullscreen = () => {
+    const el = document.documentElement;
+    const result =
+      document.fullscreenElement || document.webkitFullscreenElement
+        ? (document.exitFullscreen || document.webkitExitFullscreen).call(document)
+        : (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    Promise.resolve(result).catch(() => {}); // the browser may refuse; nothing to do
+  };
+  const fullscreenLabel = isFullscreen ? "Exit full screen" : "Full screen";
+
   return (
     <>
       {/* ── OVERLAY ── */}
@@ -283,6 +332,22 @@ export default function Navbar({ facilitiesItems, productsItems }) {
                   Gallery
                 </a>
               </li>
+              <li>
+                <a
+                  href="/programs"
+                  className={isActive("/programs") ? "accent-link" : ""}
+                >
+                  Programs
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/careers"
+                  className={isActive("/careers") ? "accent-link" : ""}
+                >
+                  Careers
+                </a>
+              </li>
 
               {/* More dropdown */}
               <li>
@@ -291,9 +356,7 @@ export default function Navbar({ facilitiesItems, productsItems }) {
                   className={
                     [
                       "/media",
-                      "/careers",
                       "/training",
-                      "/programs",
                       "/people",
                     ].some((p) => path.startsWith(p))
                       ? "accent-link"
@@ -389,6 +452,18 @@ export default function Navbar({ facilitiesItems, productsItems }) {
                   </svg>
                 )}
               </button>
+
+              {/* FULL SCREEN */}
+              {canFullscreen && (
+                <button
+                  className="util-btn fullscreen-btn"
+                  onClick={toggleFullscreen}
+                  title={fullscreenLabel}
+                  aria-label={fullscreenLabel}
+                >
+                  <FullscreenIcon exit={isFullscreen} />
+                </button>
+              )}
 
               {/* LANGUAGE SWITCHER */}
               <div className="lang-wrap" ref={langRef}>
@@ -489,6 +564,12 @@ export default function Navbar({ facilitiesItems, productsItems }) {
           <a href="/gallery" className="mob-link" onClick={closeMenu}>
             Gallery
           </a>
+          <a href="/programs" className="mob-link" onClick={closeMenu}>
+            Programs
+          </a>
+          <a href="/careers" className="mob-link" onClick={closeMenu}>
+            Careers
+          </a>
 
           <MobAccordion label="More Resources" singleCol>
             {moreItems.map((item) => (
@@ -526,6 +607,18 @@ export default function Navbar({ facilitiesItems, productsItems }) {
               {theme === "light" ? "🌙 Dark" : "☀️ Light"}
             </button>
           </div>
+          {canFullscreen && (
+            <button
+              className="mob-btn mob-fullscreen-btn"
+              onClick={() => {
+                toggleFullscreen();
+                closeMenu();
+              }}
+            >
+              <FullscreenIcon exit={isFullscreen} />
+              {fullscreenLabel}
+            </button>
+          )}
           <button className="mob-btn staff-login-mobile" onClick={closeMenu}>
             Staff Login
           </button>
