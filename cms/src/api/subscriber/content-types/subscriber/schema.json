@@ -1,0 +1,16 @@
+{
+  "kind": "collectionType",
+  "collectionName": "subscribers",
+  "info": {
+    "singularName": "subscriber",
+    "pluralName": "subscribers",
+    "displayName": "Newsletter Subscriber",
+    "description": "People who signed up through the website footer. Not readable through the public API."
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "email": { "type": "email", "required": true, "unique": true },
+    "status": { "type": "enumeration", "enum": ["active", "unsubscribed"], "default": "active" },
+    "source": { "type": "string" }
+  }
+}

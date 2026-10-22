@@ -20,6 +20,18 @@ module.exports = ({ env }) => ({
     },
   },
 
+  // First-party, consent-based visitor analytics (src/plugins/analytics).
+  analytics: {
+    enabled: true,
+    resolve: './src/plugins/analytics',
+  },
+
+  // Review queue, content health and website refresh (src/plugins/ops).
+  ops: {
+    enabled: true,
+    resolve: './src/plugins/ops',
+  },
+
   'users-permissions': {
     config: {
       jwtSecret: env('JWT_SECRET'),

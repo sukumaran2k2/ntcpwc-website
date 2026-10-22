@@ -1,5 +1,7 @@
 'use client';
 
+import SmartLink from '@/components/SmartLink';
+
 
 const sections = [
   { id: 'introduction',    title: '1. Introduction' },
@@ -34,7 +36,7 @@ export default function PrivacyPolicy() {
           <ul className="policy-toc__list">
             {sections.map(s => (
               <li key={s.id} className="policy-toc__item">
-                <a href={`#${s.id}`}>{s.title}</a>
+                <SmartLink href={`#${s.id}`}>{s.title}</SmartLink>
               </li>
             ))}
           </ul>
@@ -92,11 +94,12 @@ export default function PrivacyPolicy() {
             <h2>6. Cookies</h2>
             <p>This website uses the following categories of cookies:</p>
             <ul>
-              <li><strong>Necessary cookies</strong> — essential for the website to function. Cannot be disabled.</li>
-              <li><strong>Analytics cookies</strong> — help us understand how visitors interact with the site. Set only with your consent.</li>
-              <li><strong>Functional cookies</strong> — store your preferences such as language selection and accessibility settings.</li>
+              <li><strong>Necessary cookies</strong> — <code>ntcpwc_consent</code> remembers your cookie choices for one year so you are not asked again on every page. It cannot be disabled. Staff who sign in to the staff dashboard also receive <code>ntcpwc_staff</code> and <code>ntcpwc_staff_rt</code>, which keep them signed in until they sign out or the session expires; visitors never receive them.</li>
+              <li><strong>Analytics cookies</strong> — <code>ntcpwc_vid</code> (a random visitor ID, kept for one year) and <code>ntcpwc_sid</code> (a session ID that ends when you close the browser or after 30 minutes of inactivity). They are set only with your consent. Our analytics are first-party and self-hosted: page views are stored on our own servers and are not shared with any advertising or third-party analytics service.</li>
+              <li><strong>Functional cookies</strong> — remember your preferences (theme, text size and language) in your browser, and the language cookie set by the translation widget. Saved only with your consent.</li>
             </ul>
-            <p>You can manage cookie preferences at any time through the cookie settings panel on this website.</p>
+            <p>We respect your browser's Global Privacy Control and Do Not Track signals: when either is on, no analytics are recorded even if analytics cookies were accepted.</p>
+            <p>You can change or withdraw your choices at any time using "Cookie settings" in the footer of every page. Withdrawing consent also deletes the cookies and saved preferences of that category.</p>
           </div>
 
           <div className="policy-section" id="third-party">
@@ -119,7 +122,7 @@ export default function PrivacyPolicy() {
               <li>Withdraw consent for analytics or functional cookies at any time</li>
               <li>Lodge a complaint with the relevant data protection authority</li>
             </ul>
-            <p>To exercise any of these rights, please contact us at <a href="mailto:ntcpwc@iitm.ac.in">ntcpwc@iitm.ac.in</a>.</p>
+            <p>To exercise any of these rights, please contact us at <SmartLink href="mailto:ntcpwc@iitm.ac.in">ntcpwc@iitm.ac.in</SmartLink>.</p>
           </div>
 
           <div className="policy-section" id="changes">
@@ -133,7 +136,7 @@ export default function PrivacyPolicy() {
             <div className="policy-contact">
               <strong>NTCPWC — National Technology Centre for Ports, Waterways and Coasts</strong><br />
               IIT Madras Campus, Chennai — 600 036, Tamil Nadu, India<br />
-              Email: <a href="mailto:ntcpwc@iitm.ac.in">ntcpwc@iitm.ac.in</a><br />
+              Email: <SmartLink href="mailto:ntcpwc@iitm.ac.in">ntcpwc@iitm.ac.in</SmartLink><br />
               Phone: +91 44 22578915
             </div>
           </div>

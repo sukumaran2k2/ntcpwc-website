@@ -1,6 +1,7 @@
 import Script from 'next/script';
 import './globals.css';
 import { AppProvider } from '@/context/AppContext';
+import Analytics from '@/components/Analytics';
 
 const SITE_TITLE = 'NTCPWC - National Technology Centre for Ports, Waterways and Coasts';
 
@@ -13,8 +14,9 @@ export const metadata = {
   openGraph: { siteName: 'NTCPWC', locale: 'en_IN', type: 'website' },
 };
 
-// Applies saved theme/font size before first paint (AppContext takes over after hydration).
-const prefsScript = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('ntcpwc-theme');if(t)d.setAttribute('data-theme',t);var f=parseInt(localStorage.getItem('ntcpwc-fontsize')||'',10);if(f){d.style.setProperty('--fs-base',f+'px');d.style.fontSize=f+'px';}}catch(e){}})();`;
+// Applies saved theme/font size before first paint (AppContext takes over after hydration),
+// but only when the consent cookie (or the legacy localStorage record) allows functional storage.
+const prefsScript = `(function(){try{var m=document.cookie.match(/(?:^|; )ntcpwc_consent=([^;]*)/);var c=m?JSON.parse(decodeURIComponent(m[1])):JSON.parse(localStorage.getItem('ntcpwc-cookie-consent')||'null');if(!c||c.functional!==true)return;var d=document.documentElement;var t=localStorage.getItem('ntcpwc-theme');if(t)d.setAttribute('data-theme',t);var f=parseInt(localStorage.getItem('ntcpwc-fontsize')||'',10);if(f){d.style.setProperty('--fs-base',f+'px');d.style.fontSize=f+'px';}}catch(e){}})();`;
 
 const translateInit = `function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'hi,ta,te,kn,ml,mr,bn,gu,pa,or,ur,en',layout:google.translate.TranslateElement.InlineLayout.SIMPLE,autoDisplay:false},'google_translate_element');}`;
 
@@ -34,7 +36,10 @@ export default function RootLayout({ children }) {
       <body>
         <div id="google_translate_element" />
         <div id="root">
-          <AppProvider>{children}</AppProvider>
+          <AppProvider>
+            {children}
+            <Analytics />
+          </AppProvider>
         </div>
         <Script id="google-translate-init" dangerouslySetInnerHTML={{ __html: translateInit }} />
         <Script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" />

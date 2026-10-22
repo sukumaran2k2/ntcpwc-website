@@ -1,6 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import SmartLink from '@/components/SmartLink';
 
 export default function Login() {
   const [username, setUsername] = useState('');
@@ -13,14 +15,52 @@ export default function Login() {
   const [focusP, setFocusP] = useState(false);
   const [focusE, setFocusE] = useState(false);
 
-  const handleLogin = (e) => {
-    e.preventDefault();
-    // hook up your auth logic here
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const router = useRouter();
+
+  // Someone who is already signed in goes straight to the dashboard.
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/staff/me', { cache: 'no-store' })
+      .then((res) => { if (res.ok && !cancelled) router.replace('/staff'); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [router]);
+
+  const post = async (url, payload) => {
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    return { ok: res.ok, body: await res.json().catch(() => ({})) };
   };
 
-  const handleForgot = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    setSent(true);
+    if (busy) return;
+    setBusy(true);
+    setError('');
+    try {
+      const { ok, body } = await post('/api/staff/login', { email: username, password });
+      if (ok) { router.replace('/staff'); return; }
+      setError(body.error || 'Sign-in failed. Please try again.');
+    } catch {
+      setError('The server could not be reached. Please try again.');
+    }
+    setBusy(false);
+  };
+
+  const handleForgot = async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    setError('');
+    try {
+      const { ok, body } = await post('/api/staff/forgot', { email });
+      if (ok) setSent(true);
+      else setError(body.error || 'Something went wrong. Please try again.');
+    } catch {
+      setError('The server could not be reached. Please try again.');
+    }
+    setBusy(false);
   };
 
   return (
@@ -71,19 +111,20 @@ export default function Login() {
 
                 {/* USERNAME */}
                 <div className={`login-field ${focusU || username ? 'login-field--active' : ''}`}>
-                  <label className="login-field__label">Username</label>
+                  <label className="login-field__label">Email</label>
                   <div className="login-field__wrap">
                     <svg className="login-field__icon" viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
                       <path d="M10 9a3 3 0 100-6 3 3 0 000 6zM6 8a4 4 0 118 0A4 4 0 016 8zM1.665 17.752a8.5 8.5 0 0116.67 0 .75.75 0 01-.736.998H2.4a.75.75 0 01-.736-.998z"/>
                     </svg>
                     <input
-                      type="text"
+                      type="email"
+                      autoComplete="username"
                       className="login-field__input"
                       value={username}
                       onChange={e => setUsername(e.target.value)}
                       onFocus={() => setFocusU(true)}
                       onBlur={() => setFocusU(false)}
-                      placeholder="Enter your username"
+                      placeholder="you@iitm.ac.in"
                       required
                     />
                   </div>
@@ -104,6 +145,7 @@ export default function Login() {
                       onFocus={() => setFocusP(true)}
                       onBlur={() => setFocusP(false)}
                       placeholder="Enter your password"
+                      autoComplete="current-password"
                       required
                     />
                     <button type="button" className="login-field__eye" onClick={() => setShowPass(s => !s)} tabIndex={-1}>
@@ -122,14 +164,16 @@ export default function Login() {
                   </div>
                 </div>
 
-                <button type="submit" className="login-submit">
-                  Sign in
+                {error && <p className="login-error" role="alert">{error}</p>}
+
+                <button type="submit" className="login-submit" disabled={busy}>
+                  {busy ? 'Signing in…' : 'Sign in'}
                   <svg viewBox="0 0 20 20" fill="currentColor" width="15" height="15">
                     <path fillRule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clipRule="evenodd"/>
                   </svg>
                 </button>
 
-                <button type="button" className="login-forgot" onClick={() => setForgotMode(true)}>
+                <button type="button" className="login-forgot" onClick={() => { setForgotMode(true); setError(''); }}>
                   Forgot password?
                 </button>
 
@@ -169,8 +213,9 @@ export default function Login() {
                       />
                     </div>
                   </div>
-                  <button type="submit" className="login-submit">
-                    Send reset link
+                  {error && <p className="login-error" role="alert">{error}</p>}
+                  <button type="submit" className="login-submit" disabled={busy}>
+                    {busy ? 'Sending…' : 'Send reset link'}
                     <svg viewBox="0 0 20 20" fill="currentColor" width="15" height="15">
                       <path fillRule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clipRule="evenodd"/>
                     </svg>
@@ -183,7 +228,7 @@ export default function Login() {
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clipRule="evenodd"/>
                     </svg>
                   </div>
-                  <p className="login-sent__msg">Reset link sent to <b>{email}</b></p>
+                  <p className="login-sent__msg">If <b>{email}</b> has an account, a reset link is on its way.</p>
                   <button className="login-submit" onClick={() => { setForgotMode(false); setSent(false); }}>Back to login</button>
                 </div>
               )}
@@ -192,7 +237,7 @@ export default function Login() {
 
           <p className="login-help">
             Need access? Contact{' '}
-            <a href="mailto:ntcpwc@iitm.ac.in">ntcpwc@iitm.ac.in</a>
+            <SmartLink href="mailto:ntcpwc@iitm.ac.in">ntcpwc@iitm.ac.in</SmartLink>
           </p>
 
         </div>

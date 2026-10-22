@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import SmartLink from '@/components/SmartLink';
 
 function NotFoundCanvas() {
   const canvasRef = useRef(null);
@@ -47,8 +48,8 @@ export default function NotFound() {
         <h2 className="nf-title">Lost at sea.</h2>
         <p className="nf-sub">The page you're looking for has drifted off course. It may have been moved, renamed or doesn't exist.</p>
         <div className="nf-btns">
-          <a href="/" className="nf-btn nf-btn--primary">Back to Home</a>
-          <a href="/about" className="nf-btn nf-btn--ghost">About NTCPWC</a>
+          <SmartLink href="/" className="nf-btn nf-btn--primary">Back to Home</SmartLink>
+          <SmartLink href="/about" className="nf-btn nf-btn--ghost">About NTCPWC</SmartLink>
         </div>
       </div>
     </div>

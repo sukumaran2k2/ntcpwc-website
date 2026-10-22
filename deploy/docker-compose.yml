@@ -48,6 +48,7 @@ services:
       NEXT_PUBLIC_URL: ${NEXT_PUBLIC_URL:-https://www.ntcpwc.iitm.ac.in}
       STRAPI_PREVIEW_SECRET: ${STRAPI_PREVIEW_SECRET}
       STRAPI_REVALIDATE_SECRET: ${STRAPI_REVALIDATE_SECRET}
+      ANALYTICS_SECRET: ${ANALYTICS_SECRET}
       # Strapi registers this webhook on startup so published changes show on the site immediately.
       WEBSITE_REVALIDATE_URL: http://web:3000/api/revalidate
     volumes:
@@ -73,6 +74,8 @@ services:
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_URL:-https://www.ntcpwc.iitm.ac.in}
       REVALIDATE_SECRET: ${STRAPI_REVALIDATE_SECRET}
       DRAFT_SECRET: ${STRAPI_PREVIEW_SECRET}
+      CMS_PUBLIC_URL: ${CMS_PUBLIC_URL:-}
+      ANALYTICS_SECRET: ${ANALYTICS_SECRET}
     ports:
       - "3000:3000"
     networks:

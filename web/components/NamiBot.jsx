@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import SmartLink from '@/components/SmartLink';
 
 /* ── MARINA AI ICON — custom maritime AI icon ── */
 const RobotIcon = ({ size = 22, forTrigger = false }) => (
@@ -157,7 +158,7 @@ function Message({ msg }) {
       <div className="nami-msg__bubble">
         {parts.map((p, i) =>
           p.type === 'link'
-            ? <a key={i} href={p.href} className="nami-msg__link">{p.label} →</a>
+            ? <SmartLink key={i} href={p.href} className="nami-msg__link">{p.label} →</SmartLink>
             : <span key={i}>{p.content}</span>
         )}
       </div>

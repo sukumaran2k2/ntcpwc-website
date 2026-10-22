@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { useApp } from "../context/AppContext";
+import SmartLink from '@/components/SmartLink';
+import { useConsent, hasConsent, deleteCookie } from '@/lib/consent';
 
 // Logos live in /public/assets/ — referenced as static URLs
 const logoLight = "/assets/logo-light.png";
@@ -117,6 +119,8 @@ export default function Navbar({ facilitiesItems, productsItems }) {
   ];
 
   const [activeLang, setActiveLang] = useState("en");
+  const [langReady, setLangReady] = useState(false);
+  const { functional } = useConsent();
 
   // Trigger Google Translate instantly via the hidden select element
   const applyGoogleTranslate = (code) => {
@@ -125,6 +129,17 @@ export default function Navbar({ facilitiesItems, productsItems }) {
     if (sel) {
       sel.value = code === "en" ? "" : code;
       sel.dispatchEvent(new Event("change"));
+      return;
+    }
+    if (!hasConsent("functional")) {
+      // No consent to store the language: wait for the translate widget instead of using a cookie + reload.
+      let tries = 0;
+      const wait = () => {
+        const s = document.querySelector(".goog-te-combo");
+        if (s) { s.value = code === "en" ? "" : code; s.dispatchEvent(new Event("change")); }
+        else if (++tries < 30) setTimeout(wait, 400);
+      };
+      wait();
       return;
     }
     // Fallback: set cookie and reload once
@@ -136,7 +151,7 @@ export default function Navbar({ facilitiesItems, productsItems }) {
 
   const switchLang = (code) => {
     setActiveLang(code);
-    localStorage.setItem("ntcpwc-lang", code);
+    if (hasConsent("functional")) localStorage.setItem("ntcpwc-lang", code);
     setLangOpen(false);
     if (code === "en") {
       // Restore to English
@@ -160,8 +175,12 @@ export default function Navbar({ facilitiesItems, productsItems }) {
 
   // On mount: reapply saved language if not English
   useEffect(() => {
-    const saved = localStorage.getItem("ntcpwc-lang");
+    const allowed = hasConsent("functional");
+    // Google's own widget also stores the chosen language in a "googtrans" cookie; without consent it must not outlive the visit.
+    if (!allowed) deleteCookie("googtrans");
+    const saved = allowed ? localStorage.getItem("ntcpwc-lang") : null;
     if (saved) setActiveLang(saved);
+    setLangReady(true);
     if (saved && saved !== "en") {
       // Wait for Google Translate to initialise
       const attempt = () => {
@@ -174,6 +193,19 @@ export default function Navbar({ facilitiesItems, productsItems }) {
       setTimeout(attempt, 800);
     }
   }, []);
+
+  // Consent granted after the language was picked: remember it from now on.
+  useEffect(() => {
+    if (langReady && functional) localStorage.setItem("ntcpwc-lang", activeLang);
+  }, [langReady, functional, activeLang]);
+
+  // Without functional consent, drop the widget's googtrans cookie when the page is left.
+  useEffect(() => {
+    if (functional) return;
+    const clear = () => deleteCookie("googtrans");
+    window.addEventListener("pagehide", clear);
+    return () => window.removeEventListener("pagehide", clear);
+  }, [functional]);
 
   const currentLang = languages.find((l) => l.code === activeLang);
 
@@ -217,7 +249,7 @@ export default function Navbar({ facilitiesItems, productsItems }) {
       <header ref={navRef}>
         <div className="nav-inner">
           {/* LOGO */}
-          <a href="/" className="logo-box" onClick={closeMenu}>
+          <SmartLink href="/" className="logo-box" onClick={closeMenu}>
             <img
               src={logoLight}
               className="nav-logo-img logo-light"
@@ -228,46 +260,42 @@ export default function Navbar({ facilitiesItems, productsItems }) {
               className="nav-logo-img logo-dark"
               alt="NTCPWC Logo"
             />
-          </a>
+          </SmartLink>
 
           {/* DESKTOP NAV */}
           <div className="right-group">
             <ul className="nav-main">
               <li>
-                <a
+                <SmartLink
                   href="/"
                   className={isActive("/") && path === "/" ? "accent-link" : ""}
                 >
                   Home
-                </a>
+                </SmartLink>
               </li>
               <li>
-                <a
+                <SmartLink
                   href="/about"
                   className={isActive("/about") ? "accent-link" : ""}
                 >
                   About
-                </a>
+                </SmartLink>
               </li>
 
               {/* Facilities mega */}
               <li>
-                <a
+                <SmartLink
                   href="/facilities"
                   className={isActive("/facilities") ? "accent-link" : ""}
                 >
                   Facilities <Chevron />
-                </a>
+                </SmartLink>
                 <div className="mega-menu mega-facility">
                   {facilitiesItems.map((item) => (
-                    <a
+                    <SmartLink
                       key={item.title}
                       href={item.href}
                       className="menu-item"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        window.location.href = item.href;
-                      }}
                     >
                       <img
                         src={item.img}
@@ -278,39 +306,39 @@ export default function Navbar({ facilitiesItems, productsItems }) {
                         <h4>{item.title}</h4>
                         {item.sub && <p>{item.sub}</p>}
                       </div>
-                    </a>
+                    </SmartLink>
                   ))}
                 </div>
               </li>
 
               <li>
-                <a
+                <SmartLink
                   href="/services"
                   className={isActive("/services") ? "accent-link" : ""}
                 >
                   Services
-                </a>
+                </SmartLink>
               </li>
               <li>
-                <a
+                <SmartLink
                   href="/research"
                   className={isActive("/research") ? "accent-link" : ""}
                 >
                   Research
-                </a>
+                </SmartLink>
               </li>
 
               {/* Products mega */}
               <li>
-                <a
+                <SmartLink
                   href="/products"
                   className={isActive("/products") ? "accent-link" : ""}
                 >
                   Products <Chevron />
-                </a>
+                </SmartLink>
                 <div className="mega-menu mega-products">
                   {productsItems.map((item) => (
-                    <a key={item.title} href={item.href} className="menu-item">
+                    <SmartLink key={item.title} href={item.href} className="menu-item">
                       <img
                         src={item.img}
                         className="item-img"
@@ -319,39 +347,39 @@ export default function Navbar({ facilitiesItems, productsItems }) {
                       <div className="item-text">
                         <h4>{item.title}</h4>
                       </div>
-                    </a>
+                    </SmartLink>
                   ))}
                 </div>
               </li>
 
               <li>
-                <a
+                <SmartLink
                   href="/gallery"
                   className={isActive("/gallery") ? "accent-link" : ""}
                 >
                   Gallery
-                </a>
+                </SmartLink>
               </li>
               <li>
-                <a
+                <SmartLink
                   href="/programs"
                   className={isActive("/programs") ? "accent-link" : ""}
                 >
                   Programs
-                </a>
+                </SmartLink>
               </li>
               <li>
-                <a
+                <SmartLink
                   href="/careers"
                   className={isActive("/careers") ? "accent-link" : ""}
                 >
                   Careers
-                </a>
+                </SmartLink>
               </li>
 
               {/* More dropdown */}
               <li>
-                <a
+                <SmartLink
                   href="#"
                   className={
                     [
@@ -364,16 +392,16 @@ export default function Navbar({ facilitiesItems, productsItems }) {
                   }
                 >
                   More <Chevron />
-                </a>
+                </SmartLink>
                 <div className="standard-dropdown">
                   {moreItems.map((item) => (
-                    <a key={item.label} href={item.href}>
+                    <SmartLink key={item.label} href={item.href}>
                       {item.label}
-                    </a>
+                    </SmartLink>
                   ))}
-                  <a href="/login" className="staff-login-btn">
+                  <SmartLink href="/login" className="staff-login-btn">
                     Staff Login
-                  </a>
+                  </SmartLink>
                 </div>
               </li>
             </ul>
@@ -521,66 +549,66 @@ export default function Navbar({ facilitiesItems, productsItems }) {
         aria-hidden={!menuOpen}
       >
         <div className="mob-menu-container">
-          <a href="/" className="mob-link home-link" onClick={closeMenu}>
+          <SmartLink href="/" className="mob-link home-link" onClick={closeMenu}>
             Home
-          </a>
-          <a href="/about" className="mob-link" onClick={closeMenu}>
+          </SmartLink>
+          <SmartLink href="/about" className="mob-link" onClick={closeMenu}>
             About Us
-          </a>
+          </SmartLink>
 
           <MobAccordion label="Facilities">
             {facilitiesItems.map((item) => (
-              <a
+              <SmartLink
                 key={item.title}
                 href={item.href}
                 className="mob-sub-item"
                 onClick={closeMenu}
               >
                 {item.title}
-              </a>
+              </SmartLink>
             ))}
           </MobAccordion>
 
-          <a href="/services" className="mob-link" onClick={closeMenu}>
+          <SmartLink href="/services" className="mob-link" onClick={closeMenu}>
             Services
-          </a>
-          <a href="/research" className="mob-link" onClick={closeMenu}>
+          </SmartLink>
+          <SmartLink href="/research" className="mob-link" onClick={closeMenu}>
             Research
-          </a>
+          </SmartLink>
 
           <MobAccordion label="Products">
             {productsItems.map((item) => (
-              <a
+              <SmartLink
                 key={item.title}
                 href={item.href}
                 className="mob-sub-item"
                 onClick={closeMenu}
               >
                 {item.title}
-              </a>
+              </SmartLink>
             ))}
           </MobAccordion>
 
-          <a href="/gallery" className="mob-link" onClick={closeMenu}>
+          <SmartLink href="/gallery" className="mob-link" onClick={closeMenu}>
             Gallery
-          </a>
-          <a href="/programs" className="mob-link" onClick={closeMenu}>
+          </SmartLink>
+          <SmartLink href="/programs" className="mob-link" onClick={closeMenu}>
             Programs
-          </a>
-          <a href="/careers" className="mob-link" onClick={closeMenu}>
+          </SmartLink>
+          <SmartLink href="/careers" className="mob-link" onClick={closeMenu}>
             Careers
-          </a>
+          </SmartLink>
 
           <MobAccordion label="More Resources" singleCol>
             {moreItems.map((item) => (
-              <a
+              <SmartLink
                 key={item.label}
                 href={item.href}
                 className="mob-sub-item"
                 onClick={closeMenu}
               >
                 {item.label}
-              </a>
+              </SmartLink>
             ))}
           </MobAccordion>
         </div>

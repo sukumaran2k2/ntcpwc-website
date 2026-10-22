@@ -11,6 +11,8 @@ module.exports = [
           'connect-src': ["'self'", 'https:'],
           'img-src': ["'self'", 'data:', 'blob:', 'res.cloudinary.com'],
           'media-src': ["'self'", 'data:', 'blob:'],
+          // lets the admin's Preview panel show the website
+          'frame-src': ["'self'", process.env.NEXT_PUBLIC_URL || 'http://localhost:3000'],
           upgradeInsecureRequests: null,
         },
       },

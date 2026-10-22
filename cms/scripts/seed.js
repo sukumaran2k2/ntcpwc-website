@@ -106,12 +106,14 @@ const importers = {
       slug: p.id,
       build: async () => {
         const d = detail[p.id];
+        const layoutMap = { 'sagarmanthan': 'showcase', 'digital-twin': 'compact' };
         return {
           name: p.name,
           menuTitle: menu.find((m) => m.href === `/products/${p.id}`)?.title,
           tag: p.tag,
           tagline: p.tagline,
           accent: p.accent,
+          layout: layoutMap[p.id] || 'standard',
           coverImage: await upload(p.cover),
           overview: d.overview,
           specs: d.specs.map(({ label, value }) => ({ label, value })),
@@ -247,6 +249,11 @@ const importers = {
   },
 
   'gallery-page': () => ['api::gallery-page.gallery-page', [{ slug: null, build: async () => ({ layout: 'mosaic' }) }]],
+
+  'site-settings': () => ['api::site-setting.site-setting', [{
+    slug: null,
+    build: async () => ({ ...read('SiteSettings'), announcement: { enabled: false, tone: 'info' } }),
+  }]],
 };
 
 // Services and research share a layout: listing cards plus a richer detail page per id.

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import SmartLink from '@/components/SmartLink';
 
 function ServicesCanvas() {
   const canvasRef = useRef(null);
@@ -67,7 +68,7 @@ export default function Services({ services }) {
       <section className="svc-grid-section">
         <div className="svc-grid-inner">
           {services.map((s, i) => (
-            <a key={s.id} href={`/research/${s.id}`} className="svc-card">
+            <SmartLink key={s.id} href={`/research/${s.id}`} className="svc-card">
               <div className="svc-card__img-wrap">
                 <img src={s.cover} alt={s.name} className="svc-card__img" />
                 <div className="svc-card__overlay" />
@@ -84,7 +85,7 @@ export default function Services({ services }) {
                   </svg>
                 </span>
               </div>
-            </a>
+            </SmartLink>
           ))}
         </div>
       </section>

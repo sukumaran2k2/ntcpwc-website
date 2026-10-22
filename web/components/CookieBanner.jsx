@@ -1,42 +1,40 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useConsent, saveConsent, consumeOpenRequest, OPEN_COOKIE_SETTINGS_EVENT } from '@/lib/consent';
 
 export default function CookieBanner() {
-  const [visible, setVisible] = useState(false);
+  const consent = useConsent();
+  const [reopened, setReopened] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
-  const [prefs, setPrefs] = useState({
-    necessary: true,   // always on
-    analytics: false,
-    functional: false,
-  });
+  const [prefs, setPrefs] = useState({ analytics: false, functional: false });
 
+  // Footer "Cookie settings" re-opens the panel with the current choices ticked.
   useEffect(() => {
-    const saved = localStorage.getItem('ntcpwc-cookie-consent');
-    if (!saved) {
-      // slight delay so page loads first
-      const t = setTimeout(() => setVisible(true), 1200);
-      return () => clearTimeout(t);
-    }
-  }, []);
+    const open = () => {
+      consumeOpenRequest();
+      setPrefs({ analytics: consent.analytics, functional: consent.functional });
+      setShowDetails(true);
+      setReopened(true);
+    };
+    if (consumeOpenRequest()) open();
+    window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, open);
+    return () => window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, open);
+  }, [consent.analytics, consent.functional]);
 
-  const acceptAll = () => {
-    const consent = { necessary: true, analytics: true, functional: true, date: new Date().toISOString() };
-    localStorage.setItem('ntcpwc-cookie-consent', JSON.stringify(consent));
-    setVisible(false);
+  const visible = reopened || !consent.decided;
+
+  const decide = (choice) => {
+    saveConsent(choice);
+    setReopened(false);
+    setShowDetails(false);
   };
 
-  const savePrefs = () => {
-    const consent = { ...prefs, necessary: true, date: new Date().toISOString() };
-    localStorage.setItem('ntcpwc-cookie-consent', JSON.stringify(consent));
-    setVisible(false);
-  };
-
-  const rejectAll = () => {
-    const consent = { necessary: true, analytics: false, functional: false, date: new Date().toISOString() };
-    localStorage.setItem('ntcpwc-cookie-consent', JSON.stringify(consent));
-    setVisible(false);
-  };
+  const acceptAll = () => decide({ analytics: true, functional: true });
+  const savePrefs = () => decide(prefs);
+  const rejectAll = () => decide({ analytics: false, functional: false });
+  // Closing a panel that was re-opened keeps the existing choice; closing the first banner means "reject".
+  const close = () => (consent.decided ? setReopened(false) : rejectAll());
 
   if (!visible) return null;
 
@@ -54,7 +52,7 @@ export default function CookieBanner() {
           <p className="cookie-banner__title">We use cookies</p>
           <p className="cookie-banner__sub">NTCPWC uses cookies to improve your experience on our site.</p>
         </div>
-        <button className="cookie-banner__close" onClick={rejectAll} aria-label="Close">
+        <button className="cookie-banner__close" onClick={close} aria-label="Close">
           <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
             <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z"/>
           </svg>

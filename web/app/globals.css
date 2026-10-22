@@ -5,6 +5,7 @@
 @import '../components/Navbar.css';
 @import '../components/Footer.css';
 @import '../components/CookieBanner.css';
+@import '../components/AnnouncementBar.css';
 @import '../components/NamiBot.css';
 @import '../views/Home.css';
 @import '../views/About.css';
@@ -20,5 +21,7 @@
 @import '../views/ProductDetail.css';
 @import '../views/NotFound.css';
 @import '../views/Login.css';
+@import '../views/Staff.css';
+@import '../views/StaffCms.css';
 @import '../views/PolicyPage.css';
 @import '../views/ServerError.css';

@@ -63,6 +63,15 @@
       "repeatable": true,
       "component": "shared.video"
     },
+    "layout": {
+      "type": "enumeration",
+      "enum": [
+        "standard",
+        "showcase",
+        "compact"
+      ],
+      "default": "standard"
+    },
     "order": {
       "type": "integer",
       "default": 100

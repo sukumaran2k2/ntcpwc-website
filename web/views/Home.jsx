@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
+import SmartLink from '@/components/SmartLink';
 
 // Icons an editor can pick for a Home page feature (Strapi: Home Page → Features → Icon).
 const FEATURE_ICONS = {
@@ -169,12 +170,12 @@ export default function Home({ slides, features, facilities, clients, faqs }) {
                 <span className="hero-slide__label" style={{ color: s.accent }}>{s.label}</span>
                 <h1 className="hero-slide__h">{s.heading.split('\n').map((l, j) => <span key={j}>{l}<br /></span>)}</h1>
                 <p className="hero-slide__desc">{s.desc}</p>
-                <a href={s.href} className="hero-slide__cta" style={{ background: s.accent }} onMouseDown={e => e.stopPropagation()}>
+                <SmartLink href={s.href} className="hero-slide__cta" style={{ background: s.accent }} onMouseDown={e => e.stopPropagation()}>
                   {s.cta}
                   <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
                     <path fillRule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clipRule="evenodd"/>
                   </svg>
-                </a>
+                </SmartLink>
               </div>
             </div>
           ))}
@@ -225,10 +226,10 @@ artificial intelligence, and maritime safety. By combining scientific research, 
 expertise, and industry collaboration, NTCPWC is driving the transformation of India's
 maritime ecosystem through indigenous technologies and future-ready solutions that
 enhance efficiency, sustainability, safety, and global competitiveness.</p>
-            <a href="/about" className="sec-link">
+            <SmartLink href="/about" className="sec-link">
               Learn about us
               <svg viewBox="0 0 20 20" fill="currentColor" width="13" height="13"><path fillRule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clipRule="evenodd"/></svg>
-            </a>
+            </SmartLink>
           </div>
           <div className="about__img-wrap">
             <img src="/assets/images/NTCPWC - Building.jpg" alt="NTCPWC Facility" className="about__img" />
@@ -280,13 +281,13 @@ enhance efficiency, sustainability, safety, and global competitiveness.</p>
               <p className="sec-eyebrow">Our Facilities</p>
               <h2 className="sec-heading">World-class infrastructure.</h2>
             </div>
-            <a href="/facilities" className="sec-link">View all facilities
+            <SmartLink href="/facilities" className="sec-link">View all facilities
               <svg viewBox="0 0 20 20" fill="currentColor" width="13" height="13"><path fillRule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clipRule="evenodd"/></svg>
-            </a>
+            </SmartLink>
           </div>
           <div className="facilities__grid">
             {facilities.map((f, i) => (
-              <a key={i} href={f.href || '/facilities'} className="home-fac-card">
+              <SmartLink key={i} href={f.href || '/facilities'} className="home-fac-card">
                 <div className="home-fac-card__img-wrap">
                   <img src={f.img} alt={f.name} className="home-fac-card__img" />
                   <div className="home-fac-card__overlay" />
@@ -296,7 +297,7 @@ enhance efficiency, sustainability, safety, and global competitiveness.</p>
                     <span className="home-fac-card__arrow">Explore →</span>
                   </div>
                 </div>
-              </a>
+              </SmartLink>
             ))}
           </div>
         </div>
@@ -333,19 +334,19 @@ enhance efficiency, sustainability, safety, and global competitiveness.</p>
                 </div>
                 <p className="loc-card__addr">National Technology Centre for Ports,<br />Waterways and Coasts,<br />Campus, Thaiyur Road, Senganmal,<br />Pudupakkam, Tamil Nadu - 603103.</p>
                 <div className="loc-card__contacts">
-                  <a href="tel:+914422578915" className="loc-card__contact">
+                  <SmartLink href="tel:+914422578915" className="loc-card__contact">
                     <svg viewBox="0 0 20 20" fill="currentColor" width="13" height="13"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
                     +91-44-22578916
-                  </a>
-                  <a href="mailto:ntcpwc@iitm.ac.in" className="loc-card__contact">
+                  </SmartLink>
+                  <SmartLink href="mailto:ntcpwc@iitm.ac.in" className="loc-card__contact">
                     <svg viewBox="0 0 20 20" fill="currentColor" width="13" height="13"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
                     ntcpwc@iitm.ac.in
-                  </a>
+                  </SmartLink>
                 </div>
-                <a href="https://maps.google.com/?q=IIT+Madras+Chennai" target="_blank" rel="noopener noreferrer" className="loc-card__directions">
+                <SmartLink href="https://maps.google.com/?q=IIT+Madras+Chennai" target="_blank" rel="noopener noreferrer" className="loc-card__directions">
                   Get directions
                   <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fillRule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clipRule="evenodd"/></svg>
-                </a>
+                </SmartLink>
               </div>
             </div>
 
@@ -368,19 +369,19 @@ enhance efficiency, sustainability, safety, and global competitiveness.</p>
                 </div>
                 <p className="loc-card__addr">Port Centre,<br />Senganmal,<br />Pudupakkam, TamilNadu - 603103</p>
                 <div className="loc-card__contacts">
-                  <a href="tel:+911123714938" className="loc-card__contact">
+                  <SmartLink href="tel:+911123714938" className="loc-card__contact">
                     <svg viewBox="0 0 20 20" fill="currentColor" width="13" height="13"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
                     +91-44-22578915/8918
-                  </a>
-                  <a href="mailto:ntcpwc@iitm.ac.in" className="loc-card__contact">
+                  </SmartLink>
+                  <SmartLink href="mailto:ntcpwc@iitm.ac.in" className="loc-card__contact">
                     <svg viewBox="0 0 20 20" fill="currentColor" width="13" height="13"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
                     ntcpwc@iitm.ac.in
-                  </a>
+                  </SmartLink>
                 </div>
-                <a href="https://maps.app.goo.gl/HFuEnsL6cQLQhjNa8" target="_blank" rel="noopener noreferrer" className="loc-card__directions">
+                <SmartLink href="https://maps.app.goo.gl/HFuEnsL6cQLQhjNa8" target="_blank" rel="noopener noreferrer" className="loc-card__directions">
                   Get directions
                   <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fillRule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clipRule="evenodd"/></svg>
-                </a>
+                </SmartLink>
               </div>
             </div>
 
@@ -395,8 +396,8 @@ enhance efficiency, sustainability, safety, and global competitiveness.</p>
           <h2 className="home-cta__h">Partner with India's leading<br />maritime research centre.</h2>
           <p className="home-cta__sub">From feasibility studies to full technology deployment — we work with ports, shipping companies and government bodies across India.</p>
           <div className="home-cta__btns">
-            <a href="/services" className="home-cta__btn home-cta__btn--white">Explore Services</a>
-            <a href="/media"    className="home-cta__btn home-cta__btn--ghost">View Media Coverage</a>
+            <SmartLink href="/services" className="home-cta__btn home-cta__btn--white">Explore Services</SmartLink>
+            <SmartLink href="/media"    className="home-cta__btn home-cta__btn--ghost">View Media Coverage</SmartLink>
           </div>
         </div>
       </section>

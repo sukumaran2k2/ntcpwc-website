@@ -21,8 +21,13 @@ async function request(path, query) {
   await connection();
   const preview = (await draftMode()).isEnabled;
   const params = toSearchParams(preview ? { ...query, status: 'draft' } : query);
+  // Preview mode reads drafts: Strapi accepts either an API token or the shared preview secret.
+  const headers = {
+    ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
+    ...(preview && process.env.DRAFT_SECRET ? { 'x-preview-secret': process.env.DRAFT_SECRET } : {}),
+  };
   const res = await fetch(`${STRAPI_URL}/api${path}?${params}`, {
-    headers: TOKEN ? { Authorization: `Bearer ${TOKEN}` } : undefined,
+    headers,
     ...(preview ? { cache: 'no-store' } : { next: { revalidate: 60, tags: ['strapi'] } }),
   });
   if (res.status === 404) return null;

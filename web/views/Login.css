@@ -235,3 +235,17 @@
   .login-mobile-brand { display: block; }
   [data-theme="dark"] .login-panel--right { background: #0d1117; }
 }
+
+.login-error {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #b42318;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+}
+[data-theme="dark"] .login-error { color: #fda29b; background: rgba(240, 68, 56, 0.12); border-color: rgba(240, 68, 56, 0.35); }
+.login-submit:disabled { opacity: 0.7; cursor: progress; }

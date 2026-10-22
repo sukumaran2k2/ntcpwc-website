@@ -1,6 +1,11 @@
 import SiteChrome from '@/components/SiteChrome';
-import { getNavMenus } from '@/lib/content';
+import { getNavMenus, getSiteSettings } from '@/lib/content';
 
 export default async function SiteLayout({ children }) {
-  return <SiteChrome menus={await getNavMenus()}>{children}</SiteChrome>;
+  const [menus, settings] = await Promise.all([getNavMenus(), getSiteSettings()]);
+  return (
+    <SiteChrome menus={menus} settings={settings}>
+      {children}
+    </SiteChrome>
+  );
 }

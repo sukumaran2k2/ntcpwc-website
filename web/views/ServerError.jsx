@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import SmartLink from '@/components/SmartLink';
 
 function ErrorCanvas() {
   const canvasRef = useRef(null);
@@ -47,10 +48,10 @@ export default function ServerError() {
         <h2 className="se-title">Something went wrong.</h2>
         <p className="se-sub">Our servers hit an unexpected wave. We're already working on it — please try again in a moment.</p>
         <div className="se-btns">
-          <a href="/" className="se-btn se-btn--primary">Back to Home</a>
-          <a href="mailto:ntcpwc@iitm.ac.in" className="se-btn se-btn--ghost">Contact Support</a>
+          <SmartLink href="/" className="se-btn se-btn--primary">Back to Home</SmartLink>
+          <SmartLink href="mailto:ntcpwc@iitm.ac.in" className="se-btn se-btn--ghost">Contact Support</SmartLink>
         </div>
-        <p className="se-hint">If this keeps happening, email us at <a href="mailto:ntcpwc@iitm.ac.in">ntcpwc@iitm.ac.in</a></p>
+        <p className="se-hint">If this keeps happening, email us at <SmartLink href="mailto:ntcpwc@iitm.ac.in">ntcpwc@iitm.ac.in</SmartLink></p>
       </div>
     </div>
   );

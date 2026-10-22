@@ -2,6 +2,7 @@
 
 import { useNavigate } from '@/lib/router';
 import { useState } from "react";
+import SmartLink from '@/components/SmartLink';
 
 export default function FacilityDetail({ facility }) {
   const navigate = useNavigate();
@@ -11,7 +12,7 @@ export default function FacilityDetail({ facility }) {
     return (
       <div className="fac-detail-404">
         <p>Facility not found.</p>
-        <a href="/facilities">← Back to Facilities</a>
+        <SmartLink href="/facilities">← Back to Facilities</SmartLink>
       </div>
     );
   }
@@ -32,7 +33,7 @@ export default function FacilityDetail({ facility }) {
           <div className="fac-detail__hero-scrim" />
         </div>
         <div className="fac-detail__hero-content">
-          <a href="/facilities" className="fac-detail__back">
+          <SmartLink href="/facilities" className="fac-detail__back">
             <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
               <path
                 fillRule="evenodd"
@@ -41,7 +42,7 @@ export default function FacilityDetail({ facility }) {
               />
             </svg>
             All Facilities
-          </a>
+          </SmartLink>
           <span className="fac-detail__tag" style={{ color: facility.accent }}>
             {facility.tag}
           </span>
@@ -156,7 +157,7 @@ export default function FacilityDetail({ facility }) {
       {/* BACK LINK */}
       <section className="fac-detail__footer">
         <div className="fac-detail__footer-inner">
-          <a href="/facilities" className="fac-back-btn">
+          <SmartLink href="/facilities" className="fac-back-btn">
             <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
               <path
                 fillRule="evenodd"
@@ -165,7 +166,7 @@ export default function FacilityDetail({ facility }) {
               />
             </svg>
             Back to all facilities
-          </a>
+          </SmartLink>
         </div>
       </section>
 

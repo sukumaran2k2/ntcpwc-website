@@ -33,7 +33,7 @@
   pointer-events: none; z-index: 0;
 }
 .careers-hero__inner {
-  max-width: 1320px; margin: 0 auto; padding: 0 8%;
+  max-width: none; margin: 0 auto; padding: 0 var(--page-gutter);
   display: grid; grid-template-columns: 1fr 1fr;
   gap: 60px; align-items: end;
   position: relative; z-index: 1;
@@ -61,7 +61,7 @@
 
 /* ── WHY NTCPWC ── */
 .careers-why { background: #f8f9fb; border-bottom: 1px solid #eef0f3; }
-.careers-why__inner { max-width: 1320px; margin: 0 auto; padding: 80px 8%; }
+.careers-why__inner { max-width: none; margin: 0 auto; padding: 80px var(--page-gutter); }
 .careers-why__header { max-width: 560px; margin-bottom: 52px; }
 .careers-why__grid {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
@@ -82,7 +82,7 @@
 
 /* ── JOBS ── */
 .careers-jobs { background: #fff; border-bottom: 1px solid #eef0f3; }
-.careers-jobs__inner { max-width: 1320px; margin: 0 auto; padding: 80px 8%; }
+.careers-jobs__inner { max-width: none; margin: 0 auto; padding: 80px var(--page-gutter); }
 .careers-jobs__header { margin-bottom: 32px; }
 
 /* FILTERS */
@@ -214,7 +214,7 @@
   background: linear-gradient(135deg, #0d1f3c 0%, #1a3762 100%);
   border-bottom: none;
 }
-.careers-process__inner { max-width: 1320px; margin: 0 auto; padding: 96px 8%; }
+.careers-process__inner { max-width: none; margin: 0 auto; padding: 96px var(--page-gutter); }
 .careers-process__header { margin-bottom: 56px; }
 .careers-process__steps {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
@@ -239,7 +239,7 @@
 /* ── CTA ── */
 .careers-cta { background: #f8f9fb; border-top: 1px solid #eef0f3; }
 .careers-cta__inner {
-  max-width: 1320px; margin: 0 auto; padding: 80px 8%;
+  max-width: none; margin: 0 auto; padding: 80px var(--page-gutter);
   display: flex; align-items: center;
   justify-content: space-between; gap: 40px; flex-wrap: wrap;
 }

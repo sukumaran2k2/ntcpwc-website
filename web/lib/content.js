@@ -86,6 +86,7 @@ export async function getProduct(slug) {
     name: p.name,
     tag: p.tag,
     accent: p.accent,
+    layout: p.layout ?? 'standard',
     overview: p.overview ?? '',
     specs: specs(p.specs),
     features: (p.features ?? []).map((f) => f.text),
@@ -306,6 +307,52 @@ export async function getHome() {
     clients: (h?.clients ?? []).map((c) => ({ name: c.name })),
     faqs: (h?.faqs ?? []).map((f) => ({ q: f.question, a: f.answer })),
     seo: h?.seo ? seoOf(h, {}) : null,
+  };
+}
+
+/* ── Site settings (footer, contact details, announcement banner) ───────────── */
+
+// What the site shows until an editor fills in Strapi → Site Settings (same as the original website).
+const SITE_DEFAULTS = {
+  footerDescription:
+    'National Technology Centre for Ports, Waterways and Coasts — advancing maritime science under the Ministry of Ports, Shipping & Waterways, Government of India.',
+  location: 'Chennai, Tamil Nadu · India',
+  contactEmail: 'ntcpwc@iitm.ac.in',
+  careersEmail: 'careers@ntcpwc.iitm.ac.in',
+  govtLine: 'Ministry of Ports, Shipping & Waterways · Government of India',
+  socials: [
+    { platform: 'linkedin', url: 'https://www.linkedin.com/company/national-technology-centre-for-ports-waterways-and-coasts-ntcpwc/posts/?feedView=all' },
+    { platform: 'x', url: 'https://x.com/Ntcpwc_offcl?s=20' },
+    { platform: 'youtube', url: 'https://www.youtube.com/@adminntcpwc1606/videos' },
+  ],
+  footerGroups: [
+    { title: 'Explore', links: [['About NTCPWC', '/about'], ['Facilities', '/facilities'], ['Services', '/services'], ['Products', '/products'], ['Research', '#']] },
+    { title: 'Learn', links: [['Training & Education', '#'], ['Publications', '#'], ['Programs', '#'], ['Media', '/media'], ['Gallery', '/gallery']] },
+    { title: 'Organisation', links: [['Leadership', '/about'], ['People Directory', '/people'], ['Careers', '/careers'], ['Tenders', '#'], ['RTI', '#']] },
+    { title: 'Connect', links: [['Contact Us', 'mailto:ntcpwc@iitm.ac.in'], ['IIT Madras', 'https://www.iitm.ac.in'], ['Staff Login', '/login'], ['Privacy Policy', '/privacy-policy'], ['Terms of Use', '/terms-of-use']] },
+  ].map((g) => ({ title: g.title, links: g.links.map(([label, href]) => ({ label, href })) })),
+};
+
+export async function getSiteSettings() {
+  const s = await findSingle('site-setting', {
+    populate: { socials: true, footerGroups: { populate: { links: true } }, announcement: true },
+  });
+  const groups = (s?.footerGroups ?? []).filter((g) => g.links?.length);
+  const a = s?.announcement;
+  return {
+    footerDescription: s?.footerDescription || SITE_DEFAULTS.footerDescription,
+    location: s?.location || SITE_DEFAULTS.location,
+    contactEmail: s?.contactEmail || SITE_DEFAULTS.contactEmail,
+    careersEmail: s?.careersEmail || SITE_DEFAULTS.careersEmail,
+    govtLine: s?.govtLine || SITE_DEFAULTS.govtLine,
+    socials: s?.socials?.length ? s.socials.map(({ platform, url }) => ({ platform, url })) : SITE_DEFAULTS.socials,
+    footerGroups: groups.length
+      ? groups.map((g) => ({ title: g.title, links: g.links.map((l) => ({ label: l.label, href: l.url })) }))
+      : SITE_DEFAULTS.footerGroups,
+    announcement:
+      a?.enabled && a.message
+        ? { message: a.message, linkLabel: a.linkLabel || null, linkUrl: a.linkUrl || null, tone: a.tone || 'info' }
+        : null,
   };
 }
 

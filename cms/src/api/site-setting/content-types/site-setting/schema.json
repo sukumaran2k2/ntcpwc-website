@@ -1,0 +1,23 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_setting",
+  "info": {
+    "singularName": "site-setting",
+    "pluralName": "site-settings",
+    "displayName": "Site Settings",
+    "description": "Contact details, footer links, social links and the announcement banner shown across the website"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "siteName": { "type": "string", "default": "NTCPWC" },
+    "footerDescription": { "type": "text" },
+    "location": { "type": "string" },
+    "contactEmail": { "type": "string" },
+    "careersEmail": { "type": "string" },
+    "phone": { "type": "string" },
+    "govtLine": { "type": "string" },
+    "socials": { "type": "component", "repeatable": true, "component": "shared.social-link" },
+    "footerGroups": { "type": "component", "repeatable": true, "component": "shared.link-group" },
+    "announcement": { "type": "component", "repeatable": false, "component": "shared.announcement" }
+  }
+}

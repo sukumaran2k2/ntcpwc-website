@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════
    PRODUCTS.CSS — matches Facilities exactly
    ═══════════════════════════════════════ */
-.prod-page { font-family: 'Nunito Sans', sans-serif; background: #fff; }
+.prod-page { --prod-gutter: clamp(20px, 3vw, 56px); font-family: 'Nunito Sans', sans-serif; background: #fff; }
 
 /* HERO */
 .prod-hero {
@@ -14,7 +14,7 @@
   pointer-events: none; z-index: 0;
 }
 .prod-hero__inner {
-  max-width: 1320px; margin: 0 auto; padding: 0 8%;
+  width: 100%; padding: 0 var(--prod-gutter);
   display: grid; grid-template-columns: 1fr 1fr;
   gap: 60px; align-items: end;
   position: relative; z-index: 1;
@@ -33,9 +33,9 @@
 /* GRID — 3 columns to fit 14 products nicely */
 .prod-grid-section { background: #f8f9fb; padding: 80px 0; }
 .prod-grid-inner {
-  max-width: 1320px; margin: 0 auto; padding: 0 8%;
+  width: 100%; padding: 0 var(--prod-gutter);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
   gap: 24px;
 }
 

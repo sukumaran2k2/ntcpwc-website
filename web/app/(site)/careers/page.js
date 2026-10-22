@@ -1,5 +1,5 @@
 import Careers from '@/views/Careers';
-import { getJobs } from '@/lib/content';
+import { getJobs, getSiteSettings } from '@/lib/content';
 import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata({
@@ -9,5 +9,6 @@ export const metadata = pageMetadata({
 });
 
 export default async function Page() {
-  return <Careers jobs={await getJobs()} />;
+  const [jobs, settings] = await Promise.all([getJobs(), getSiteSettings()]);
+  return <Careers jobs={jobs} careersEmail={settings.careersEmail} />;
 }

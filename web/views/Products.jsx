@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import SmartLink from '@/components/SmartLink';
 
 function ProductsCanvas() {
   const canvasRef = useRef(null);
@@ -67,7 +68,7 @@ export default function Products({ products }) {
       <section className="prod-grid-section">
         <div className="prod-grid-inner">
           {products.map((p, i) => (
-            <a key={p.id} href={`/products/${p.id}`} className="prod-card">
+            <SmartLink key={p.id} href={`/products/${p.id}`} className="prod-card">
               <div className="prod-card__img-wrap">
                 <img src={p.cover} alt={p.name} className="prod-card__img" />
                 <div className="prod-card__overlay" />
@@ -84,7 +85,7 @@ export default function Products({ products }) {
                   </svg>
                 </span>
               </div>
-            </a>
+            </SmartLink>
           ))}
         </div>
       </section>

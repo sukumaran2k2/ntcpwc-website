@@ -1,20 +1,14 @@
 'use strict';
 
-const REVIEWABLE = [
-  'api::service.service',
-  'api::research.research',
-  'api::facility.facility',
-  'api::training.training',
-  'api::program.program',
-  'api::news.news',
-  'api::gallery-album.gallery-album',
-  'api::job-opening.job-opening',
-  'api::person.person',
-  'api::product.product',
-];
+const REVIEWABLE = require('./review-types');
 
 // Everything the public website reads through the REST API.
-const PUBLIC_READ = [...REVIEWABLE, 'api::home-page.home-page', 'api::gallery-page.gallery-page'];
+const PUBLIC_READ = [
+  ...REVIEWABLE,
+  'api::home-page.home-page',
+  'api::gallery-page.gallery-page',
+  'api::site-setting.site-setting',
+];
 
 module.exports = {
   register() {},

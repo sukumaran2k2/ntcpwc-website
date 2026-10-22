@@ -14,7 +14,7 @@
   pointer-events: none; z-index: 0;
 }
 .ppl-hero__inner {
-  max-width: 1320px; margin: 0 auto; padding: 0 8%;
+  max-width: none; margin: 0 auto; padding: 0 var(--page-gutter);
   display: grid; grid-template-columns: 1fr 1fr;
   gap: 60px; align-items: end;
   position: relative; z-index: 1;
@@ -32,7 +32,7 @@
 
 /* BODY */
 .ppl-body { background: #f8f9fb; min-height: 60vh; }
-.ppl-body__inner { max-width: 1320px; margin: 0 auto; padding: 56px 8% 80px; }
+.ppl-body__inner { max-width: none; margin: 0 auto; padding: 56px var(--page-gutter) 80px; }
 
 /* FILTERS */
 .ppl-filters {

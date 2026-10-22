@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo, useEffect, useRef } from 'react';
+import SmartLink from '@/components/SmartLink';
 
 /* ── SAMPLE DATA — replace with real articles ── */
 const CATEGORIES = ['All', 'Press Coverage', 'Press Release', 'Video', 'Award'];
@@ -220,7 +221,7 @@ function formatDate(iso) {
 function ArticleCard({ article, large }) {
   const tag = categoryColors[article.category];
   return (
-    <a href={article.href} className={`media-card ${large ? 'media-card--large' : ''}`} target="_blank" rel="noopener noreferrer">
+    <SmartLink href={article.href} className={`media-card ${large ? 'media-card--large' : ''}`} target="_blank" rel="noopener noreferrer">
       {/* IMAGE / PLACEHOLDER */}
       <div className="media-card__img">
         {article.image
@@ -262,7 +263,7 @@ function ArticleCard({ article, large }) {
           </svg>
         </div>
       </div>
-    </a>
+    </SmartLink>
   );
 }
 
@@ -416,9 +417,9 @@ export default function Media({ articles }) {
             <h3 className="media-contact__heading">Press &amp; media enquiries</h3>
             <p className="media-contact__sub">For interviews, press kits, or high-resolution assets — reach our communications team.</p>
           </div>
-          <a href="mailto:communications@ntcpwc.iitm.ac.in" className="media-contact__btn">
+          <SmartLink href="mailto:communications@ntcpwc.iitm.ac.in" className="media-contact__btn">
             Contact Press Team →
-          </a>
+          </SmartLink>
         </div>
       </section>
 

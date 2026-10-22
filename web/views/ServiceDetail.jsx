@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import SmartLink from '@/components/SmartLink';
 
 export default function ServiceDetail({ service }) {
   const [lightbox, setLightbox] = useState(null);
@@ -9,7 +10,7 @@ export default function ServiceDetail({ service }) {
     return (
       <div className="sd-404">
         <p>Service not found.</p>
-        <a href="/services">← Back to Services</a>
+        <SmartLink href="/services">← Back to Services</SmartLink>
       </div>
     );
   }
@@ -24,12 +25,12 @@ export default function ServiceDetail({ service }) {
           <div className="sd-hero__scrim" />
         </div>
         <div className="sd-hero__content">
-          <a href="/services" className="sd-back">
+          <SmartLink href="/services" className="sd-back">
             <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
               <path fillRule="evenodd" d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z" clipRule="evenodd"/>
             </svg>
             All Services
-          </a>
+          </SmartLink>
           <span className="sd-tag" style={{ color: service.accent }}>{service.tag}</span>
           <h1 className="sd-name">{service.name}</h1>
         </div>
@@ -109,12 +110,12 @@ export default function ServiceDetail({ service }) {
       {/* BACK */}
       <section className="sd-footer">
         <div className="sd-footer__inner">
-          <a href="/services" className="sd-back-btn">
+          <SmartLink href="/services" className="sd-back-btn">
             <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
               <path fillRule="evenodd" d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z" clipRule="evenodd"/>
             </svg>
             Back to all services
-          </a>
+          </SmartLink>
         </div>
       </section>
 

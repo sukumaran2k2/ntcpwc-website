@@ -1,0 +1,12 @@
+{
+  "name": "analytics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "First-party, consent-based visitor analytics for the NTCPWC website",
+  "strapi": {
+    "name": "analytics",
+    "displayName": "Site analytics",
+    "description": "Page views collected from the website (only after visitors consent) and summarised on the admin dashboard.",
+    "kind": "plugin"
+  }
+}

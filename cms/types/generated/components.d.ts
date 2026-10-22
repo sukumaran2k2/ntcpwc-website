@@ -81,6 +81,29 @@ export interface HomeSlide extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedAnnouncement extends Struct.ComponentSchema {
+  collectionName: 'components_shared_announcements';
+  info: {
+    description: "A one-line notice shown above the website's navigation bar";
+    displayName: 'Announcement banner';
+    icon: 'bell';
+  };
+  attributes: {
+    enabled: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    linkLabel: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 40;
+      }>;
+    linkUrl: Schema.Attribute.String;
+    message: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 200;
+      }>;
+    tone: Schema.Attribute.Enumeration<['info', 'success', 'warning']> &
+      Schema.Attribute.DefaultTo<'info'>;
+  };
+}
+
 export interface SharedHighlight extends Struct.ComponentSchema {
   collectionName: 'components_shared_highlights';
   info: {
@@ -89,6 +112,30 @@ export interface SharedHighlight extends Struct.ComponentSchema {
   };
   attributes: {
     description: Schema.Attribute.Text;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SharedLink extends Struct.ComponentSchema {
+  collectionName: 'components_shared_links';
+  info: {
+    displayName: 'Link';
+    icon: 'link';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SharedLinkGroup extends Struct.ComponentSchema {
+  collectionName: 'components_shared_link_groups';
+  info: {
+    displayName: 'Link group';
+    icon: 'bulletList';
+  };
+  attributes: {
+    links: Schema.Attribute.Component<'shared.link', true>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
@@ -155,6 +202,21 @@ export interface SharedSeo extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedSocialLink extends Struct.ComponentSchema {
+  collectionName: 'components_shared_social_links';
+  info: {
+    displayName: 'Social link';
+    icon: 'earth';
+  };
+  attributes: {
+    platform: Schema.Attribute.Enumeration<
+      ['linkedin', 'x', 'youtube', 'facebook', 'instagram']
+    > &
+      Schema.Attribute.Required;
+    url: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedSpecItem extends Struct.ComponentSchema {
   collectionName: 'components_shared_spec_items';
   info: {
@@ -195,11 +257,15 @@ declare module '@strapi/strapi' {
       'home.faq': HomeFaq;
       'home.feature': HomeFeature;
       'home.slide': HomeSlide;
+      'shared.announcement': SharedAnnouncement;
       'shared.highlight': SharedHighlight;
+      'shared.link': SharedLink;
+      'shared.link-group': SharedLinkGroup;
       'shared.list-item': SharedListItem;
       'shared.listing-card': SharedListingCard;
       'shared.photo': SharedPhoto;
       'shared.seo': SharedSeo;
+      'shared.social-link': SharedSocialLink;
       'shared.spec-item': SharedSpecItem;
       'shared.video': SharedVideo;
     }

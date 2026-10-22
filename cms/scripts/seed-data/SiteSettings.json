@@ -1,0 +1,56 @@
+{
+  "siteName": "NTCPWC",
+  "footerDescription": "National Technology Centre for Ports, Waterways and Coasts — advancing maritime science under the Ministry of Ports, Shipping & Waterways, Government of India.",
+  "location": "Chennai, Tamil Nadu · India",
+  "contactEmail": "ntcpwc@iitm.ac.in",
+  "careersEmail": "careers@ntcpwc.iitm.ac.in",
+  "phone": "+91 44 22578915",
+  "govtLine": "Ministry of Ports, Shipping & Waterways · Government of India",
+  "socials": [
+    { "platform": "linkedin", "url": "https://www.linkedin.com/company/national-technology-centre-for-ports-waterways-and-coasts-ntcpwc/posts/?feedView=all" },
+    { "platform": "x", "url": "https://x.com/Ntcpwc_offcl?s=20" },
+    { "platform": "youtube", "url": "https://www.youtube.com/@adminntcpwc1606/videos" }
+  ],
+  "footerGroups": [
+    {
+      "title": "Explore",
+      "links": [
+        { "label": "About NTCPWC", "url": "/about" },
+        { "label": "Facilities", "url": "/facilities" },
+        { "label": "Services", "url": "/services" },
+        { "label": "Products", "url": "/products" },
+        { "label": "Research", "url": "#" }
+      ]
+    },
+    {
+      "title": "Learn",
+      "links": [
+        { "label": "Training & Education", "url": "#" },
+        { "label": "Publications", "url": "#" },
+        { "label": "Programs", "url": "#" },
+        { "label": "Media", "url": "/media" },
+        { "label": "Gallery", "url": "/gallery" }
+      ]
+    },
+    {
+      "title": "Organisation",
+      "links": [
+        { "label": "Leadership", "url": "/about" },
+        { "label": "People Directory", "url": "/people" },
+        { "label": "Careers", "url": "/careers" },
+        { "label": "Tenders", "url": "#" },
+        { "label": "RTI", "url": "#" }
+      ]
+    },
+    {
+      "title": "Connect",
+      "links": [
+        { "label": "Contact Us", "url": "mailto:ntcpwc@iitm.ac.in" },
+        { "label": "IIT Madras", "url": "https://www.iitm.ac.in" },
+        { "label": "Staff Login", "url": "/login" },
+        { "label": "Privacy Policy", "url": "/privacy-policy" },
+        { "label": "Terms of Use", "url": "/terms-of-use" }
+      ]
+    }
+  ]
+}

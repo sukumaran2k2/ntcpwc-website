@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import SmartLink from '@/components/SmartLink';
 
 /* ── DATA ── */
 const reasons = [
@@ -159,7 +160,7 @@ function CareersCanvas() {
 }
 
 /* ── PAGE ── */
-export default function Careers({ jobs }) {
+export default function Careers({ jobs, careersEmail = 'careers@ntcpwc.iitm.ac.in' }) {
   const [activeDept, setActiveDept] = useState('All');
   const [search, setSearch]         = useState('');
   const [expanded, setExpanded]     = useState(null);
@@ -267,13 +268,13 @@ export default function Careers({ jobs }) {
                       <div className="job-row__skills">
                         {job.skills.map(s => <span key={s} className="job-skill">{s}</span>)}
                       </div>
-                      <a
-                        href={`mailto:careers@ntcpwc.iitm.ac.in?subject=Application for ${encodeURIComponent(job.title)}`}
+                      <SmartLink
+                        href={`mailto:${careersEmail}?subject=Application for ${encodeURIComponent(job.title)}`}
                         className="job-apply-btn"
                         onClickCapture={e => e.stopPropagation()}
                       >
                         Apply for this role →
-                      </a>
+                      </SmartLink>
                     </div>
                   </div>
                 </div>

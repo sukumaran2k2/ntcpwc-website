@@ -1,0 +1,11 @@
+{
+  "name": "ops",
+  "version": "1.0.0",
+  "private": true,
+  "strapi": {
+    "name": "ops",
+    "displayName": "Website tools",
+    "description": "Review queue, content health, website refresh and review rules for the NTCPWC website.",
+    "kind": "plugin"
+  }
+}

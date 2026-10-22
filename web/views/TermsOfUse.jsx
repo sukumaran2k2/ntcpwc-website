@@ -1,5 +1,7 @@
 'use client';
 
+import SmartLink from '@/components/SmartLink';
+
 
 const sections = [
   { id: 'acceptance',    title: '1. Acceptance of Terms' },
@@ -35,7 +37,7 @@ export default function TermsOfUse() {
           <ul className="policy-toc__list">
             {sections.map(s => (
               <li key={s.id} className="policy-toc__item">
-                <a href={`#${s.id}`}>{s.title}</a>
+                <SmartLink href={`#${s.id}`}>{s.title}</SmartLink>
               </li>
             ))}
           </ul>
@@ -102,7 +104,7 @@ export default function TermsOfUse() {
 
           <div className="policy-section" id="research">
             <h2>9. Research & Technology Content</h2>
-            <p>Information about NTCPWC's products, facilities and research is provided for general awareness. Detailed technical specifications, proprietary technology details and deployment information remain confidential and are subject to separate agreements. Please contact <a href="mailto:ntcpwc@iitm.ac.in">ntcpwc@iitm.ac.in</a> for licensing, collaboration or commercial enquiries.</p>
+            <p>Information about NTCPWC's products, facilities and research is provided for general awareness. Detailed technical specifications, proprietary technology details and deployment information remain confidential and are subject to separate agreements. Please contact <SmartLink href="mailto:ntcpwc@iitm.ac.in">ntcpwc@iitm.ac.in</SmartLink> for licensing, collaboration or commercial enquiries.</p>
           </div>
 
           <div className="policy-section" id="governing">
@@ -121,7 +123,7 @@ export default function TermsOfUse() {
             <div className="policy-contact">
               <strong>NTCPWC — National Technology Centre for Ports, Waterways and Coasts</strong><br />
               IIT Madras Campus, Chennai — 600 036, Tamil Nadu, India<br />
-              Email: <a href="mailto:ntcpwc@iitm.ac.in">ntcpwc@iitm.ac.in</a><br />
+              Email: <SmartLink href="mailto:ntcpwc@iitm.ac.in">ntcpwc@iitm.ac.in</SmartLink><br />
               Phone: +91 44 22578915
             </div>
           </div>

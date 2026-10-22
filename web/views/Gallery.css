@@ -34,9 +34,9 @@
 }
 
 .gal-hero__inner {
-  max-width: 1320px;
+  max-width: none;
   margin: 0 auto;
-  padding: 0 8%;
+  padding: 0 var(--page-gutter);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 60px;
@@ -147,9 +147,9 @@
 }
 
 .gal-filterbar__inner {
-  max-width: 1320px;
+  max-width: none;
   margin: 0 auto;
-  padding: 0 6%;
+  padding: 0 var(--page-gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -331,9 +331,9 @@
 }
 
 .gal-results-inner {
-  max-width: 1320px;
+  max-width: none;
   margin: 0 auto;
-  padding: 0 6%;
+  padding: 0 var(--page-gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -364,9 +364,9 @@
 .gal-layout--classic { padding: 40px 0 80px; }
 
 .gal-layout--classic .gal-content-inner {
-  max-width: 1320px;
+  max-width: none;
   margin: 0 auto;
-  padding: 0 6%;
+  padding: 0 var(--page-gutter);
 }
 
 .gal-layout--classic .gal-grid {
@@ -881,7 +881,7 @@
 .gal-layout--mosaic .gal-grid--list {
   grid-template-columns: 1fr;
   grid-auto-rows: auto;
-  max-width: 1320px;
+  max-width: none;
   margin: 0 auto;
 }
 
@@ -1125,7 +1125,7 @@
 }
 
 @media (max-width: 768px) {
-  .gal-filterbar__inner { flex-direction: column; align-items: flex-start; padding: 12px 6%; gap: 10px; }
+  .gal-filterbar__inner { flex-direction: column; align-items: flex-start; padding: 12px var(--page-gutter); gap: 10px; }
   .gal-filterbar__right { width: 100%; flex-wrap: wrap; }
   .gal-search { flex: 1; }
   .gal-search__input { width: 100%; }

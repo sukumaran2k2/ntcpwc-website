@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from "react";
+import SmartLink from '@/components/SmartLink';
 
 function FacilitiesCanvas() {
   const canvasRef = useRef(null);
@@ -224,7 +225,7 @@ export default function Facilities({ facilities }) {
       <section className="fac-grid-section">
         <div className="fac-grid-inner">
           {facilities.map((f, i) => (
-            <a key={f.id} href={f.path} target="_blank" className="fac-card">
+            <SmartLink key={f.id} href={f.path} target="_blank" className="fac-card">
               <div className="fac-card__img-wrap">
                 <img src={f.cover} alt={f.name} className="fac-card__img" />
                 <div className="fac-card__overlay" />
@@ -254,7 +255,7 @@ export default function Facilities({ facilities }) {
                   </svg>
                 </span>
               </div>
-            </a>
+            </SmartLink>
           ))}
         </div>
       </section>

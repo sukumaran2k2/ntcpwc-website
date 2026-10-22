@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_shared_announcements",
+  "info": {
+    "displayName": "Announcement banner",
+    "icon": "bell",
+    "description": "A one-line notice shown above the website's navigation bar"
+  },
+  "options": {},
+  "attributes": {
+    "enabled": { "type": "boolean", "default": false },
+    "message": { "type": "string", "maxLength": 200 },
+    "linkLabel": { "type": "string", "maxLength": 40 },
+    "linkUrl": { "type": "string" },
+    "tone": { "type": "enumeration", "enum": ["info", "success", "warning"], "default": "info" }
+  }
+}

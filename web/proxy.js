@@ -4,7 +4,7 @@ import { NextResponse } from 'next/server';
 // Next.js routes are case-sensitive, so send any mis-cased section name to the lowercase route.
 const SECTIONS = new Set([
   'about', 'services', 'research', 'facilities', 'training', 'programs', 'media', 'gallery',
-  'careers', 'people', 'products', 'privacy-policy', 'terms-of-use', 'login',
+  'careers', 'people', 'products', 'privacy-policy', 'terms-of-use', 'login', 'staff',
 ]);
 
 export function proxy(request) {

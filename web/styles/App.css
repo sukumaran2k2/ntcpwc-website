@@ -17,6 +17,7 @@
   --fs-base:    16px;
   /* side spacing for full-width sections (navbar, gallery mosaic) so their edges line up */
   --edge-gutter: clamp(12px, 1.6vw, 28px);
+  --page-gutter: clamp(20px, 3vw, 56px);
 }
 
 /* ── DARK ── */
