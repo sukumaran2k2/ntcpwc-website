@@ -40,10 +40,22 @@
         "images"
       ]
     },
+    "bannerImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
     "overview": {
       "type": "text"
     },
     "specs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.spec-item"
+    },
+    "implementations": {
       "type": "component",
       "repeatable": true,
       "component": "shared.spec-item"

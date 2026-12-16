@@ -28,6 +28,9 @@
   border-bottom: 1px solid var(--border);
 }
 .staff-header__inner {
+  /* the site navbar styles every <header> as a flex row, so fill it explicitly or this shrinks to its content */
+  width: 100%;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -213,7 +216,7 @@ a.sq-item:hover { background: var(--bg-alt); }
   .staff-header__inner { flex-wrap: wrap; }
   .staff-title { display: none; }
   .staff-header__spacer { display: none; }
-  .staff-user { align-items: flex-start; margin-right: auto; }
+  .staff-user { align-items: flex-end; margin-left: auto; }
   .sb-row { grid-template-columns: 1fr; gap: 4px; }
   .st-pair, .st-pair--three { grid-template-columns: 1fr; }
 }

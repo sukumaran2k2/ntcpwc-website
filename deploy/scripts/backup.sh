@@ -17,9 +17,11 @@ echo "[$(date '+%Y-%m-%d %H:%M:%S')] Starting backup..."
 mkdir -p "${BACKUP_DIR}/db" "${BACKUP_DIR}/uploads"
 
 # ─── Database backup ─────────────────────────────────────────────────────────
+# Postgres runs in its own stack (docker-compose.db.yml), container name "ntcpwc-pg" —
+# we talk to it directly by container name so this script doesn't care which compose
+# file (or host) manages it.
 DB_BACKUP="${BACKUP_DIR}/db/ntcpwc_${TIMESTAMP}.sql.gz"
-docker compose -f "${COMPOSE_DIR}/docker-compose.yml" exec -T postgres \
-  pg_dump -U "${DATABASE_USERNAME}" "${DATABASE_NAME}" | gzip > "${DB_BACKUP}"
+docker exec ntcpwc-pg pg_dump -U "${DATABASE_USERNAME}" "${DATABASE_NAME}" | gzip > "${DB_BACKUP}"
 echo "  ✓ Database backup: ${DB_BACKUP}"
 
 # ─── Uploads backup ──────────────────────────────────────────────────────────

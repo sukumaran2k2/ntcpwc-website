@@ -13,10 +13,9 @@ UPLOADS_BACKUP="${2:-}"
 echo "⚠️  This will REPLACE the current database. Press Ctrl+C to cancel."
 sleep 5
 
-# Restore database
+# Restore database (Postgres runs in its own stack, container name "ntcpwc-pg")
 echo "Restoring database from ${DB_BACKUP}..."
-gunzip -c "${DB_BACKUP}" | docker compose -f "${COMPOSE_DIR}/docker-compose.yml" exec -T postgres \
-  psql -U "${DATABASE_USERNAME}" "${DATABASE_NAME}"
+gunzip -c "${DB_BACKUP}" | docker exec -i ntcpwc-pg psql -U "${DATABASE_USERNAME}" "${DATABASE_NAME}"
 echo "  ✓ Database restored"
 
 # Restore uploads (optional)

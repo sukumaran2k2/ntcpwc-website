@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useApp } from "../context/AppContext";
 import SmartLink from '@/components/SmartLink';
 import { useConsent, hasConsent, deleteCookie } from '@/lib/consent';
+import { useTTS } from '@/components/TextToSpeech';
 
 // Logos live in /public/assets/ — referenced as static URLs
 const logoLight = "/assets/logo-light.png";
@@ -208,6 +209,7 @@ export default function Navbar({ facilitiesItems, productsItems }) {
   }, [functional]);
 
   const currentLang = languages.find((l) => l.code === activeLang);
+  const tts = useTTS();
 
   // Full screen via the Fullscreen API (Safari/iPad still need the webkit-prefixed version).
   // The button only renders where it works — e.g. not on iPhone.
@@ -493,6 +495,27 @@ export default function Navbar({ facilitiesItems, productsItems }) {
                 </button>
               )}
 
+              {/* TEXT TO SPEECH */}
+              {tts?.supported && (
+                <button
+                  className={`util-btn tts-nav-btn ${tts.playing ? 'tts-nav-btn--active' : ''}`}
+                  onClick={tts.playing || tts.paused ? tts.stop : tts.toggle}
+                  title={tts.playing || tts.paused ? 'Stop speech' : 'Read page aloud'}
+                  aria-label={tts.playing || tts.paused ? 'Stop speech' : 'Read page aloud'}
+                >
+                  {tts.playing && !tts.paused ? (
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15">
+                      <rect x="6" y="6" width="12" height="12" rx="2"/>
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="15" height="15">
+                      <path d="M11 5L6 9H2v6h4l5 4V5z" strokeLinecap="round" strokeLinejoin="round"/>
+                      <path d="M15.54 8.46a5 5 0 010 7.07" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  )}
+                </button>
+              )}
+
               {/* LANGUAGE SWITCHER */}
               <div className="lang-wrap" ref={langRef}>
                 <button
@@ -635,6 +658,33 @@ export default function Navbar({ facilitiesItems, productsItems }) {
               {theme === "light" ? "🌙 Dark" : "☀️ Light"}
             </button>
           </div>
+          {tts?.supported && (
+            <button
+              className="mob-btn mob-tts-btn"
+              onClick={() => {
+                if (tts.playing || tts.paused) { tts.stop(); }
+                else { tts.toggle(); }
+                closeMenu();
+              }}
+            >
+              {tts.playing && !tts.paused ? (
+                <>
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                    <rect x="6" y="6" width="12" height="12" rx="2"/>
+                  </svg>
+                  Stop Speech
+                </>
+              ) : (
+                <>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="14" height="14">
+                    <path d="M11 5L6 9H2v6h4l5 4V5z" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M15.54 8.46a5 5 0 010 7.07" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Read Aloud
+                </>
+              )}
+            </button>
+          )}
           {canFullscreen && (
             <button
               className="mob-btn mob-fullscreen-btn"

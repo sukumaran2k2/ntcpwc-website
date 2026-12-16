@@ -7,6 +7,7 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import CookieBanner from './CookieBanner';
 import NamiBot from './NamiBot';
+import TextToSpeech from './TextToSpeech';
 
 export default function SiteChrome({ menus, settings, children }) {
   const [preloaderDone, setPreloaderDone] = useState(false);
@@ -16,7 +17,7 @@ export default function SiteChrome({ menus, settings, children }) {
   }, []);
 
   return (
-    <>
+    <TextToSpeech>
       <Preloader />
       <AnnouncementBar announcement={settings?.announcement} />
       <Navbar {...menus} />
@@ -24,6 +25,6 @@ export default function SiteChrome({ menus, settings, children }) {
       <Footer settings={settings} />
       {preloaderDone && <CookieBanner />}
       {preloaderDone && <NamiBot />}
-    </>
+    </TextToSpeech>
   );
 }

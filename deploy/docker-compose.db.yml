@@ -1,0 +1,47 @@
+version: '3.9'
+
+# Standalone database stack — started/stopped/upgraded independently of docker-compose.yml
+# (the cms/web app stack). Both stacks share the external "ntcpwc_shared" Docker network
+# so the app containers can reach Postgres by its service name without exposing the
+# database port to the host or the internet.
+#
+# One-time setup on the server:
+#   docker network create ntcpwc_shared
+#
+# Start/stop the database on its own:
+#   docker compose -f deploy/docker-compose.db.yml up -d
+#   docker compose -f deploy/docker-compose.db.yml down      # does NOT delete data (named volume)
+#
+# Upgrading Postgres, restarting for maintenance, etc. no longer requires touching
+# the cms/web containers at all.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ntcpwc-pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME:-ntcpwc_cms}
+      POSTGRES_USER: ${DATABASE_USERNAME:-strapi}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?Database password is required}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DATABASE_USERNAME:-strapi}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    # Only reachable from this same server (for psql/pgAdmin during maintenance),
+    # never exposed to the internet. The cms container reaches it via the shared
+    # Docker network below, not through this port mapping.
+    ports:
+      - "127.0.0.1:5432:5432"
+    networks:
+      - ntcpwc_shared
+
+volumes:
+  postgres_data:
+
+networks:
+  ntcpwc_shared:
+    external: true

@@ -79,7 +79,7 @@ export async function getProducts() {
 
 export async function getProduct(slug) {
   const p = await findBySlug('products', slug, {
-    populate: { ...DETAIL_POPULATE, features: true, videos: { populate: { file: true } } },
+    populate: { ...DETAIL_POPULATE, bannerImage: true, implementations: true, features: true, videos: { populate: { file: true } } },
   });
   if (!p) return null;
   return {
@@ -87,8 +87,10 @@ export async function getProduct(slug) {
     tag: p.tag,
     accent: p.accent,
     layout: p.layout ?? 'standard',
+    bannerImage: mediaUrl(p.bannerImage),
     overview: p.overview ?? '',
     specs: specs(p.specs),
+    implementations: specs(p.implementations),
     features: (p.features ?? []).map((f) => f.text),
     photos: photos(p.photos),
     video: p.videos?.length ? p.videos.map((v) => ({ src: mediaUrl(v.file), caption: v.caption ?? '' })) : null,
@@ -160,6 +162,7 @@ export async function getFacility(slug) {
     name: f.name,
     tag: f.tag,
     accent: f.accent,
+    layout: f.layout ?? 'standard',
     overview: f.overview ?? '',
     specs: specs(f.specs),
     research: (f.researchAreas ?? []).map((r) => r.text),

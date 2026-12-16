@@ -462,6 +462,8 @@ export interface ApiFacilityFacility extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    layout: Schema.Attribute.Enumeration<['standard', 'gallery', 'minimal']> &
+      Schema.Attribute.DefaultTo<'standard'>;
     listingCard: Schema.Attribute.Component<'shared.listing-card', false>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -746,11 +748,13 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 7;
       }>;
+    bannerImage: Schema.Attribute.Media<'images'>;
     coverImage: Schema.Attribute.Media<'images'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     features: Schema.Attribute.Component<'shared.list-item', true>;
+    implementations: Schema.Attribute.Component<'shared.spec-item', true>;
     layout: Schema.Attribute.Enumeration<['standard', 'showcase', 'compact']> &
       Schema.Attribute.DefaultTo<'standard'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;

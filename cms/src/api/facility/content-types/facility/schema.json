@@ -73,6 +73,15 @@
         "videos"
       ]
     },
+    "layout": {
+      "type": "enumeration",
+      "enum": [
+        "standard",
+        "gallery",
+        "minimal"
+      ],
+      "default": "standard"
+    },
     "order": {
       "type": "integer",
       "default": 100

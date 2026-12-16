@@ -66,6 +66,26 @@ function PhotoGrid({ photos, onSelect }) {
   );
 }
 
+function ImplementationSection({ implementations, accent }) {
+  if (!implementations || implementations.length === 0) return null;
+  return (
+    <section className="pd-implementation" style={{ "--accent": accent }}>
+      <div className="pd-implementation__inner">
+        <p className="pd-eyebrow">Current Implementation</p>
+        <h2 className="pd-heading">Where it's deployed.</h2>
+        <div className="pd-impl-grid">
+          {implementations.map((s, i) => (
+            <div key={i} className="pd-impl-row">
+              <span className="pd-impl-row__label">{s.label}</span>
+              <span className="pd-impl-row__value">{s.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function VideoSection({ video }) {
   if (!video || video.length === 0) return null;
   return (
@@ -151,6 +171,8 @@ function StandardLayout({ product, lightbox, setLightbox }) {
           </ul>
         </div>
       </section>
+
+      <ImplementationSection implementations={product.implementations} accent={product.accent} />
 
       {/* GALLERY */}
       <section className="pd-gallery">
@@ -240,6 +262,8 @@ function ShowcaseLayout({ product, lightbox, setLightbox }) {
         </section>
       )}
 
+      <ImplementationSection implementations={product.implementations} accent={product.accent} />
+
       {/* SPECS */}
       {product.specs.length > 0 && (
         <section className="pd-specs pd-specs--showcase">
@@ -268,12 +292,24 @@ function ShowcaseLayout({ product, lightbox, setLightbox }) {
 function CompactLayout({ product, lightbox, setLightbox }) {
   return (
     <>
-      {/* SLIM HEADER */}
-      <section className="pd-compact-header" style={{ "--accent": product.accent }}>
+      {/* SLIM HEADER (optionally with a banner photo behind it) */}
+      <section
+        className={`pd-compact-header${product.bannerImage ? ' pd-compact-header--photo' : ''}`}
+        style={{ "--accent": product.accent }}
+      >
+        {product.bannerImage && (
+          <div className="pd-compact-header__img-wrap">
+            <img src={product.bannerImage} alt="" className="pd-compact-header__img" />
+          </div>
+        )}
         <div className="pd-compact-header__inner">
           <BackLink />
-          <span className="pd-tag" style={{ color: product.accent }}>{product.tag}</span>
-          <h1 className="pd-compact-title">{product.name}</h1>
+          {!product.bannerImage && (
+            <>
+              <span className="pd-tag" style={{ color: product.accent }}>{product.tag}</span>
+              <h1 className="pd-compact-title">{product.name}</h1>
+            </>
+          )}
         </div>
       </section>
 
@@ -322,6 +358,8 @@ function CompactLayout({ product, lightbox, setLightbox }) {
           </aside>
         </div>
       </section>
+
+      <ImplementationSection implementations={product.implementations} accent={product.accent} />
 
       {/* REMAINING PHOTOS */}
       {product.photos.length > 1 && (

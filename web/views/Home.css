@@ -252,9 +252,9 @@
 ═══════════════ */
 .features { background: #fff; border-bottom: 1px solid #eef0f3; }
 .features__inner {
-  width: 100%; padding: 96px var(--home-gutter);
+  width: 100%; padding: 96px 0 96px var(--home-gutter);
   display: grid; grid-template-columns: 340px 1fr;
-  gap: 80px; align-items: start;
+  gap: 120px; align-items: start;
 }
 .features__header { position: sticky; top: 120px; }
 .features__sub {
@@ -274,7 +274,7 @@
   transition: background 0.2s;
   cursor: default;
 }
-.feat-card:hover { background: #f8f9fb; margin: 0 -28px; padding: 28px 28px; }
+.feat-card:hover { background: #f8f9fb; margin: 0 0 0 -28px; padding: 28px 0 28px 28px; }
 .feat-card__icon {
   color: #1a3762;
   display: flex; align-items: center; justify-content: center;
