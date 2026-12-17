@@ -604,6 +604,41 @@ export interface ApiHomePageHomePage extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiInquiryInquiry extends Struct.CollectionTypeSchema {
+  collectionName: 'inquiries';
+  info: {
+    description: 'Inquiries submitted through product page contact forms. Not readable through the public API.';
+    displayName: 'Product Inquiry';
+    pluralName: 'inquiries';
+    singularName: 'inquiry';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    email: Schema.Attribute.Email & Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::inquiry.inquiry'
+    > &
+      Schema.Attribute.Private;
+    message: Schema.Attribute.Text & Schema.Attribute.Required;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    productName: Schema.Attribute.String;
+    productSlug: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    status: Schema.Attribute.Enumeration<['new', 'contacted', 'closed']> &
+      Schema.Attribute.DefaultTo<'new'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiJobOpeningJobOpening extends Struct.CollectionTypeSchema {
   collectionName: 'job_openings';
   info: {
@@ -749,13 +784,23 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
         maxLength: 7;
       }>;
     bannerImage: Schema.Attribute.Media<'images'>;
+    benefitCards: Schema.Attribute.Component<'shared.highlight', true>;
+    brochure: Schema.Attribute.Media<'files'>;
+    category: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::solution-area.solution-area'
+    >;
     coverImage: Schema.Attribute.Media<'images'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    faqs: Schema.Attribute.Component<'shared.faq', true>;
+    featureCards: Schema.Attribute.Component<'shared.highlight', true>;
     features: Schema.Attribute.Component<'shared.list-item', true>;
     implementations: Schema.Attribute.Component<'shared.spec-item', true>;
-    layout: Schema.Attribute.Enumeration<['standard', 'showcase', 'compact']> &
+    layout: Schema.Attribute.Enumeration<
+      ['standard', 'showcase', 'compact', 'feature']
+    > &
       Schema.Attribute.DefaultTo<'standard'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -777,6 +822,7 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
     seo: Schema.Attribute.Component<'shared.seo', false>;
     slug: Schema.Attribute.UID<'name'> & Schema.Attribute.Required;
     specs: Schema.Attribute.Component<'shared.spec-item', true>;
+    subcategoryName: Schema.Attribute.String;
     tag: Schema.Attribute.String;
     tagline: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
@@ -959,6 +1005,39 @@ export interface ApiSiteSettingSiteSetting extends Struct.SingleTypeSchema {
     publishedAt: Schema.Attribute.DateTime;
     siteName: Schema.Attribute.String & Schema.Attribute.DefaultTo<'NTCPWC'>;
     socials: Schema.Attribute.Component<'shared.social-link', true>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiSolutionAreaSolutionArea
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'solution_areas';
+  info: {
+    displayName: 'Solution Area';
+    pluralName: 'solution-areas';
+    singularName: 'solution-area';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::solution-area.solution-area'
+    > &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    order: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<100>;
+    products: Schema.Attribute.Relation<'oneToMany', 'api::product.product'>;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'name'> & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1604,6 +1683,7 @@ declare module '@strapi/strapi' {
       'api::gallery-album.gallery-album': ApiGalleryAlbumGalleryAlbum;
       'api::gallery-page.gallery-page': ApiGalleryPageGalleryPage;
       'api::home-page.home-page': ApiHomePageHomePage;
+      'api::inquiry.inquiry': ApiInquiryInquiry;
       'api::job-opening.job-opening': ApiJobOpeningJobOpening;
       'api::news.news': ApiNewsNews;
       'api::person.person': ApiPersonPerson;
@@ -1612,6 +1692,7 @@ declare module '@strapi/strapi' {
       'api::research.research': ApiResearchResearch;
       'api::service.service': ApiServiceService;
       'api::site-setting.site-setting': ApiSiteSettingSiteSetting;
+      'api::solution-area.solution-area': ApiSolutionAreaSolutionArea;
       'api::subscriber.subscriber': ApiSubscriberSubscriber;
       'api::training.training': ApiTrainingTraining;
       'plugin::analytics.pageview': PluginAnalyticsPageview;

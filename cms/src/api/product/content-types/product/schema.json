@@ -47,6 +47,13 @@
         "images"
       ]
     },
+    "brochure": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "files"
+      ]
+    },
     "overview": {
       "type": "text"
     },
@@ -75,14 +82,39 @@
       "repeatable": true,
       "component": "shared.video"
     },
+    "faqs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.faq"
+    },
+    "featureCards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.highlight"
+    },
+    "benefitCards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.highlight"
+    },
     "layout": {
       "type": "enumeration",
       "enum": [
         "standard",
         "showcase",
-        "compact"
+        "compact",
+        "feature"
       ],
       "default": "standard"
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::solution-area.solution-area",
+      "inversedBy": "products"
+    },
+    "subcategoryName": {
+      "type": "string"
     },
     "order": {
       "type": "integer",

@@ -104,6 +104,18 @@ export interface SharedAnnouncement extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedFaq extends Struct.ComponentSchema {
+  collectionName: 'components_shared_faqs';
+  info: {
+    displayName: 'FAQ';
+    icon: 'question';
+  };
+  attributes: {
+    answer: Schema.Attribute.Text & Schema.Attribute.Required;
+    question: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedHighlight extends Struct.ComponentSchema {
   collectionName: 'components_shared_highlights';
   info: {
@@ -112,6 +124,23 @@ export interface SharedHighlight extends Struct.ComponentSchema {
   };
   attributes: {
     description: Schema.Attribute.Text;
+    icon: Schema.Attribute.Enumeration<
+      [
+        'waves',
+        'ship',
+        'chart',
+        'calendar',
+        'pilot',
+        'mobile',
+        'gear',
+        'shield',
+        'trending-up',
+        'package',
+        'clock',
+        'leaf',
+        'crane',
+      ]
+    >;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
@@ -229,6 +258,7 @@ export interface SharedSpecItem extends Struct.ComponentSchema {
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 255;
       }>;
+    logo: Schema.Attribute.Media<'images'>;
     value: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
@@ -258,6 +288,7 @@ declare module '@strapi/strapi' {
       'home.feature': HomeFeature;
       'home.slide': HomeSlide;
       'shared.announcement': SharedAnnouncement;
+      'shared.faq': SharedFaq;
       'shared.highlight': SharedHighlight;
       'shared.link': SharedLink;
       'shared.link-group': SharedLinkGroup;

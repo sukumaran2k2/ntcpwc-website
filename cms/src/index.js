@@ -8,6 +8,7 @@ const PUBLIC_READ = [
   'api::home-page.home-page',
   'api::gallery-page.gallery-page',
   'api::site-setting.site-setting',
+  'api::solution-area.solution-area',
 ];
 
 module.exports = {
