@@ -218,6 +218,16 @@
   border-right: 1px solid #eef0f3;
   height: 80px; flex-shrink: 0;
 }
+.clients__logo {
+  max-height: 46px; max-width: 150px; width: auto; height: auto;
+  object-fit: contain; display: block;
+  transition: transform 0.2s;
+}
+.clients__item:hover .clients__logo { transform: scale(1.06); }
+.clients__name {
+  font-size: 13px; font-weight: 800; letter-spacing: 0.3px;
+  color: #6b7280; white-space: nowrap;
+}
 .clients__placeholder {
   display: flex; align-items: center; justify-content: center;
   height: 40px; padding: 0 18px;

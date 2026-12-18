@@ -7,6 +7,7 @@ export interface HomeClient extends Struct.ComponentSchema {
     icon: 'building';
   };
   attributes: {
+    logo: Schema.Attribute.Media<'images'>;
     name: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }

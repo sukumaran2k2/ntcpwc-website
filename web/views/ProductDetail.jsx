@@ -784,9 +784,11 @@ function FeatureLayout({ product, setLightbox }) {
               </div>
             </div>
             <div className="pd-fx-stat-card" style={{ "--accent": product.accent }}>
-              <p className="pd-fx-stat-card__num">{product.implementations.length} Major Ports</p>
+              <p className="pd-fx-stat-card__num">Real-Time, Every Transit</p>
               <p className="pd-fx-stat-card__desc">
-                Implementation across {product.implementations.map((p) => p.label).join(', ')}.
+                Continuously forecasts the maximum and minimum permissible under-keel clearance from live
+                tide, wave, current and vessel motion data &mdash; giving pilots real-time visibility from
+                berth to open water.
               </p>
               <div className="pd-fx-stat-card__footer">
                 <p>Developed by</p>

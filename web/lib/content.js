@@ -344,7 +344,7 @@ export async function getHome() {
       slides: IMAGE,
       features: true,
       facilityTiles: IMAGE,
-      clients: true,
+      clients: { populate: { logo: true } },
       faqs: true,
       seo: { populate: { shareImage: true } },
     },
@@ -362,7 +362,7 @@ export async function getHome() {
     })),
     features: (h?.features ?? []).map((f) => ({ icon: f.icon, title: f.title, body: f.body ?? '' })),
     facilities: (h?.facilityTiles ?? []).map((t) => ({ name: t.name, tag: t.tag, img: mediaUrl(t.image), href: t.link })),
-    clients: (h?.clients ?? []).map((c) => ({ name: c.name })),
+    clients: (h?.clients ?? []).map((c) => ({ name: c.name, logo: mediaUrl(c.logo) })),
     faqs: (h?.faqs ?? []).map((f) => ({ q: f.question, a: f.answer })),
     seo: h?.seo ? seoOf(h, {}) : null,
   };
