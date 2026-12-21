@@ -109,10 +109,34 @@
   margin-left: calc(-1 * var(--pd-gutter));
   margin-right: calc(-1 * (var(--pd-gutter) + 64px + 420px));
 }
+/* Sliding variant: only cancel the section's own left gutter so its content still
+   lines up with Key Features above it, without bleeding under the sticky sidebar. */
+.pd-implementation--align {
+  width: auto;
+  margin-top: 40px;
+  margin-left: calc(-1 * var(--pd-gutter));
+}
+.pd-impl-grid-wrap { display: flex; align-items: center; gap: 8px; margin-top: 8px; min-width: 0; }
 .pd-impl-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 20px; margin-top: 8px;
+  gap: 20px; flex: 1 1 auto; min-width: 0;
 }
+.pd-impl-grid--scroll {
+  /* No scroll-behavior:smooth here — the auto-scroll sets scrollLeft every frame,
+     and CSS smooth-scrolling would animate (and fight with) each of those tiny
+     steps too, which is what caused the stutter/stall. Arrow clicks still get a
+     smooth animation because they explicitly pass behavior:'smooth' to scrollBy. */
+  display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+}
+.pd-impl-grid--scroll::-webkit-scrollbar { display: none; }
+.pd-impl-grid--scroll .pd-impl-row { flex: 0 0 260px; }
+.pd-impl-arrow {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--pd-card); border: 1px solid var(--pd-border); color: var(--pd-heading);
+  cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.pd-impl-arrow:hover { background: var(--accent, #0067b8); border-color: var(--accent, #0067b8); color: #fff; }
 .pd-impl-row {
   display: flex; flex-direction: column; gap: 6px;
   padding: 22px 24px; border-radius: 12px;
@@ -156,6 +180,33 @@
 .pd-photo:hover .pd-photo__overlay { background: rgba(0,0,0,0.35); }
 .pd-photo__overlay svg { opacity: 0; transition: opacity 0.3s; }
 .pd-photo:hover .pd-photo__overlay svg { opacity: 1; }
+
+/* GALLERY REEL — a continuously drifting strip instead of the implementation
+   section's click-to-slide pattern, used once there's enough media (>4 items)
+   that a plain wrapping grid would run long. Pure CSS animation (not the rAF
+   scroll-position approach used elsewhere) since nothing here needs to be
+   draggable or paused mid-position — just a slow ambient loop. */
+.pd-gallery__viewport {
+  position: relative; overflow: hidden; margin-top: 8px;
+}
+.pd-gallery__viewport::before, .pd-gallery__viewport::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 64px; z-index: 2; pointer-events: none;
+}
+.pd-gallery__viewport::before { left: 0; background: linear-gradient(to right, var(--pd-bg), transparent); }
+.pd-gallery__viewport::after { right: 0; background: linear-gradient(to left, var(--pd-bg), transparent); }
+.pd-photo-grid--reel {
+  display: flex; flex-wrap: nowrap; gap: 14px; width: max-content;
+  animation: pd-gallery-drift 36s linear infinite;
+}
+.pd-photo-grid--reel .pd-photo { flex: 0 0 280px; }
+.pd-gallery__viewport:hover .pd-photo-grid--reel { animation-play-state: paused; }
+@keyframes pd-gallery-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd-photo-grid--reel { animation: none; }
+}
 
 /* VIDEO */
 .pd-video { background: var(--pd-bg-alt); border-bottom: 1px solid var(--pd-border); width: 100%; }
@@ -477,7 +528,12 @@
 .pd-compact-spec__value { font-size: 15px; font-weight: 600; color: var(--pd-heading); }
 
 @media (max-width: 900px) {
-  .pd-compact-body__inner { grid-template-columns: 1fr; gap: 32px; }
+  /* minmax(0, 1fr), not a bare 1fr: a plain 1fr track still respects its
+     widest child's min-content size, so the sliding implementation row (wide,
+     non-wrapping, doubled content) would blow this track — and with it every
+     other flattened child sharing it, including Specs/Brochure/Key Features —
+     out past the viewport, dragging the whole page into horizontal scroll. */
+  .pd-compact-body__inner { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .pd-compact-header--photo .pd-compact-header__inner { padding: 18px var(--pd-gutter); }
 
   /* flatten main/aside so their sections can interleave: Overview, then Specs,
@@ -491,6 +547,7 @@
   .pd-compact-features-block { order: 5; }
   /* single column now — only the gutter needs cancelling, no sidebar/gap to account for */
   .pd-implementation--bleed { order: 6; width: auto; margin-top: 0; margin-right: calc(-1 * var(--pd-gutter)); }
+  .pd-implementation--align { order: 6; width: auto; margin-top: 0; }
 }
 
 @media (max-width: 600px) {
@@ -578,7 +635,24 @@
 .pd-fx-impl__col { min-width: 0; }
 .pd-fx-impl__desc { font-size: 14px; color: var(--pd-text); line-height: 1.75; margin: -8px 0 0; }
 .pd-fx-impl__row { display: flex; gap: 20px; align-items: flex-start; min-width: 0; }
+.pd-fx-impl__ports-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .pd-fx-impl__ports { display: flex; gap: 16px; flex: 0 1 auto; min-width: 0; }
+.pd-fx-impl__ports--scroll {
+  /* No scroll-behavior:smooth — the auto-scroll writes scrollLeft every frame and
+     CSS smooth-scrolling would animate (and fight with) each tiny step, causing
+     the stutter/stall. Arrow clicks still animate via scrollBy's own behavior:'smooth'. */
+  overflow-x: auto; scrollbar-width: none;
+  max-width: calc(300px * 4 + 16px * 3);
+}
+.pd-fx-impl__ports--scroll::-webkit-scrollbar { display: none; }
+.pd-fx-impl__ports--scroll .pd-fx-port-card { flex: 0 0 300px; }
+.pd-fx-impl__arrow {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--pd-card); border: 1px solid var(--pd-border); color: var(--pd-heading);
+  cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.pd-fx-impl__arrow:hover { background: var(--accent, #0067b8); border-color: var(--accent, #0067b8); color: #fff; }
 .pd-fx-port-card {
   background: var(--pd-card); border: 1px solid var(--pd-border); border-radius: 12px; overflow: hidden;
   flex: 0 1 300px; min-width: 0;
@@ -592,6 +666,8 @@
 @media (min-width: 1200px) {
   .pd-fx-impl__row { gap: 36px; }
   .pd-fx-port-card { flex-basis: 400px; }
+  .pd-fx-impl__ports--scroll { max-width: calc(400px * 4 + 16px * 3); }
+  .pd-fx-impl__ports--scroll .pd-fx-port-card { flex-basis: 400px; }
   .pd-fx-map { height: 300px; margin-left: 4px; }
 }
 .pd-fx-map__img { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -632,15 +708,32 @@
 .pd-fx-contact { background: var(--pd-bg); border-top: 1px solid var(--pd-border); width: 100%; }
 
 @media (max-width: 1200px) {
-  .pd-fx-impl__layout { grid-template-columns: 1fr; gap: 24px; }
+  /* minmax(0, 1fr): same grid-blowout guard as .pd-compact-body__inner above —
+     without it this track would grow to fit the sliding ports row's wide,
+     non-wrapping content instead of letting that row's own overflow-x:auto
+     clip it. */
+  .pd-fx-impl__layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
 
 @media (max-width: 900px) {
   .pd-fx-about__inner,
   .pd-fx-benefits__inner { grid-template-columns: 1fr; gap: 32px; }
+  /* .pd-fx-impl__row keeps its base align-items:flex-start, which in column
+     direction means children size to fit-content instead of the row's width —
+     harmless for the map, but it let the sliding ports row (whose un-wrapped,
+     doubled content is far wider than the screen) size to its own huge content
+     width and drag the whole page into horizontal scroll. Force it to take the
+     full row width so its own overflow-x:auto actually contains that content. */
   .pd-fx-impl__row { flex-direction: column; }
+  .pd-fx-impl__ports-wrap { align-self: stretch; width: 100%; min-width: 0; }
   .pd-fx-impl__ports { flex-wrap: wrap; }
-  .pd-fx-impl__ports .pd-fx-port-card { flex: 1 1 160px; }
+  .pd-fx-impl__ports:not(.pd-fx-impl__ports--scroll) .pd-fx-port-card { flex: 1 1 160px; }
+  /* Keep the sliding row scrolling (not wrapping) on mobile too — its content is
+     rendered twice for the seamless loop, so wrapping it here would show every
+     card twice. A smaller fixed card width + touch-swipe works fine without arrows. */
+  .pd-fx-impl__ports--scroll { flex-wrap: nowrap; max-width: 100%; }
+  .pd-fx-impl__ports--scroll .pd-fx-port-card { flex: 0 0 220px; }
+  .pd-fx-impl__arrow { display: none; }
   .pd-fx-map { align-self: flex-start; }
   .pd-fx-stat-card { position: static; }
   .pd-fx-hero__inner { padding-top: 80px; }

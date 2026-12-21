@@ -1,3 +1,5 @@
+import geoip from 'geoip-lite';
+
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
@@ -29,7 +31,8 @@ export async function POST(request) {
     const { STRAPI_URL, ANALYTICS_SECRET } = process.env;
     if (!STRAPI_URL || !ANALYTICS_SECRET) return done();
 
-    if (overLimit(request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown')) return done();
+    const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || '';
+    if (overLimit(ip || 'unknown')) return done();
 
     const userAgent = request.headers.get('user-agent') || '';
     if (!userAgent || BOT.test(userAgent)) return done();
@@ -43,7 +46,12 @@ export async function POST(request) {
     const { visitorId, sessionId } = body;
     if (typeof visitorId !== 'string' || typeof sessionId !== 'string' || !ID.test(visitorId) || !ID.test(sessionId)) return done();
 
-    const country = (request.headers.get('cf-ipcountry') || request.headers.get('x-vercel-ip-country') || '').toUpperCase();
+    // Cloudflare/Vercel supply the country at the edge; without either in front (e.g. a direct Caddy
+    // deploy), fall back to a local GeoIP lookup. The IP itself is only ever used here, in memory, to
+    // resolve a city/country — it is never forwarded or stored.
+    const geo = ip ? geoip.lookup(ip) : null;
+    const country = (request.headers.get('cf-ipcountry') || request.headers.get('x-vercel-ip-country') || geo?.country || '').toUpperCase();
+    const city = text(geo?.city || '', 100);
     const screenWidth = Number(body.screenWidth);
 
     await fetch(`${STRAPI_URL}/api/analytics/collect`, {
@@ -59,6 +67,7 @@ export async function POST(request) {
         screenWidth: Number.isFinite(screenWidth) ? Math.round(screenWidth) : null,
         userAgent: userAgent.slice(0, 300),
         country: /^[A-Z]{2}$/.test(country) ? country : '',
+        city,
       }),
       signal: AbortSignal.timeout(2500),
       cache: 'no-store',

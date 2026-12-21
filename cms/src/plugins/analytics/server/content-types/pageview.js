@@ -22,6 +22,7 @@ module.exports = {
       os: { type: 'string' },
       language: { type: 'string' },
       country: { type: 'string' },
+      city: { type: 'string' },
       screenWidth: { type: 'integer' },
     },
   },

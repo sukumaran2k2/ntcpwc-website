@@ -1,9 +1,67 @@
 'use client';
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import SmartLink from '@/components/SmartLink';
 
 /* ── Shared pieces ────────────────────────────────────────────────────── */
+
+// Continuously auto-scrolls a horizontally-scrolling row while `enabled`, pausing
+// on hover. The row's children are expected to be rendered twice back-to-back
+// (two identical sets) when enabled, so once the first set has scrolled fully
+// past, snapping back by exactly one set's width lands on an identical-looking
+// position — a seamless loop with no end-of-row stall or smooth-scroll flicker.
+//
+// Uses requestAnimationFrame (not setInterval) so it costs nothing while the
+// tab is backgrounded — browsers automatically throttle/suspend rAF there —
+// and is additionally paused via IntersectionObserver whenever the row is
+// scrolled out of view, so an idle carousel never burns CPU or battery.
+// Only a single rAF loop and a couple of listeners are ever alive at once,
+// all torn down on unmount/disable, so there is nothing to leak or accumulate.
+const AUTO_SCROLL_SPEED = 40; // px / second
+
+function useAutoScroll(ref, enabled) {
+  useEffect(() => {
+    if (!enabled) return;
+    const el = ref.current;
+    if (!el) return;
+
+    let paused = false;
+    let visible = true;
+    let lastTime = null;
+    let rafId = requestAnimationFrame(tick);
+
+    function tick(time) {
+      if (lastTime === null) lastTime = time;
+      const dt = Math.min(time - lastTime, 100) / 1000; // clamp in case of a long stall/tab switch
+      lastTime = time;
+      if (!paused && visible) {
+        const setWidth = el.scrollWidth / 2;
+        if (setWidth > 0) {
+          el.scrollLeft += AUTO_SCROLL_SPEED * dt;
+          if (el.scrollLeft >= setWidth) el.scrollLeft -= setWidth;
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    const pause = () => { paused = true; };
+    const resume = () => { paused = false; };
+    el.addEventListener('mouseenter', pause);
+    el.addEventListener('mouseleave', resume);
+
+    const io = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.1 })
+      : null;
+    io?.observe(el);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      el.removeEventListener('mouseenter', pause);
+      el.removeEventListener('mouseleave', resume);
+      io?.disconnect();
+    };
+  }, [ref, enabled]);
+}
 
 function BackLink() {
   return (
@@ -137,20 +195,48 @@ function PhotoGrid({ photos, onSelect }) {
 }
 
 function ImplementationSection({ implementations, accent, className }) {
+  const gridRef = useRef(null);
+  const canSlide = (implementations?.length || 0) > 4;
+  useAutoScroll(gridRef, canSlide);
   if (!implementations || implementations.length === 0) return null;
+  const scroll = (dir) => {
+    const el = gridRef.current;
+    if (!el) return;
+    const row = el.querySelector('.pd-impl-row');
+    const step = (row?.offsetWidth || 260) + 20;
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
+  // The bleed trick widens the section to use the space under the sticky sidebar,
+  // which only looks right for a wrapping grid — a sliding row doesn't need the
+  // extra width and would scroll underneath that sidebar instead. It still needs
+  // the left-margin correction so its content lines up with Key Features above it.
+  const sectionClass = canSlide ? className?.replace('--bleed', '--align') : className;
+  const rows = canSlide ? [...implementations, ...implementations] : implementations;
   return (
-    <section className={`pd-implementation${className ? ` ${className}` : ''}`} style={{ "--accent": accent }}>
+    <section className={`pd-implementation${sectionClass ? ` ${sectionClass}` : ''}`} style={{ "--accent": accent }}>
       <div className="pd-implementation__inner">
         <p className="pd-eyebrow">Current Implementation</p>
         <h2 className="pd-heading">Where it's deployed.</h2>
-        <div className="pd-impl-grid">
-          {implementations.map((s, i) => (
-            <div key={i} className="pd-impl-row">
-              {s.logo && <img src={s.logo} alt="" className="pd-impl-row__logo" />}
-              <span className="pd-impl-row__label">{s.label}</span>
-              <span className="pd-impl-row__value">{s.value}</span>
-            </div>
-          ))}
+        <div className="pd-impl-grid-wrap">
+          {canSlide && (
+            <button type="button" className="pd-impl-arrow pd-impl-arrow--prev" onClick={() => scroll(-1)} aria-label="Previous">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
+          )}
+          <div className={`pd-impl-grid${canSlide ? ' pd-impl-grid--scroll' : ''}`} ref={gridRef}>
+            {rows.map((s, i) => (
+              <div key={i} className="pd-impl-row">
+                {s.logo && <img src={s.logo} alt="" className="pd-impl-row__logo" />}
+                <span className="pd-impl-row__label">{s.label}</span>
+                <span className="pd-impl-row__value">{s.value}</span>
+              </div>
+            ))}
+          </div>
+          {canSlide && (
+            <button type="button" className="pd-impl-arrow pd-impl-arrow--next" onClick={() => scroll(1)} aria-label="Next">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
+          )}
         </div>
       </div>
     </section>
@@ -181,27 +267,49 @@ function CompactMediaSection({ photos, video, onSelect }) {
   const hasPhotos = photos && photos.length > 1;
   const hasVideo = video && video.length > 0;
   if (!hasPhotos && !hasVideo) return null;
+
+  const renderPhoto = (p, i, key) => (
+    <div key={key} className="pd-photo" onClick={() => onSelect(i)}>
+      <img src={p.src} alt={p.caption} className="pd-photo__img" />
+      <div className="pd-photo__overlay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
+          <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" strokeLinecap="round" />
+        </svg>
+      </div>
+    </div>
+  );
+  const renderVideo = (v, key) => (
+    <div key={key} className="pd-photo pd-photo--video">
+      <video className="pd-photo__img" controls src={v.src} />
+    </div>
+  );
+
+  // A wrapping grid works fine for a handful of items; once there's enough
+  // media to need real scrolling, swap to a continuously drifting reel instead
+  // of reusing the implementation section's click-to-slide pattern — a calmer,
+  // ambient way to browse a gallery versus a controls-driven deployment list.
+  const itemCount = (hasPhotos ? photos.length : 0) + (hasVideo ? video.length : 0);
+  const canReel = itemCount > 4;
+
   return (
     <section className="pd-gallery">
       <div className="pd-gallery__inner">
         <p className="pd-eyebrow">Gallery &amp; Video</p>
-        <div className="pd-photo-grid">
-          {hasPhotos && photos.map((p, i) => (
-            <div key={`photo-${i}`} className="pd-photo" onClick={() => onSelect(i)}>
-              <img src={p.src} alt={p.caption} className="pd-photo__img" />
-              <div className="pd-photo__overlay">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
-                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" strokeLinecap="round" />
-                </svg>
-              </div>
+        {canReel ? (
+          <div className="pd-gallery__viewport">
+            <div className="pd-photo-grid pd-photo-grid--reel">
+              {hasPhotos && photos.map((p, i) => renderPhoto(p, i, `s0-photo-${i}`))}
+              {hasVideo && video.map((v, i) => renderVideo(v, `s0-video-${i}`))}
+              {hasPhotos && photos.map((p, i) => renderPhoto(p, i, `s1-photo-${i}`))}
+              {hasVideo && video.map((v, i) => renderVideo(v, `s1-video-${i}`))}
             </div>
-          ))}
-          {hasVideo && video.map((v, i) => (
-            <div key={`video-${i}`} className="pd-photo pd-photo--video">
-              <video className="pd-photo__img" controls src={v.src} />
-            </div>
-          ))}
-        </div>
+          </div>
+        ) : (
+          <div className="pd-photo-grid">
+            {hasPhotos && photos.map((p, i) => renderPhoto(p, i, `photo-${i}`))}
+            {hasVideo && video.map((v, i) => renderVideo(v, `video-${i}`))}
+          </div>
+        )}
       </div>
     </section>
   );
@@ -663,6 +771,17 @@ function FeatureLayout({ product, setLightbox }) {
   const aboutHighlights = [product.featureCards[0], product.featureCards[3], product.benefitCards[5]].filter(Boolean);
   const heroImg = product.bannerImage || product.cover;
   const [openFaq, setOpenFaq] = useState(null);
+  const portsRef = useRef(null);
+  const canSlidePorts = product.implementations.length > 4;
+  const scrollPorts = (dir) => {
+    const el = portsRef.current;
+    if (!el) return;
+    const card = el.querySelector('.pd-fx-port-card');
+    const step = (card?.offsetWidth || 240) + 16;
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
+  useAutoScroll(portsRef, canSlidePorts);
+  const portCards = canSlidePorts ? [...product.implementations, ...product.implementations] : product.implementations;
 
   return (
     <>
@@ -734,14 +853,26 @@ function FeatureLayout({ product, setLightbox }) {
                 </p>
               </div>
               <div className="pd-fx-impl__row">
-                <div className="pd-fx-impl__ports">
-                  {product.implementations.map((p, i) => (
-                    <div key={i} className="pd-fx-port-card">
-                      {p.logo && <img src={p.logo} alt="" className="pd-fx-port-card__img" />}
-                      <p className="pd-fx-port-card__name">{p.label}</p>
-                      <p className="pd-fx-port-card__loc">{p.value}</p>
-                    </div>
-                  ))}
+                <div className="pd-fx-impl__ports-wrap">
+                  {canSlidePorts && (
+                    <button type="button" className="pd-fx-impl__arrow pd-fx-impl__arrow--prev" onClick={() => scrollPorts(-1)} aria-label="Previous ports">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    </button>
+                  )}
+                  <div className={`pd-fx-impl__ports${canSlidePorts ? ' pd-fx-impl__ports--scroll' : ''}`} ref={portsRef}>
+                    {portCards.map((p, i) => (
+                      <div key={i} className="pd-fx-port-card">
+                        {p.logo && <img src={p.logo} alt="" className="pd-fx-port-card__img" />}
+                        <p className="pd-fx-port-card__name">{p.label}</p>
+                        <p className="pd-fx-port-card__loc">{p.value}</p>
+                      </div>
+                    ))}
+                  </div>
+                  {canSlidePorts && (
+                    <button type="button" className="pd-fx-impl__arrow pd-fx-impl__arrow--next" onClick={() => scrollPorts(1)} aria-label="Next ports">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    </button>
+                  )}
                 </div>
                 <div className="pd-fx-map">
                   <img src="/assets/india-map.svg" alt="Map of India showing deployment locations" className="pd-fx-map__img" />

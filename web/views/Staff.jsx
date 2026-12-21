@@ -62,18 +62,53 @@ const METRICS = [{ value: 'pageviews', label: 'Page views' }, { value: 'visitors
 const METRIC_LABEL = { pageviews: 'Page views', visitors: 'Visitors', sessions: 'Sessions' };
 
 function AnalyticsTab() {
+  const { me } = useStaff();
+  const router = useRouter();
   const [days, setDays] = useState('30');
   const [metric, setMetric] = useState('pageviews');
   const [asTable, setAsTable] = useState(false);
-  const { status, data } = useStaffData('summary', `?days=${days}`);
+  const { status, data, reload } = useStaffData('summary', `?days=${days}`);
+  const [resetting, setResetting] = useState(false);
+  const [message, setMessage] = useState(null); // { kind: 'ok' | 'error', text }
+  const canReset = me.user.roles.includes('Super Admin');
 
   const share = (rows) => rows.map((r) => ({ label: r.name, value: r.count, valueLabel: `${full(r.count)} · ${r.share}%` }));
 
+  const resetAnalytics = async () => {
+    if (!window.confirm('Permanently delete every recorded page view? Visitor counts, charts and tables start again from zero. This cannot be undone.')) return;
+    setResetting(true);
+    setMessage(null);
+    try {
+      const res = await fetch('/api/staff/data/reset-analytics', { method: 'POST', cache: 'no-store' });
+      if (res.status === 401) return router.replace('/login');
+      const body = await res.json().catch(() => ({}));
+      if (res.status === 403) setMessage({ kind: 'error', text: 'Your role cannot reset analytics.' });
+      else if (res.ok) {
+        setMessage({ kind: 'ok', text: body.message || 'Analytics data has been reset.' });
+        reload();
+      } else {
+        setMessage({ kind: 'error', text: body.message || 'Analytics data could not be reset.' });
+      }
+    } catch {
+      setMessage({ kind: 'error', text: 'Analytics data could not be reset.' });
+    } finally {
+      setResetting(false);
+    }
+  };
+
   return (
     <div className="st-stack">
+      {message && (
+        <p className={`st-msg st-msg--${message.kind}`} role="status">{message.text}</p>
+      )}
       <div className="st-toolbar">
         <p className="st-note">Visits from people who accepted analytics cookies, so real traffic is higher.</p>
         <Segmented label="Time range" options={RANGES} value={days} onChange={setDays} />
+        {canReset && (
+          <button type="button" className="st-btn st-btn--danger" onClick={resetAnalytics} disabled={resetting}>
+            {resetting ? 'Resetting…' : 'Reset analytics data'}
+          </button>
+        )}
       </div>
       <Notice status={status}>
         {data && (() => {
@@ -127,6 +162,11 @@ function AnalyticsTab() {
                 {data.countries.length > 0 && (
                   <Card title="Countries" hint="Sessions by visitor country">
                     <BarList rows={share(data.countries.map((c) => ({ ...c, name: countryName(c.name) })))} />
+                  </Card>
+                )}
+                {data.cities.length > 0 && (
+                  <Card title="Cities" hint="Estimated from IP address (approximate, no IP stored)">
+                    <BarList rows={share(data.cities)} />
                   </Card>
                 )}
               </div>

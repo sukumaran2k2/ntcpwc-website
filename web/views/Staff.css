@@ -101,6 +101,8 @@
 .st-btn--primary:hover { color: #fff; filter: brightness(1.1); }
 [data-theme="dark"] .st-btn--primary { color: #0d1117; }
 [data-theme="dark"] .st-btn--primary:hover { color: #0d1117; }
+.st-btn--danger { border-color: var(--staff-bad); color: var(--staff-bad); }
+.st-btn--danger:hover { background: var(--staff-bad); color: #fff; }
 .st-link { background: none; border: 0; padding: 0; font: inherit; font-weight: 800; color: var(--accent); cursor: pointer; text-decoration: underline; }
 
 /* ── layout blocks ── */
