@@ -15,6 +15,8 @@ const READ = {
 };
 const WRITE = {
   'refresh-website': () => '/ops/refresh-website',
+  // Strapi itself only allows this for whoever holds "Reset analytics data" (Super Admin by default).
+  'reset-analytics': () => '/analytics/reset',
 };
 
 async function forward(request, path, method) {

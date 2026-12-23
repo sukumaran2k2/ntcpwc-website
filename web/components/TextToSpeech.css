@@ -26,9 +26,10 @@
 /* ── PANEL (drops down from header, portaled to body) ── */
 .tts-panel {
   position: fixed;
-  top: 70px;
-  right: 20px;
+  top: calc(70px + env(safe-area-inset-top, 0px));
+  right: calc(20px + env(safe-area-inset-right, 0px));
   width: 280px;
+  max-width: calc(100vw - 20px);
   background: #fff;
   border-radius: 16px;
   overflow: hidden;
@@ -228,7 +229,7 @@
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22), 0 2px 10px rgba(239, 68, 68, 0.35);
 }
 
-/* tooltip arrow */
+/* tooltip arrow — points down at the selection above it by default */
 .tts-selection-tooltip::after {
   content: '';
   position: absolute;
@@ -240,6 +241,25 @@
 }
 .tts-selection-tooltip:has(.tts-selection-btn--stop)::after {
   border-top-color: #7f1d1d;
+}
+
+/* On small screens the tooltip sits below the selection instead — flip the
+   entry animation and the arrow so it points up at the text above it. */
+.tts-selection-tooltip--below {
+  animation-name: tts-tooltip-in-below;
+}
+@keyframes tts-tooltip-in-below {
+  from { transform: translateX(-50%) translateY(-8px) scale(0.9); opacity: 0; }
+  to { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+}
+.tts-selection-tooltip--below::after {
+  top: auto;
+  bottom: 100%;
+  border-top-color: transparent;
+  border-bottom-color: #0d1f3c;
+}
+.tts-selection-tooltip--below:has(.tts-selection-btn--stop)::after {
+  border-bottom-color: #7f1d1d;
 }
 
 /* ═══════════════════════════════════════
@@ -269,9 +289,21 @@
    ═══════════════════════════════════════ */
 @media (max-width: 480px) {
   .tts-panel {
-    top: 60px;
-    right: 10px;
-    left: 10px;
+    top: calc(60px + env(safe-area-inset-top, 0px));
+    right: max(10px, env(safe-area-inset-right, 0px));
+    left: max(10px, env(safe-area-inset-left, 0px));
     width: auto;
+    max-width: none;
   }
+  .tts-controls { gap: 10px; padding: 11px; }
+  .tts-btn { width: 40px; height: 40px; }
+  .tts-btn--stop { width: 38px; height: 38px; }
+  .tts-panel__header { font-size: 12px; padding: 10px 12px; }
+  .tts-panel__status { font-size: 10px; }
+  .tts-label { font-size: 10px; }
+  /* .tts-select's 12px font-size (above) outranks the global 16px iOS-zoom-prevention
+     rule at every width since both are same-specificity class/tag selectors and this
+     one is declared later — restore 16px here, same fix as Login.css's input bug. */
+  .tts-select { font-size: max(16px, 1rem); }
+  .tts-selection-btn { padding: 8px 13px; font-size: 11.5px; }
 }

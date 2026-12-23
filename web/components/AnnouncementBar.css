@@ -1,10 +1,13 @@
 .announce {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 6px 12px;
   padding: 9px 48px 9px var(--page-gutter, 20px);
+  padding-left: max(var(--page-gutter, 20px), env(safe-area-inset-left, 0px));
+  padding-right: max(48px, calc(48px + env(safe-area-inset-right, 0px)));
   font-family: 'Nunito Sans', sans-serif;
   font-size: 13px;
   font-weight: 700;
@@ -22,7 +25,7 @@
 
 .announce__close {
   position: absolute;
-  right: var(--page-gutter, 20px);
+  right: max(var(--page-gutter, 20px), env(safe-area-inset-right, 0px));
   top: 50%;
   transform: translateY(-50%);
   width: 28px;

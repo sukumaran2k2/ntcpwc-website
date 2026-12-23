@@ -94,7 +94,8 @@ function addRow(bucket, row, key) {
   const sid = row.session || `${row.visitor}:${key}`;
   let session = bucket.sessions.get(sid);
   if (!session) {
-    session = { hits: 0, referrer: row.referrer || '', device: row.device, browser: row.browser, os: row.os, country: row.country };
+    const city = row.city ? (row.country ? `${row.city}, ${row.country}` : row.city) : '';
+    session = { hits: 0, referrer: row.referrer || '', device: row.device, browser: row.browser, os: row.os, country: row.country, city };
     bucket.sessions.set(sid, session);
   }
   session.hits += 1;
@@ -169,6 +170,7 @@ module.exports = ({ strapi }) => {
       browser: col('browser', 'browser'),
       os: col('os', 'os'),
       country: col('country', 'country'),
+      city: col('city', 'city'),
     };
   };
 
@@ -179,6 +181,12 @@ module.exports = ({ strapi }) => {
     } catch (error) {
       strapi.log.warn(`[analytics] could not purge old page views: ${error.message}`);
     }
+  };
+
+  // Deletes every recorded page view. Gated behind the "Reset analytics data" permission
+  // (Super Admin only by default — see register() below).
+  const reset = async () => {
+    await strapi.db.query(UID).deleteMany({ where: { id: { $gt: 0 } } });
   };
 
   return {
@@ -198,6 +206,8 @@ module.exports = ({ strapi }) => {
       if (retentionTimer) clearInterval(retentionTimer);
       retentionTimer = null;
     },
+
+    reset,
 
     // Stores one page view. Silently ignores bots, floods and malformed input.
     async record(body) {
@@ -223,6 +233,7 @@ module.exports = ({ strapi }) => {
           ...parseUserAgent(userAgent),
           language: clip(input.language, 16) || null,
           country: /^[A-Z]{2}$/.test(country) ? country : null,
+          city: clip(input.city, 100) || null,
           screenWidth: Number.isFinite(screenWidth) && screenWidth > 0 && screenWidth < 20000 ? screenWidth : null,
         },
       });
@@ -252,7 +263,7 @@ module.exports = ({ strapi }) => {
         .connection(c.table)
         .select({
           at: c.at, path: c.path, title: c.title, referrer: c.referrer, visitor: c.visitor,
-          session: c.session, device: c.device, browser: c.browser, os: c.os, country: c.country,
+          session: c.session, device: c.device, browser: c.browser, os: c.os, country: c.country, city: c.city,
         })
         .where(c.at, '>=', new Date(now - (2 * span + 1) * DAY))
         .orderBy(c.at, 'asc')
@@ -275,6 +286,7 @@ module.exports = ({ strapi }) => {
       }
 
       const countries = tally(current.sessions, 'country', { empty: '' }).filter((x) => x.name);
+      const cities = tally(current.sessions, 'city', { empty: '' }).filter((x) => x.name);
 
       return {
         range: { days: span, timeZone, from: currentKeys[0], to: currentKeys[currentKeys.length - 1], generatedAt: new Date(now).toISOString() },
@@ -295,6 +307,7 @@ module.exports = ({ strapi }) => {
         browsers: tally(current.sessions, 'browser', { top: 6 }),
         systems: tally(current.sessions, 'os', { top: 6 }),
         countries,
+        cities,
       };
     },
   };

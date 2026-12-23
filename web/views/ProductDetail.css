@@ -98,16 +98,52 @@
 /* CURRENT IMPLEMENTATION */
 .pd-implementation { background: var(--pd-bg); border-bottom: 1px solid var(--pd-border); width: 100%; }
 .pd-implementation__inner { width: 100%; padding: 12px var(--pd-gutter) 72px; }
+
+/* used when nested inside the Compact layout's (narrower) left column, so it can
+   still break out to full width instead of being squeezed to that column. The desktop
+   grid's own fixed sidebar width (420px) + gap (64px) are cancelled out alongside the gutter —
+   it's an off-centre column, so a viewport-centred 100vw bleed trick would land off-axis. */
+.pd-implementation--bleed {
+  width: auto;
+  margin-top: 40px;
+  margin-left: calc(-1 * var(--pd-gutter));
+  margin-right: calc(-1 * (var(--pd-gutter) + 64px + 420px));
+}
+/* Sliding variant: only cancel the section's own left gutter so its content still
+   lines up with Key Features above it, without bleeding under the sticky sidebar. */
+.pd-implementation--align {
+  width: auto;
+  margin-top: 40px;
+  margin-left: calc(-1 * var(--pd-gutter));
+}
+.pd-impl-grid-wrap { display: flex; align-items: center; gap: 8px; margin-top: 8px; min-width: 0; }
 .pd-impl-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 20px; margin-top: 8px;
+  gap: 20px; flex: 1 1 auto; min-width: 0;
 }
+.pd-impl-grid--scroll {
+  /* No scroll-behavior:smooth here — the auto-scroll sets scrollLeft every frame,
+     and CSS smooth-scrolling would animate (and fight with) each of those tiny
+     steps too, which is what caused the stutter/stall. Arrow clicks still get a
+     smooth animation because they explicitly pass behavior:'smooth' to scrollBy. */
+  display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+}
+.pd-impl-grid--scroll::-webkit-scrollbar { display: none; }
+.pd-impl-grid--scroll .pd-impl-row { flex: 0 0 260px; }
+.pd-impl-arrow {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--pd-card); border: 1px solid var(--pd-border); color: var(--pd-heading);
+  cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.pd-impl-arrow:hover { background: var(--accent, #0067b8); border-color: var(--accent, #0067b8); color: #fff; }
 .pd-impl-row {
   display: flex; flex-direction: column; gap: 6px;
   padding: 22px 24px; border-radius: 12px;
   background: var(--pd-card); border: 1px solid var(--pd-border);
   border-left: 3px solid var(--accent, var(--pd-link));
 }
+.pd-impl-row__logo { width: 40px; height: 40px; object-fit: contain; margin-bottom: 4px; }
 .pd-impl-row__label { font-size: 12px; font-weight: 800; color: var(--pd-muted); text-transform: uppercase; letter-spacing: 0.5px; }
 .pd-impl-row__value { font-size: 15px; font-weight: 600; color: var(--pd-heading); line-height: 1.5; }
 
@@ -133,6 +169,8 @@
 .pd-photo { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; background: var(--pd-card); }
 .pd-photo__img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
 .pd-photo:hover .pd-photo__img { transform: scale(1.06); }
+.pd-photo--video { cursor: default; }
+.pd-photo--video:hover .pd-photo__img { transform: none; }
 .pd-photo__overlay {
   position: absolute; inset: 0;
   background: rgba(0,0,0,0); display: flex;
@@ -142,6 +180,33 @@
 .pd-photo:hover .pd-photo__overlay { background: rgba(0,0,0,0.35); }
 .pd-photo__overlay svg { opacity: 0; transition: opacity 0.3s; }
 .pd-photo:hover .pd-photo__overlay svg { opacity: 1; }
+
+/* GALLERY REEL — a continuously drifting strip instead of the implementation
+   section's click-to-slide pattern, used once there's enough media (>4 items)
+   that a plain wrapping grid would run long. Pure CSS animation (not the rAF
+   scroll-position approach used elsewhere) since nothing here needs to be
+   draggable or paused mid-position — just a slow ambient loop. */
+.pd-gallery__viewport {
+  position: relative; overflow: hidden; margin-top: 8px;
+}
+.pd-gallery__viewport::before, .pd-gallery__viewport::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 64px; z-index: 2; pointer-events: none;
+}
+.pd-gallery__viewport::before { left: 0; background: linear-gradient(to right, var(--pd-bg), transparent); }
+.pd-gallery__viewport::after { right: 0; background: linear-gradient(to left, var(--pd-bg), transparent); }
+.pd-photo-grid--reel {
+  display: flex; flex-wrap: nowrap; gap: 14px; width: max-content;
+  animation: pd-gallery-drift 36s linear infinite;
+}
+.pd-photo-grid--reel .pd-photo { flex: 0 0 280px; }
+.pd-gallery__viewport:hover .pd-photo-grid--reel { animation-play-state: paused; }
+@keyframes pd-gallery-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd-photo-grid--reel { animation: none; }
+}
 
 /* VIDEO */
 .pd-video { background: var(--pd-bg-alt); border-bottom: 1px solid var(--pd-border); width: 100%; }
@@ -207,6 +272,90 @@
   .pd-photo-grid { grid-template-columns: repeat(2, 1fr); }
   .pd-spec-row { grid-template-columns: 1fr; gap: 6px; }
   .pd-hero { height: 380px; }
+}
+
+@media (max-width: 640px) {
+  /* -40px keeps the close button clear of the image on desktop; on short mobile viewports that
+     can push it above the visible area, so pin it to the viewport corner instead and enlarge the
+     hit targets (lightbox nav + the sliding-row arrows) to a comfortable tap size. */
+  .pd-lightbox__close {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top, 0px));
+    right: max(12px, env(safe-area-inset-right, 0px));
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.45); border-radius: 50%;
+  }
+  .pd-lightbox__nav button,
+  .pd-impl-arrow { width: 40px; height: 40px; }
+  .pd-compact-brochure__btn { padding-top: 9px; padding-bottom: 9px; font-size: 11.5px; }
+
+  /* smaller type + tighter card/button sizing on mobile, across all three layouts */
+  .pd-eyebrow { font-size: 10px; margin-bottom: 10px; }
+  .pd-heading { font-size: clamp(20px, 6.5vw, 26px); margin-bottom: 14px; }
+  .pd-tag { font-size: 9px; }
+  .pd-name { font-size: clamp(22px, 7.5vw, 32px); }
+  .pd-back, .pd-back-btn { font-size: 11px; }
+  .pd-para { font-size: 13.5px; line-height: 1.7; }
+  .pd-spec-row__label, .pd-impl-row__label { font-size: 11px; }
+  .pd-spec-row__value, .pd-impl-row__value { font-size: 13.5px; }
+  .pd-impl-row { padding: 16px 18px; }
+  .pd-feat-item__n { font-size: 10px; width: 22px; }
+  .pd-feat-item__text { font-size: 13.5px; line-height: 1.6; }
+  .pd-video-caption { font-size: 12.5px; }
+
+  /* showcase layout */
+  .pd-name--showcase { font-size: clamp(24px, 8vw, 34px); }
+  .pd-hero-tagline { font-size: 13.5px; margin-top: 8px; }
+  .pd-feat-card { padding: 20px 18px; }
+  .pd-feat-card__n { font-size: 10px; }
+  .pd-feat-card__text { font-size: 13px; }
+  .pd-spec-card { padding: 16px 14px; }
+  .pd-spec-card__label { font-size: 10px; }
+  .pd-spec-card__value { font-size: 14px; }
+
+  /* compact layout */
+  .pd-compact-title { font-size: clamp(22px, 7vw, 28px); }
+  .pd-compact-feat__item { font-size: 13px; }
+  .pd-compact-brochure__title { font-size: 13px; }
+  .pd-compact-brochure__sub { font-size: 11px; }
+  .pd-compact-cta__title { font-size: 15px; }
+  .pd-compact-cta__sub { font-size: 12px; }
+  .pd-compact-cta__btn { font-size: 12.5px; padding: 10px 18px; }
+  .pd-compact-spec__label { font-size: 10px; }
+  .pd-compact-spec__value { font-size: 13.5px; }
+  .pd-compact-faq__q { font-size: 13px; padding: 14px 0; }
+  .pd-compact-faq__a { font-size: 12.5px; }
+
+  /* feature (fx) layout — text panel sits below the (now short) photo band, so it
+     only needs the usual mobile text trimming, not emergency space-saving.
+     !important: this block sits before the unconditional .pd-fx-hero__* base rules
+     further down the file, which otherwise win the cascade tie at equal specificity
+     regardless of this media query matching. */
+  /* Matches the photo's own ~4:1 ratio almost exactly, so cover crops virtually
+     nothing off the sides — the floor only kicks in on unrealistically narrow
+     viewports. Mobile's text lives in its own panel below this (not overlaid), so
+     the image band is free to be this short without crowding anything. */
+  .pd-fx-hero__media { aspect-ratio: 3.8 / 1 !important; min-height: 70px !important; }
+  .pd-fx-hero__inner { padding: 18px var(--pd-gutter) 16px !important; gap: 6px !important; }
+  .pd-fx-hero__title { font-size: clamp(20px, 7vw, 26px) !important; margin-top: 0 !important; }
+  .pd-fx-hero__eyebrow { font-size: 10px !important; }
+  .pd-fx-hero__sub { font-size: 13px !important; margin: 2px 0 0 !important; }
+  .pd-fx-hero__ctas { gap: 8px !important; margin-top: 6px !important; }
+  .pd-fx-hero__btn { padding: 9px 18px !important; font-size: 12px !important; }
+  .pd-fx-about__p { font-size: 13px !important; }
+  .pd-fx-about__item-title { font-size: 13px !important; }
+  .pd-fx-about__item-desc { font-size: 12px !important; }
+  .pd-fx-feature-card__title { font-size: 12.5px !important; }
+  .pd-fx-feature-card__desc { font-size: 11.5px !important; }
+  .pd-fx-impl__desc { font-size: 13px !important; }
+  .pd-fx-port-card__name { font-size: 13px !important; }
+  .pd-fx-port-card__loc { font-size: 11.5px !important; }
+  .pd-fx-benefit-item__title { font-size: 12.5px !important; }
+  .pd-fx-benefit-item__desc { font-size: 11.5px !important; }
+  .pd-fx-stat-card__num { font-size: 24px !important; }
+  .pd-fx-stat-card__desc { font-size: 12.5px !important; }
+  .pd-fx-stat-card__footer p { font-size: 11px !important; }
 }
 
 /* ═══════════════════════════════════════════
@@ -350,7 +499,106 @@
 
 .pd-compact-side { position: sticky; top: 100px; }
 .pd-compact-cover { border-radius: 12px; overflow: hidden; cursor: pointer; margin-bottom: 16px; background: var(--pd-card); }
-.pd-compact-cover__img { width: 100%; max-height: 160px; display: block; object-fit: cover; }
+.pd-compact-cover__img { width: 100%; max-height: 260px; display: block; object-fit: cover; }
+
+.pd-compact-brochure {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
+  background: var(--pd-card); border: 1px solid var(--pd-border); border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 16px;
+}
+.pd-compact-brochure__icon {
+  flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--pd-bg-alt); color: var(--pd-heading);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.pd-compact-brochure__text { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
+.pd-compact-brochure__title { font-size: 14px; font-weight: 800; color: var(--pd-heading); }
+.pd-compact-brochure__sub { font-size: 12px; color: var(--pd-muted); }
+.pd-compact-brochure__actions { display: flex; gap: 8px; flex-shrink: 0; width: 100%; }
+.pd-compact-brochure__btn {
+  flex: 1; text-align: center; text-decoration: none;
+  font-size: 12.5px; font-weight: 800; padding: 8px 14px; border-radius: 20px;
+  border: 1px solid var(--pd-border); color: var(--pd-heading);
+  transition: border-color 0.15s, background 0.15s;
+}
+.pd-compact-brochure__btn:hover { border-color: var(--pd-accent, #0067b8); }
+.pd-compact-brochure__btn--solid {
+  background: var(--pd-accent, #0067b8); border-color: var(--pd-accent, #0067b8); color: #fff;
+}
+.pd-compact-brochure__btn--solid:hover { opacity: 0.9; }
+
+.pd-compact-faq { background: var(--pd-bg); border-bottom: 1px solid var(--pd-border); width: 100%; }
+.pd-compact-faq__row {
+  width: 100%; padding: 48px var(--pd-gutter) 72px;
+  display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: start;
+}
+.pd-compact-faq__inner { width: 100%; }
+.pd-compact-faq__item { border-bottom: 1px solid var(--pd-border); }
+.pd-compact-faq__item:first-child { border-top: 1px solid var(--pd-border); }
+.pd-compact-faq__q {
+  width: 100%; background: none; border: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 18px 0; cursor: pointer; font-family: inherit;
+  font-size: 14.5px; font-weight: 800; color: var(--pd-heading); text-align: left;
+  transition: color 0.2s;
+}
+.pd-compact-faq__q:hover { color: var(--pd-accent, #0067b8); }
+.pd-compact-faq__item--open .pd-compact-faq__q { color: var(--pd-accent, #0067b8); }
+.pd-compact-faq__icon {
+  font-size: 20px; font-weight: 300; color: var(--pd-muted); flex-shrink: 0;
+  line-height: 1; transition: color 0.2s;
+}
+.pd-compact-faq__item--open .pd-compact-faq__icon { color: var(--pd-accent, #0067b8); }
+.pd-compact-faq__a-wrap {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.16,1,0.3,1);
+}
+.pd-compact-faq__item--open .pd-compact-faq__a-wrap { grid-template-rows: 1fr; }
+.pd-compact-faq__a {
+  overflow: hidden; font-size: 13.5px; color: var(--pd-text); line-height: 1.75;
+  padding-bottom: 0; transition: padding-bottom 0.3s;
+}
+.pd-compact-faq__item--open .pd-compact-faq__a { padding-bottom: 18px; }
+
+.pd-compact-cta {
+  background: var(--pd-card); border: 1px solid var(--pd-border); border-radius: 12px;
+  padding: 24px; position: sticky; top: 24px;
+}
+.pd-compact-cta__title { font-size: 17px; font-weight: 800; color: var(--pd-heading); line-height: 1.35; margin: 4px 0 6px; }
+.pd-compact-cta__sub { font-size: 13px; color: var(--pd-muted); margin-bottom: 16px; }
+
+.pd-compact-cta__form { display: flex; flex-direction: column; gap: 12px; }
+.pd-compact-cta__field { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--pd-heading); }
+.pd-compact-cta__field input,
+.pd-compact-cta__field textarea {
+  font-family: inherit; font-size: 13.5px; color: var(--pd-text); font-weight: 400;
+  background: var(--pd-bg); border: 1px solid var(--pd-border); border-radius: 8px;
+  padding: 9px 11px; resize: vertical; transition: border-color 0.2s;
+}
+.pd-compact-cta__field input:focus,
+.pd-compact-cta__field textarea:focus { outline: none; border-color: var(--accent, #0067b8); }
+
+.pd-compact-cta__error { font-size: 12.5px; color: #c0392b; }
+
+.pd-compact-cta__btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 11px 20px; border: none; border-radius: 999px;
+  background: var(--accent, #0067b8); color: #fff;
+  font-size: 13.5px; font-weight: 800; cursor: pointer; transition: opacity 0.2s;
+}
+.pd-compact-cta__btn:hover { opacity: 0.9; }
+.pd-compact-cta__btn:disabled { opacity: 0.6; cursor: default; }
+
+.pd-compact-cta__sent { padding: 8px 2px; }
+.pd-compact-cta__sent-title { font-size: 17px; font-weight: 800; color: var(--pd-heading); margin-bottom: 6px; }
+.pd-compact-cta__sent-sub { font-size: 13px; color: var(--pd-muted); line-height: 1.6; }
+
+@media (max-width: 900px) {
+  .pd-compact-faq__row { grid-template-columns: 1fr; gap: 32px; }
+  .pd-compact-cta { position: static; }
+}
+
 .pd-compact-specs { background: var(--pd-card); border: 1px solid var(--pd-border); border-radius: 12px; padding: 16px 20px; }
 .pd-compact-spec {
   display: flex; flex-direction: column; gap: 2px;
@@ -363,8 +611,373 @@
 }
 .pd-compact-spec__value { font-size: 15px; font-weight: 600; color: var(--pd-heading); }
 
-@media (max-width: 900px) {
-  .pd-compact-body__inner { grid-template-columns: 1fr; gap: 32px; }
-  .pd-compact-side { position: static; order: -1; }
+@media (max-width: 1100px) {
+  /* 1100px, not 900px: the fixed 420px sidebar + 64px gap eats most of a
+     medium/tablet-width viewport, squeezing the main column (and the
+     Current Implementation section bleeding from it) far short of full
+     width — stacking to one column earlier gives it the room back.
+     minmax(0, 1fr), not a bare 1fr: a plain 1fr track still respects its
+     widest child's min-content size, so the sliding implementation row (wide,
+     non-wrapping, doubled content) would blow this track — and with it every
+     other flattened child sharing it, including Specs/Brochure/Key Features —
+     out past the viewport, dragging the whole page into horizontal scroll. */
+  .pd-compact-body__inner { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .pd-compact-header--photo .pd-compact-header__inner { padding: 18px var(--pd-gutter); }
+
+  /* flatten main/aside so their sections can interleave: Overview, then Specs,
+     then the rest — instead of the whole sidebar jumping above the overview */
+  .pd-compact-main, .pd-compact-side { display: contents; }
+  .pd-compact-side { position: static; }
+  .pd-compact-overview { order: 1; }
+  .pd-compact-specs { order: 2; }
+  .pd-compact-cover { order: 3; }
+  .pd-compact-brochure { order: 4; }
+  .pd-compact-features-block { order: 5; }
+  /* single column now — only the gutter needs cancelling, no sidebar/gap to account for */
+  .pd-implementation--bleed { order: 6; width: auto; margin-top: 0; margin-right: calc(-1 * var(--pd-gutter)); }
+  .pd-implementation--align { order: 6; width: auto; margin-top: 0; }
+}
+
+@media (max-width: 600px) {
+  /* at mobile widths the banner's natural aspect ratio makes it very short —
+     give it a floor height and crop left/right instead */
+  .pd-compact-header__img-wrap { height: 180px; }
+  .pd-compact-header__img { height: 100%; object-fit: cover; object-position: left center; }
+}
+
+/* ══════════════════════════════════════════════
+   FEATURE layout — hero photo, icon grids, port map
+   ══════════════════════════════════════════════ */
+
+/* HERO — photo band on top, text panel below it (not overlaid). Banner photos here
+   can be very wide (the UKC one is 4000×1000, a 4:1 panorama); keeping the photo in
+   its own band sized close to its native ratio means it's never squeezed to also
+   host the text, so it shows close to full-width with only a slight crop. The text
+   panel uses the page's own background/text tokens (not a dark band) so it reads as
+   part of the page rather than a separate dark strip. */
+.pd-fx-hero { position: relative; width: 100%; background: var(--pd-bg); }
+.pd-fx-hero__media { position: relative; width: 100%; aspect-ratio: 3.8 / 1; min-height: 90px; max-height: 520px; overflow: hidden; }
+.pd-fx-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pd-fx-hero__back {
+  position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); left: max(14px, env(safe-area-inset-left, 0px));
+  z-index: 2;
+}
+.pd-fx-hero__back .pd-back {
+  margin-bottom: 0; padding: 7px 14px 7px 10px; border-radius: 999px;
+  background: rgba(13,31,60,0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  color: #fff; transition: background 0.2s;
+}
+.pd-fx-hero__back .pd-back:hover { background: rgba(13,31,60,0.75); color: #fff; }
+.pd-fx-hero__inner {
+  width: 100%; max-width: 640px;
+  padding: 28px var(--pd-gutter) 20px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.pd-fx-hero__eyebrow {
+  font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--pd-link); margin: 0;
+}
+.pd-fx-hero__title { font-size: clamp(22px,3vw,36px); font-weight: 900; color: var(--pd-heading); line-height: 1.15; letter-spacing: -1px; margin: 0; }
+.pd-fx-hero__sub { font-size: 13.5px; color: var(--pd-text); line-height: 1.6; max-width: 520px; margin: 2px 0 2px; }
+.pd-fx-hero__ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.pd-fx-hero__btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 20px; border-radius: 999px; font-size: 12.5px; font-weight: 800; text-decoration: none;
+  transition: opacity 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
+}
+.pd-fx-hero__btn--solid { background: var(--accent, var(--pd-link)); color: #fff; }
+.pd-fx-hero__btn--solid:hover { opacity: 0.88; }
+.pd-fx-hero__btn--outline { border: 1.5px solid var(--pd-line); color: var(--pd-heading); }
+.pd-fx-hero__btn--outline:hover { border-color: var(--accent, var(--pd-link)); color: var(--accent, var(--pd-link)); }
+
+/* On medium and large screens there's enough width (and so enough aspect-ratio-driven
+   height) to overlay the text on the banner photo instead of stacking it below —
+   a dark scrim keeps it legible over whatever the photo shows. Mobile keeps the
+   separate panel below the image, since the box is too short there for both. */
+@media (min-width: 641px) {
+  .pd-fx-hero__media { min-height: 380px; }
+  .pd-fx-hero__media::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.2) 55%, rgba(0,0,0,0) 80%);
+  }
+  .pd-fx-hero__inner {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+    padding: 0 var(--pd-gutter) 44px;
+  }
+  .pd-fx-hero__eyebrow { text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+  .pd-fx-hero__title { color: #fff; text-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.6); }
+  .pd-fx-hero__sub { color: rgba(255,255,255,0.82); text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+  .pd-fx-hero__btn--solid { background: #fff; color: var(--accent, #0067b8); }
+  .pd-fx-hero__btn--outline { border-color: rgba(255,255,255,0.6); color: #fff; }
+  .pd-fx-hero__btn--outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); color: #fff; }
+}
+
+/* Tablet range: the 380px floor above is sized for desktop's wider canvas and crops
+   this very wide photo hard here — a shorter floor keeps it close to full width
+   while still leaving enough room for the overlaid title/tagline/CTAs. */
+@media (min-width: 641px) and (max-width: 1100px) {
+  .pd-fx-hero__media { min-height: 220px; }
+}
+
+/* ABOUT */
+.pd-fx-about { background: var(--pd-bg); border-bottom: 1px solid var(--pd-border); width: 100%; }
+.pd-fx-about__inner {
+  width: 100%; padding: 16px var(--pd-gutter) 72px;
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: start;
+}
+.pd-fx-about__p { font-size: 14.5px; color: var(--pd-text); line-height: 1.8; margin-bottom: 16px; }
+.pd-fx-about__panel {
+  background: var(--pd-card); border: 1px solid var(--pd-border); border-radius: 14px;
+  padding: 28px; display: flex; flex-direction: column; gap: 22px;
+}
+.pd-fx-about__item { display: flex; gap: 14px; align-items: flex-start; }
+.pd-fx-about__icon {
+  flex-shrink: 0; width: 42px; height: 42px; border-radius: 10px;
+  background: var(--pd-bg); color: var(--accent, #0067b8);
+  display: flex; align-items: center; justify-content: center;
+}
+.pd-fx-about__item-title { font-size: 14px; font-weight: 800; color: var(--pd-heading); margin-bottom: 3px; }
+.pd-fx-about__item-desc { font-size: 12.5px; color: var(--pd-muted); line-height: 1.6; }
+
+/* KEY FEATURES grid */
+.pd-fx-features { background: var(--pd-bg-alt); border-bottom: 1px solid var(--pd-border); width: 100%; }
+.pd-fx-features__inner { width: 100%; padding: 72px var(--pd-gutter); }
+.pd-fx-features__grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; margin-top: 8px;
+}
+.pd-fx-feature-card {
+  background: var(--pd-card); border: 1px solid var(--pd-border); border-radius: 12px;
+  padding: 22px 18px;
+}
+.pd-fx-feature-card__icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 42px; height: 42px; border-radius: 10px; margin-bottom: 14px;
+  background: var(--pd-bg); color: var(--accent, #0067b8);
+}
+.pd-fx-feature-card__title { font-size: 13.5px; font-weight: 800; color: var(--pd-heading); margin-bottom: 6px; }
+.pd-fx-feature-card__desc { font-size: 12px; color: var(--pd-muted); line-height: 1.6; }
+
+/* CURRENT IMPLEMENTATION + map */
+.pd-fx-impl { background: var(--pd-bg); border-bottom: 1px solid var(--pd-border); width: 100%; }
+.pd-fx-impl__inner { width: 100%; padding: 72px var(--pd-gutter); }
+.pd-fx-impl__layout { display: grid; grid-template-columns: minmax(260px, 460px) minmax(0, max-content); justify-content: space-between; gap: 40px; align-items: center; width: 100%; }
+.pd-fx-impl__col { min-width: 0; }
+.pd-fx-impl__desc { font-size: 14px; color: var(--pd-text); line-height: 1.75; margin: -8px 0 0; }
+.pd-fx-impl__row { display: flex; gap: 20px; align-items: flex-start; min-width: 0; }
+.pd-fx-impl__ports-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pd-fx-impl__ports { display: flex; gap: 16px; flex: 0 1 auto; min-width: 0; }
+.pd-fx-impl__ports--scroll {
+  /* No scroll-behavior:smooth — the auto-scroll writes scrollLeft every frame and
+     CSS smooth-scrolling would animate (and fight with) each tiny step, causing
+     the stutter/stall. Arrow clicks still animate via scrollBy's own behavior:'smooth'. */
+  overflow-x: auto; scrollbar-width: none;
+  max-width: calc(300px * 4 + 16px * 3);
+}
+.pd-fx-impl__ports--scroll::-webkit-scrollbar { display: none; }
+.pd-fx-impl__ports--scroll .pd-fx-port-card { flex: 0 0 300px; }
+.pd-fx-impl__arrow {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--pd-card); border: 1px solid var(--pd-border); color: var(--pd-heading);
+  cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.pd-fx-impl__arrow:hover { background: var(--accent, #0067b8); border-color: var(--accent, #0067b8); color: #fff; }
+.pd-fx-port-card {
+  background: var(--pd-card); border: 1px solid var(--pd-border); border-radius: 12px; overflow: hidden;
+  flex: 0 1 300px; min-width: 0;
+}
+.pd-fx-port-card__img { width: 100%; height: 190px; object-fit: cover; display: block; }
+.pd-fx-port-card__name { font-size: 14px; font-weight: 800; color: var(--pd-heading); margin: 14px 16px 3px; }
+.pd-fx-port-card__loc { font-size: 12.5px; color: var(--pd-muted); margin: 0 16px 16px; }
+.pd-fx-map {
+  position: relative; aspect-ratio: 800 / 864; height: 260px; width: auto; flex: 0 0 auto;
+}
+@media (min-width: 1200px) {
+  .pd-fx-impl__row { gap: 36px; }
+  .pd-fx-port-card { flex-basis: 400px; }
+  .pd-fx-impl__ports--scroll { max-width: calc(400px * 4 + 16px * 3); }
+  .pd-fx-impl__ports--scroll .pd-fx-port-card { flex-basis: 400px; }
+  .pd-fx-map { height: 300px; margin-left: 4px; }
+}
+.pd-fx-map__img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.pd-fx-map__pin { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.pd-fx-map__pin-icon { color: var(--accent, #0067b8); filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+.pd-fx-map__label {
+  font-size: 9.5px; font-weight: 800; color: var(--pd-heading); white-space: nowrap;
+  background: var(--pd-bg); padding: 2px 6px; border-radius: 5px; border: 1px solid var(--pd-border);
+}
+
+/* OPERATIONAL BENEFITS */
+.pd-fx-benefits { background: var(--pd-bg-alt); width: 100%; }
+.pd-fx-benefits__inner {
+  width: 100%; padding: 72px var(--pd-gutter);
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: stretch;
+}
+.pd-fx-benefits__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 28px; }
+.pd-fx-benefit-item { display: flex; gap: 14px; align-items: flex-start; }
+.pd-fx-benefit-item__icon {
+  flex-shrink: 0; width: 38px; height: 38px; border-radius: 10px;
+  background: var(--pd-card); border: 1px solid var(--pd-border); color: var(--accent, #0067b8);
+  display: flex; align-items: center; justify-content: center;
+}
+.pd-fx-benefit-item__title { font-size: 13.5px; font-weight: 800; color: var(--pd-heading); margin-bottom: 3px; }
+.pd-fx-benefit-item__desc { font-size: 12px; color: var(--pd-muted); line-height: 1.6; }
+.pd-fx-stat-card {
+  background: linear-gradient(160deg, var(--pd-band) 0%, color-mix(in srgb, var(--pd-band) 60%, var(--accent, #0067b8)) 100%);
+  border-radius: 16px; padding: 56px 30px; min-height: 340px; color: #fff; position: sticky; top: 24px;
+  display: flex; flex-direction: column; justify-content: center; margin-top: 92px;
+}
+.pd-fx-stat-card__num { font-size: 28px; font-weight: 900; margin: 0 0 10px; }
+.pd-fx-stat-card__desc { font-size: 13.5px; color: rgba(255,255,255,0.82); line-height: 1.6; margin-bottom: 26px; }
+.pd-fx-stat-card__footer { border-top: 1px solid rgba(255,255,255,0.2); padding-top: 18px; }
+.pd-fx-stat-card__footer p { font-size: 11.5px; color: rgba(255,255,255,0.7); line-height: 1.6; margin: 0; }
+.pd-fx-stat-card__footer p:first-child { font-weight: 800; color: rgba(255,255,255,0.9); margin-bottom: 4px; }
+
+/* CONTACT (FAQ left + pd-compact-cta form right, same row styling as the Compact layout) */
+.pd-fx-contact { background: var(--pd-bg); border-top: 1px solid var(--pd-border); width: 100%; }
+
+@media (max-width: 1200px) {
+  /* minmax(0, 1fr): same grid-blowout guard as .pd-compact-body__inner above —
+     without it this track would grow to fit the sliding ports row's wide,
+     non-wrapping content instead of letting that row's own overflow-x:auto
+     clip it. */
+  .pd-fx-impl__layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+
+@media (max-width: 900px) {
+  .pd-fx-about__inner,
+  .pd-fx-benefits__inner { grid-template-columns: 1fr; gap: 32px; }
+  /* .pd-fx-impl__row keeps its base align-items:flex-start, which in column
+     direction means children size to fit-content instead of the row's width —
+     harmless for the map, but it let the sliding ports row (whose un-wrapped,
+     doubled content is far wider than the screen) size to its own huge content
+     width and drag the whole page into horizontal scroll. Force it to take the
+     full row width so its own overflow-x:auto actually contains that content. */
+  .pd-fx-impl__row { flex-direction: column; }
+  .pd-fx-impl__ports-wrap { align-self: stretch; width: 100%; min-width: 0; }
+  .pd-fx-impl__ports { flex-wrap: wrap; }
+  .pd-fx-impl__ports:not(.pd-fx-impl__ports--scroll) .pd-fx-port-card { flex: 1 1 160px; }
+  /* Keep the sliding row scrolling (not wrapping) on mobile too — its content is
+     rendered twice for the seamless loop, so wrapping it here would show every
+     card twice. A smaller fixed card width + touch-swipe works fine without arrows. */
+  .pd-fx-impl__ports--scroll { flex-wrap: nowrap; max-width: 100%; }
+  .pd-fx-impl__ports--scroll .pd-fx-port-card { flex: 0 0 220px; }
+  .pd-fx-impl__arrow { display: none; }
+  .pd-fx-map { align-self: center; }
+  .pd-fx-stat-card { position: static; }
+}
+
+/* ══════════════════════════════════════════════
+   PORTAL layout — e-governance / digital platform
+   products (dashboards, MIS tools), not physical
+   hardware: the hero stays photo-driven, but the
+   overview renders as structured capability/scheme
+   blocks instead of a flat paragraph dump, and specs
+   double as an "at a glance" strip rather than a
+   technical sheet. Base rules and every breakpoint
+   for this layout live together in this one section
+   (not split into the shared RESPONSIVE block above)
+   so a later override here can never lose a cascade
+   tie to a base rule defined further down the file —
+   the exact bug fixed with !important in the feature
+   (fx) layout's mobile block earlier in this file.
+   ══════════════════════════════════════════════ */
+.pd-portal-hero { position: relative; width: 100%; height: 460px; overflow: hidden; background: var(--pd-band); }
+.pd-portal-hero__media { position: absolute; inset: 0; }
+.pd-portal-hero__img { width: 100%; height: 100%; object-fit: cover; }
+.pd-portal-hero__scrim {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to right, rgba(5,8,15,0.88) 0%, rgba(5,8,15,0.55) 45%, rgba(5,8,15,0.15) 100%),
+    linear-gradient(to top, rgba(5,8,15,0.75) 0%, transparent 55%);
+}
+.pd-portal-hero__back {
+  position: absolute; top: max(18px, env(safe-area-inset-top, 0px)); left: max(18px, env(safe-area-inset-left, 0px));
+  z-index: 2;
+}
+.pd-portal-hero__back .pd-back { margin-bottom: 0; color: rgba(255,255,255,0.8); }
+.pd-portal-hero__back .pd-back:hover { color: #fff; }
+.pd-portal-hero__inner {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+  padding: 0 var(--pd-gutter) 44px;
+  max-width: 760px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.pd-portal-hero__eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent, #e8a730); margin: 0; }
+.pd-portal-hero__title { font-size: clamp(26px, 4vw, 44px); font-weight: 900; color: #fff; line-height: 1.12; letter-spacing: -1px; margin: 0; }
+.pd-portal-hero__sub { font-size: 14.5px; color: rgba(255,255,255,0.82); line-height: 1.6; max-width: 560px; margin: 2px 0 0; }
+.pd-portal-hero__ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.pd-portal-hero__btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 11px 22px; border-radius: 999px; font-size: 13px; font-weight: 800;
+  text-decoration: none; transition: opacity 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
+}
+.pd-portal-hero__btn--solid { background: var(--accent, #e8a730); color: #0d1f3c; }
+.pd-portal-hero__btn--solid:hover { opacity: 0.88; }
+.pd-portal-hero__btn--outline { border: 1.5px solid rgba(255,255,255,0.5); color: #fff; }
+.pd-portal-hero__btn--outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+/* OVERVIEW — structured capability/scheme blocks rather than a paragraph dump */
+.pd-portal-overview { background: var(--pd-bg); border-bottom: 1px solid var(--pd-border); width: 100%; }
+.pd-portal-overview__inner { width: 100%; padding: 72px var(--pd-gutter); display: grid; grid-template-columns: 280px 1fr; gap: 56px; align-items: start; }
+.pd-portal-overview__head { position: sticky; top: 100px; }
+.pd-portal-overview__blocks { display: flex; flex-direction: column; gap: 32px; }
+.pd-portal-block { border-left: 2px solid var(--pd-border); padding-left: 20px; }
+.pd-portal-block__heading { font-size: 15px; font-weight: 800; color: var(--pd-heading); margin: 0 0 8px; }
+.pd-portal-block__p { font-size: 14.5px; color: var(--pd-text); line-height: 1.75; margin: 0 0 10px; }
+.pd-portal-block__p:last-child { margin-bottom: 0; }
+.pd-portal-block__list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.pd-portal-block__item { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--pd-text); line-height: 1.55; }
+.pd-portal-block__check { flex-shrink: 0; margin-top: 3px; color: var(--accent, #e8a730); }
+
+/* KEY FEATURES — checklist grid, not icon cards: this product type has no feature-card artwork */
+.pd-portal-feats { background: var(--pd-bg-alt); border-bottom: 1px solid var(--pd-border); width: 100%; }
+.pd-portal-feats__inner { width: 100%; padding: 72px var(--pd-gutter); }
+.pd-portal-feats__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 28px; }
+.pd-portal-feat {
+  display: flex; align-items: flex-start; gap: 12px;
+  background: var(--pd-card); border: 1px solid var(--pd-border); border-radius: 10px;
+  padding: 16px 18px;
+}
+.pd-portal-feat__icon {
+  flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--accent, #e8a730) 16%, transparent);
+  color: var(--accent, #e8a730);
+}
+.pd-portal-feat__text { font-size: 14px; color: var(--pd-text); line-height: 1.6; padding-top: 2px; }
+
+/* AT A GLANCE — a light strip of key facts, not a technical spec sheet */
+.pd-portal-specs { background: var(--pd-bg); border-bottom: 1px solid var(--pd-border); width: 100%; }
+.pd-portal-specs__inner { width: 100%; padding: 56px var(--pd-gutter); }
+.pd-portal-specs__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 24px; }
+.pd-portal-spec { display: flex; flex-direction: column; gap: 4px; padding: 0 20px; border-left: 2px solid var(--accent, #e8a730); }
+.pd-portal-spec__label { font-size: 11px; font-weight: 800; color: var(--pd-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.pd-portal-spec__value { font-size: 15px; font-weight: 600; color: var(--pd-heading); }
+
+@media (max-width: 900px) {
+  .pd-portal-overview__inner { grid-template-columns: 1fr; gap: 28px; }
+  .pd-portal-overview__head { position: static; }
+  .pd-portal-feats__grid { grid-template-columns: 1fr; }
+  .pd-portal-hero { height: 360px; }
+}
+
+@media (max-width: 640px) {
+  .pd-portal-hero { height: 300px; }
+  .pd-portal-hero__inner { padding: 0 var(--pd-gutter) 24px; gap: 6px; }
+  .pd-portal-hero__title { font-size: clamp(20px, 7.5vw, 28px); }
+  .pd-portal-hero__eyebrow { font-size: 10px; }
+  .pd-portal-hero__sub { font-size: 13px; }
+  .pd-portal-hero__ctas { gap: 8px; margin-top: 10px; }
+  .pd-portal-hero__btn { padding: 9px 18px; font-size: 12px; }
+  .pd-portal-overview__inner,
+  .pd-portal-feats__inner,
+  .pd-portal-specs__inner { padding-top: 40px; padding-bottom: 40px; }
+  .pd-portal-block { padding-left: 14px; }
+  .pd-portal-block__heading { font-size: 13.5px; }
+  .pd-portal-block__p,
+  .pd-portal-block__item { font-size: 13px; }
+  .pd-portal-feat { padding: 14px 16px; }
+  .pd-portal-feat__text { font-size: 13px; }
+  .pd-portal-specs__grid { grid-template-columns: 1fr; gap: 18px; }
 }

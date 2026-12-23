@@ -1,7 +1,55 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import SmartLink from '@/components/SmartLink';
+
+function ArrowIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="currentColor" width="13" height="13">
+      <path fillRule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clipRule="evenodd"/>
+    </svg>
+  );
+}
+
+function ProductCard({ p, i, view }) {
+  if (view === 'grid') {
+    return (
+      <SmartLink href={`/products/${p.id}`} className="prod-card prod-card--grid">
+        <div className="prod-card__img-wrap">
+          <img src={p.cover} alt={p.name} className="prod-card__img" />
+          <div className="prod-card__overlay" />
+          <span className="prod-card__tag" style={{ color: p.accent }}>{p.tag}</span>
+          <span className="prod-card__num">{String(i + 1).padStart(2, '0')}</span>
+        </div>
+        <div className="prod-card__body">
+          <h2 className="prod-card__name">{p.name}</h2>
+          <p className="prod-card__tagline">{p.tagline}</p>
+          <span className="prod-card__cta">
+            Explore product
+            <ArrowIcon />
+          </span>
+        </div>
+      </SmartLink>
+    );
+  }
+  return (
+    <SmartLink href={`/products/${p.id}`} className="prod-card prod-card--row">
+      <div className="prod-card__img-wrap">
+        <img src={p.cover} alt={p.name} className="prod-card__img" />
+        <span className="prod-card__num">{String(i + 1).padStart(2, '0')}</span>
+      </div>
+      <div className="prod-card__body">
+        <span className="prod-card__tag" style={{ color: p.accent }}>{p.tag}</span>
+        <h2 className="prod-card__name">{p.name}</h2>
+        <p className="prod-card__tagline">{p.tagline}</p>
+        <span className="prod-card__cta">
+          Explore product
+          <ArrowIcon />
+        </span>
+      </div>
+    </SmartLink>
+  );
+}
 
 function ProductsCanvas() {
   const canvasRef = useRef(null);
@@ -45,7 +93,56 @@ function ProductsCanvas() {
   return <canvas ref={canvasRef} className="prod-canvas" />;
 }
 
-export default function Products({ products }) {
+function CategorySubsection({ sub }) {
+  if (sub.products.length === 0) return null;
+  return (
+    <div className="prod-cat-sub">
+      <h3 className="prod-cat-sub__name">{sub.name}</h3>
+      <div className="prod-grid-inner--row prod-cat-sub__grid">
+        {sub.products.map((p, i) => <ProductCard key={p.id} p={p} i={i} view="row" />)}
+      </div>
+    </div>
+  );
+}
+
+function CategorySection({ cat }) {
+  const count = cat.subcategories.reduce((n, s) => n + s.products.length, 0);
+  if (count === 0) return null;
+  return (
+    <div className="prod-cat-section">
+      <div className="prod-cat-section__head">
+        <h2 className="prod-cat-section__name">{cat.name}</h2>
+        {cat.description && <p className="prod-cat-section__desc">{cat.description}</p>}
+      </div>
+      {cat.subcategories.map((s) => <CategorySubsection key={s.id} sub={s} />)}
+    </div>
+  );
+}
+
+function CategoryTiles({ categories, onSelect }) {
+  return (
+    <div className="prod-cat-tiles">
+      {categories.map((cat) => {
+        const count = cat.subcategories.reduce((n, s) => n + s.products.length, 0);
+        return (
+          <button key={cat.id} type="button" className="prod-cat-tile" onClick={() => onSelect(cat.id)}>
+            <h3 className="prod-cat-tile__name">{cat.name}</h3>
+            {cat.description && <p className="prod-cat-tile__desc">{cat.description}</p>}
+            <span className="prod-cat-tile__count">{count} product{count === 1 ? '' : 's'} · {cat.subcategories.length} area{cat.subcategories.length === 1 ? '' : 's'}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+export default function Products({ products, categories = [] }) {
+  const [mode, setMode] = useState('all');
+  const [view, setView] = useState('row');
+  const [activeCategory, setActiveCategory] = useState(null);
+
+  const active = categories.find((c) => c.id === activeCategory) ?? null;
+
   return (
     <div className="prod-page">
 
@@ -66,28 +163,76 @@ export default function Products({ products }) {
 
       {/* GRID */}
       <section className="prod-grid-section">
-        <div className="prod-grid-inner">
-          {products.map((p, i) => (
-            <SmartLink key={p.id} href={`/products/${p.id}`} className="prod-card">
-              <div className="prod-card__img-wrap">
-                <img src={p.cover} alt={p.name} className="prod-card__img" />
-                <div className="prod-card__overlay" />
-                <span className="prod-card__tag" style={{ color: p.accent }}>{p.tag}</span>
-                <span className="prod-card__num">{String(i + 1).padStart(2, '0')}</span>
-              </div>
-              <div className="prod-card__body">
-                <h2 className="prod-card__name">{p.name}</h2>
-                <p className="prod-card__tagline">{p.tagline}</p>
-                <span className="prod-card__cta">
-                  Explore product
-                  <svg viewBox="0 0 20 20" fill="currentColor" width="13" height="13">
-                    <path fillRule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clipRule="evenodd"/>
-                  </svg>
-                </span>
-              </div>
-            </SmartLink>
+        <div className="prod-mode-toggle" role="group" aria-label="Browse mode">
+          {[
+            { key: 'all', label: 'All Products' },
+            { key: 'grouped', label: 'Grouped by Category' },
+            { key: 'drilldown', label: 'Drill-down by Category' },
+          ].map((m) => (
+            <button
+              key={m.key}
+              type="button"
+              className={`prod-mode-toggle__btn${mode === m.key ? ' is-active' : ''}`}
+              aria-pressed={mode === m.key}
+              onClick={() => { setMode(m.key); setActiveCategory(null); }}
+            >
+              {m.label}
+            </button>
           ))}
         </div>
+
+        {mode === 'all' && (
+          <>
+            <div className="prod-view-toggle" role="group" aria-label="Product list layout">
+              <button
+                type="button"
+                className={`prod-view-toggle__btn${view === 'row' ? ' is-active' : ''}`}
+                aria-pressed={view === 'row'}
+                onClick={() => setView('row')}
+              >
+                <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
+                  <path d="M3 4.5A1.5 1.5 0 014.5 3h11A1.5 1.5 0 0117 4.5v3A1.5 1.5 0 0115.5 9h-11A1.5 1.5 0 013 7.5v-3zM3 12.5A1.5 1.5 0 014.5 11h11a1.5 1.5 0 011.5 1.5v3a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 013 15.5v-3z"/>
+                </svg>
+                List
+              </button>
+              <button
+                type="button"
+                className={`prod-view-toggle__btn${view === 'grid' ? ' is-active' : ''}`}
+                aria-pressed={view === 'grid'}
+                onClick={() => setView('grid')}
+              >
+                <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
+                  <path d="M3 4.5A1.5 1.5 0 014.5 3h3A1.5 1.5 0 019 4.5v3A1.5 1.5 0 017.5 9h-3A1.5 1.5 0 013 7.5v-3zM11 4.5A1.5 1.5 0 0112.5 3h3A1.5 1.5 0 0117 4.5v3A1.5 1.5 0 0115.5 9h-3A1.5 1.5 0 0111 7.5v-3zM3 12.5A1.5 1.5 0 014.5 11h3a1.5 1.5 0 011.5 1.5v3A1.5 1.5 0 017.5 17h-3A1.5 1.5 0 013 15.5v-3zM11 12.5a1.5 1.5 0 011.5-1.5h3a1.5 1.5 0 011.5 1.5v3a1.5 1.5 0 01-1.5 1.5h-3a1.5 1.5 0 01-1.5-1.5v-3z"/>
+                </svg>
+                Grid
+              </button>
+            </div>
+            <div className={`prod-grid-inner prod-grid-inner--${view}`}>
+              {products.map((p, i) => (
+                <ProductCard key={p.id} p={p} i={i} view={view} />
+              ))}
+            </div>
+          </>
+        )}
+
+        {mode === 'grouped' && (
+          <div className="prod-cat-grouped">
+            {categories.map((cat) => <CategorySection key={cat.id} cat={cat} />)}
+          </div>
+        )}
+
+        {mode === 'drilldown' && !active && (
+          <CategoryTiles categories={categories} onSelect={setActiveCategory} />
+        )}
+
+        {mode === 'drilldown' && active && (
+          <div className="prod-cat-drilldown">
+            <button type="button" className="prod-cat-back" onClick={() => setActiveCategory(null)}>
+              ← Back to categories
+            </button>
+            <CategorySection cat={active} />
+          </div>
+        )}
       </section>
 
     </div>

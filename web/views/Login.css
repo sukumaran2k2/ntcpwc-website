@@ -231,9 +231,26 @@
 @media (max-width: 800px) {
   .login-page { grid-template-columns: 1fr; }
   .login-panel--left { display: none; }
-  .login-panel--right { min-height: 100vh; background: #fff; }
+  .login-panel--right { min-height: 100svh; background: #fff; padding: 32px 20px; }
   .login-mobile-brand { display: block; }
   [data-theme="dark"] .login-panel--right { background: #0d1117; }
+
+  /* smaller type/button sizing on mobile (login-field__input's 16px is left untouched) */
+  .login-mobile-brand__logo { height: 30px; }
+  .login-form-title { font-size: 21px; }
+  .login-form-sub { font-size: 13px; }
+  .login-field__label { font-size: 11px; }
+  .login-submit { padding: 12px; font-size: 13.5px; }
+  .login-help { font-size: 12px; margin-top: 22px; }
+}
+
+@media (max-width: 480px) {
+  /* .login-field__input's class selector otherwise beats the global 16px
+     iOS-zoom-prevention rule in App.css, which only targets the bare `input` tag. */
+  .login-field__input { font-size: max(16px, 1rem); }
+  .login-back { padding: 10px 0; margin-bottom: 6px; font-size: 12px; }
+  .login-field__eye { min-width: 32px; min-height: 32px; justify-content: center; }
+  .login-forgot { padding: 10px 0; font-size: 12px; }
 }
 
 .login-error {

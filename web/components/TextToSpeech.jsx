@@ -68,17 +68,32 @@ function SelectionTooltip({ onSpeak, onStop, isSpeaking }) {
       const rect = range.getBoundingClientRect();
       const scrollX = window.scrollX || window.pageXOffset;
       const scrollY = window.scrollY || window.pageYOffset;
+      // Above the selection works on desktop, but on a small screen the selected
+      // text is often near the top of the viewport (or the on-screen keyboard/
+      // selection handles already crowd that area) — show it below instead.
+      const below = window.innerWidth <= 640;
 
       setSelectedText(text);
       setPos({
-        top: rect.top + scrollY - 50,
+        top: below ? rect.bottom + scrollY + 14 : rect.top + scrollY - 50,
         left: rect.left + scrollX + (rect.width / 2),
+        below,
       });
     };
 
     const onMouseUp = () => { setTimeout(checkSelection, 20); };
     const onTouchEnd = () => { setTimeout(checkSelection, 20); };
     const onKeyUp = (e) => { if (e.shiftKey) setTimeout(checkSelection, 20); };
+
+    // Mobile selection is usually adjusted by dragging the native handles after the
+    // initial long-press — that drag never fires touchend/mouseup on the document,
+    // so touchend alone catches the first selection but misses every later resize.
+    // selectionchange fires for all of it; debounced so it doesn't run mid-drag.
+    let selChangeTimer;
+    const onSelectionChange = () => {
+      clearTimeout(selChangeTimer);
+      selChangeTimer = setTimeout(checkSelection, 250);
+    };
 
     const onMouseDown = (e) => {
       if (tooltipRef.current && tooltipRef.current.contains(e.target)) return;
@@ -97,13 +112,16 @@ function SelectionTooltip({ onSpeak, onStop, isSpeaking }) {
     document.addEventListener('touchend', onTouchEnd, true);
     document.addEventListener('keyup', onKeyUp, true);
     document.addEventListener('mousedown', onMouseDown, true);
+    document.addEventListener('selectionchange', onSelectionChange);
     window.addEventListener('scroll', onScroll, true);
 
     return () => {
+      clearTimeout(selChangeTimer);
       document.removeEventListener('mouseup', onMouseUp, true);
       document.removeEventListener('touchend', onTouchEnd, true);
       document.removeEventListener('keyup', onKeyUp, true);
       document.removeEventListener('mousedown', onMouseDown, true);
+      document.removeEventListener('selectionchange', onSelectionChange);
       window.removeEventListener('scroll', onScroll, true);
     };
   }, [mounted, pos]);
@@ -113,7 +131,7 @@ function SelectionTooltip({ onSpeak, onStop, isSpeaking }) {
   const tooltip = (
     <div
       ref={tooltipRef}
-      className="tts-selection-tooltip"
+      className={`tts-selection-tooltip ${pos.below ? 'tts-selection-tooltip--below' : ''}`}
       style={{ top: pos.top, left: pos.left }}
     >
       {isSpeaking ? (
@@ -389,6 +407,15 @@ export default function TextToSpeech({ children }) {
     speakText(getPageText());
   }, [paused, speakText]);
 
+  // Dedicated "always start fresh" action for the drawer's quick-action button — it
+  // guards on tts.playing || tts.paused before calling this, but if `paused` was ever
+  // left stuck true with nothing actually queued to resume (e.g. a stale provider
+  // state from an earlier interaction), play()'s resume-branch is a silent no-op and
+  // never starts anything. This bypasses that branch entirely.
+  const readPage = useCallback(() => {
+    speakText(getPageText());
+  }, [speakText]);
+
   const speakSelection = useCallback((text) => {
     setSpeakingSelection(true);
     speakText(text);
@@ -409,7 +436,7 @@ export default function TextToSpeech({ children }) {
     return name;
   };
 
-  const ctx = { supported, toggle, expanded, playing, paused, stop };
+  const ctx = { supported, toggle, expanded, playing, paused, stop, play, readPage };
 
   return (
     <TTSContext.Provider value={ctx}>

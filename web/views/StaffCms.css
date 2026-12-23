@@ -15,7 +15,7 @@
 }
 
 /* ── shell ── */
-.staff-menu-btn { display: none; }
+.staff-menu-btn { display: none; padding: 8px !important; }
 .staff-body { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: calc(100vh - 66px); }
 .staff-side {
   position: sticky;
@@ -23,6 +23,8 @@
   align-self: start;
   height: calc(100vh - 66px);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   padding: 16px 12px 32px;
   background: var(--card-bg);
   border-right: 1px solid var(--border);
@@ -51,15 +53,68 @@
     position: fixed;
     left: 0;
     top: 66px;
-    bottom: 0;
     z-index: 25;
-    width: 270px;
-    height: auto;
+    width: min(270px, 85vw);
+    height: calc(100vh - 66px);
+    height: calc(100dvh - 66px);
+    overflow-y: scroll;
+    -webkit-overflow-scrolling: touch;
+    padding-left: max(12px, env(safe-area-inset-left, 0px));
+    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
     transform: translateX(-102%);
     transition: transform 0.2s ease;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
   }
   .staff-side.is-open { transform: none; }
+  .staff-side__link { padding: 9px 10px; min-height: 40px; font-size: 13px; display: flex; align-items: center; }
+  .sm-mini { padding: 7px 10px; min-height: 36px; }
+  .staff-side-overlay {
+    position: fixed;
+    inset: 66px 0 0 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 24;
+  }
+
+  /* Header is too cramped for the title, user info and three action buttons on
+     mobile — those move into the off-canvas sidebar's footer instead, leaving
+     just the menu icon + logo in the header. */
+  .staff-title,
+  .staff-header__spacer,
+  .staff-header__actions { display: none !important; }
+
+  .staff-side__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .staff-side__footer .st-btn { width: 100%; }
+  .staff-user--side {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 4px;
+    padding: 0 10px;
+  }
+  .staff-user--side .staff-user__name { font-size: 13.5px; font-weight: 800; }
+  .staff-user--side .staff-user__role { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+}
+
+@media (min-width: 901px) {
+  .staff-side__footer { display: none; }
+}
+@media (max-width: 640px) {
+  .se-title { font-size: 19px; }
+  .se-back { font-size: 12px; }
+  .se-main { padding: 16px; }
+  .se-card { padding: 14px 16px 16px; }
+  .sf-label { font-size: 12.5px; }
+  .sf-input { font-size: 14px; padding: 9px 11px; }
+  .sl-pager { font-size: 12.5px; gap: 10px; }
+  .smp-title { font-size: 15px; }
+  .smp-count { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .staff-side { transition: none; } }
 
@@ -209,6 +264,11 @@
 
 .smp-backdrop { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px; background: rgba(7, 14, 26, 0.6); }
 .smp { width: min(980px, 100%); height: min(780px, 92vh); display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; background: var(--card-bg); color: var(--text-main); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4); overflow: hidden; }
+@media (max-width: 640px) {
+  .smp-backdrop { padding: 0; }
+  .smp { width: 100vw; height: 100dvh; border-radius: 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .smp-item { min-height: 44px; }
+}
 .smp-head, .smp-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; }
 .smp-head { border-bottom: 1px solid var(--border); }
 .smp-foot { border-top: 1px solid var(--border); }

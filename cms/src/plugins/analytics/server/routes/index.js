@@ -20,6 +20,14 @@ module.exports = {
           policies: [{ name: 'admin::hasPermissions', config: { actions: ['plugin::analytics.read'] } }],
         },
       },
+      {
+        method: 'POST',
+        path: '/reset',
+        handler: 'dashboard.reset',
+        config: {
+          policies: [{ name: 'admin::hasPermissions', config: { actions: ['plugin::analytics.reset'] } }],
+        },
+      },
     ],
   },
 };

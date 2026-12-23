@@ -365,27 +365,49 @@ button.ftx-legal-link:hover { background: rgba(255,255,255,0.06); }
 }
 
 @media (max-width: 640px) {
-  .ftx-cta-inner  { padding: 28px var(--ftx-gutter); }
-  .ftx-main-inner { padding: 28px var(--ftx-gutter); }
+  .ftx-cta-inner  { padding: 20px var(--ftx-gutter); gap: 18px; }
+  .ftx-main-inner { padding: 20px var(--ftx-gutter); gap: 24px; }
 
   .ftx-nav {
     grid-template-columns: 1fr 1fr;
-    gap: 32px 16px;
+    gap: 22px 14px;
   }
+  .ftx-nav ul { gap: 6px; }
+  .ftx-nav-heading { margin-bottom: 8px; padding-bottom: 6px; }
 
   .ftx-bottom-inner {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 10px;
+    padding: 10px var(--ftx-gutter);
   }
 
   .ftx-govt { text-align: left; }
 
   .ftx-legal { flex-wrap: wrap; }
 
-  .ftx-form { flex-direction: column; border-radius: 12px; }
-  .ftx-sub-btn { border-radius: 0 0 10px 10px; text-align: center; padding: 14px; }
-  .ftx-input { border-radius: 10px 10px 0 0; }
+  .ftx-social { width: 36px; height: 36px; }
+  .ftx-socials { gap: 8px; margin-bottom: 10px; }
+
+  .ftx-logo { height: 34px; margin-bottom: 10px; }
+  .ftx-brand-desc { margin-bottom: 10px; line-height: 1.5; }
+
+  .ftx-legal-link { padding-top: 6px; padding-bottom: 6px; font-size: 11px; }
+
+  .ftx-form { flex-direction: column; border-radius: 10px; }
+  .ftx-sub-btn { border-radius: 0 0 8px 8px; text-align: center; padding: 10px; font-size: 11.5px; }
+  .ftx-input { border-radius: 8px 8px 0 0; padding: 10px 14px; font-size: 12.5px; }
+  .ftx-sub-label { margin-bottom: 6px; }
+
+  /* smaller type on mobile */
+  .ftx-eyebrow { font-size: 10px; margin-bottom: 6px; }
+  .ftx-headline { font-size: clamp(20px, 6vw, 26px); }
+  .ftx-brand-desc { font-size: 12px; }
+  .ftx-nav-heading { font-size: 9.5px; }
+  .ftx-nav-link { font-size: 12.5px; }
+  .ftx-copy { font-size: 11px; }
+  .ftx-govt { font-size: 10px; }
+  .ftx-sub-label { font-size: 11px; }
 }
 .ftx-error {
   margin-top: 8px;

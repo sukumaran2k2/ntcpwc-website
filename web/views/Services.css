@@ -82,3 +82,21 @@
   .svc-hero__inner { grid-template-columns: 1fr; gap: 24px; }
   .svc-grid-inner { grid-template-columns: 1fr; }
 }
+@media (max-width: 640px) {
+  .svc-hero { padding: 48px 0 40px; }
+  .svc-grid-section { padding: 56px 0; }
+  .svc-card__img-wrap { height: 220px; }
+  .svc-card__body { padding: 22px 20px 26px; }
+
+  /* smaller type + tighter card sizing on mobile */
+  .svc-eyebrow { font-size: 9.5px; margin-bottom: 10px; }
+  .svc-hero__h { font-size: clamp(27px, 7.5vw, 36px); letter-spacing: -1px; }
+  .svc-hero__sub { font-size: 13px; line-height: 1.65; }
+  .svc-hero__meta { font-size: 10.5px; margin-top: 10px; }
+  .svc-card__tag { font-size: 9px; padding: 3px 8px; }
+  .svc-card__num { font-size: 26px; }
+  .svc-card__name { font-size: 18px; }
+  .svc-card__tagline { font-size: 13px; line-height: 1.6; }
+  .svc-card__cta { font-size: 12px; margin-top: 2px; }
+  .svc-card__body { gap: 7px; }
+}

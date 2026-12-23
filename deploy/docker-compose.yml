@@ -9,6 +9,8 @@ services:
     build:
       context: ../cms
       dockerfile: Dockerfile
+      args:
+        STRAPI_ADMIN_URL: ${CMS_PUBLIC_URL:-http://localhost:1337}
     restart: unless-stopped
     environment:
       NODE_ENV: production
@@ -30,6 +32,9 @@ services:
       SMTP_PASSWORD: ${SMTP_PASSWORD}
       SMTP_FROM: ${SMTP_FROM}
       REVIEWER_EMAILS: ${REVIEWER_EMAILS}
+      # Also used at build time (args, above) to bake the right backend URL into the admin panel;
+      # repeated here so cms/src/index.js's review-notification email links use it too.
+      STRAPI_ADMIN_URL: ${CMS_PUBLIC_URL:-http://localhost:1337}
       NEXT_PUBLIC_URL: ${NEXT_PUBLIC_URL:-https://www.ntcpwc.iitm.ac.in}
       STRAPI_PREVIEW_SECRET: ${STRAPI_PREVIEW_SECRET}
       STRAPI_REVALIDATE_SECRET: ${STRAPI_REVALIDATE_SECRET}

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import styled from 'styled-components';
-import { Layouts, Page } from '@strapi/strapi/admin';
-import { Loader, SingleSelect, SingleSelectOption } from '@strapi/design-system';
+import { ConfirmDialog, Layouts, Page, useFetchClient, useNotification, useRBAC } from '@strapi/strapi/admin';
+import { Button, Dialog, Loader, SingleSelect, SingleSelectOption } from '@strapi/design-system';
 
 import { AreaChart, BarList, Card, CardHint, CardTitle, DailyTable, Empty, Segmented, StatTile } from './charts';
 import { compact, full } from './format';
@@ -45,6 +45,50 @@ const Center = styled.div`
   justify-content: center;
   padding: 80px 0;
 `;
+const HeaderActions = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+`;
+
+const RESET_PERMISSIONS = [{ action: 'plugin::analytics.reset', subject: null }];
+
+// Hidden unless the signed-in user holds "Reset analytics data" (Super Admin by default).
+function ResetButton({ onReset }) {
+  const { allowedActions } = useRBAC(RESET_PERMISSIONS);
+  const { post } = useFetchClient();
+  const { toggleNotification } = useNotification();
+  const [open, setOpen] = useState(false);
+
+  if (!allowedActions.canReset) return null;
+
+  const reset = async () => {
+    try {
+      const { data } = await post('/analytics/reset');
+      toggleNotification({ type: 'success', message: data.message });
+      setOpen(false);
+      onReset();
+    } catch (err) {
+      toggleNotification({
+        type: 'danger',
+        message: err?.response?.data?.message || 'Analytics data could not be reset.',
+      });
+    }
+  };
+
+  return (
+    <Dialog.Root open={open} onOpenChange={setOpen}>
+      <Dialog.Trigger>
+        <Button variant="danger-light">Reset analytics data</Button>
+      </Dialog.Trigger>
+      <ConfirmDialog onConfirm={reset}>
+        This permanently deletes every recorded page view — all visitor counts, charts and tables start again from
+        zero. This cannot be undone.
+      </ConfirmDialog>
+    </Dialog.Root>
+  );
+}
 
 const RANGES = [
   { value: '7', label: 'Last 7 days' },
@@ -157,6 +201,13 @@ function Body({ data, days }) {
             <BarList rows={share(data.countries.map((c) => ({ ...c, name: countryName(c.name) })))} />
           </Card>
         )}
+        {data.cities.length > 0 && (
+          <Card>
+            <CardTitle>Cities</CardTitle>
+            <CardHint>Sessions by visitor city, estimated from IP address (approximate, no IP stored)</CardHint>
+            <BarList rows={share(data.cities)} />
+          </Card>
+        )}
       </Pair>
 
       <Note>
@@ -170,7 +221,8 @@ function Body({ data, days }) {
 
 export default function AnalyticsPage() {
   const [days, setDays] = useState('30');
-  const { status, data, error } = useSummary(Number(days));
+  const [reloadToken, setReloadToken] = useState(0);
+  const { status, data, error } = useSummary(Number(days), reloadToken);
 
   return (
     <Page.Main>
@@ -179,13 +231,16 @@ export default function AnalyticsPage() {
         title="Site analytics"
         subtitle="Visits to the NTCPWC website, collected first-party from visitors who accepted analytics cookies"
         primaryAction={
-          <SingleSelect aria-label="Time range" value={days} onChange={(v) => setDays(String(v))}>
-            {RANGES.map((r) => (
-              <SingleSelectOption key={r.value} value={r.value}>
-                {r.label}
-              </SingleSelectOption>
-            ))}
-          </SingleSelect>
+          <HeaderActions>
+            <ResetButton onReset={() => setReloadToken((t) => t + 1)} />
+            <SingleSelect aria-label="Time range" value={days} onChange={(v) => setDays(String(v))}>
+              {RANGES.map((r) => (
+                <SingleSelectOption key={r.value} value={r.value}>
+                  {r.label}
+                </SingleSelectOption>
+              ))}
+            </SingleSelect>
+          </HeaderActions>
         }
       />
       <Layouts.Content>

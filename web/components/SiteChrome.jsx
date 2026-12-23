@@ -19,9 +19,15 @@ export default function SiteChrome({ menus, settings, children }) {
   return (
     <TextToSpeech>
       <Preloader />
-      <AnnouncementBar announcement={settings?.announcement} />
       <Navbar {...menus} />
-      <main>{children}</main>
+      {/* Header is position:fixed (so it never scrolls out of view, working around a
+          known iOS Safari bug where overflow-x:hidden on body breaks sticky headers),
+          so this wrapper reserves the header's height for whatever comes first below
+          it — the announcement bar when present, or main directly when it isn't. */}
+      <div className="site-body">
+        <AnnouncementBar announcement={settings?.announcement} />
+        <main>{children}</main>
+      </div>
       <Footer settings={settings} />
       {preloaderDone && <CookieBanner />}
       {preloaderDone && <NamiBot />}

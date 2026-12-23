@@ -6,4 +6,9 @@ module.exports = ({ strapi }) => ({
     const tz = typeof ctx.query.tz === 'string' ? ctx.query.tz : undefined;
     ctx.body = await strapi.plugin('analytics').service('analytics').summary({ days, tz });
   },
+
+  async reset(ctx) {
+    await strapi.plugin('analytics').service('analytics').reset();
+    ctx.body = { message: 'Analytics data has been reset.' };
+  },
 });

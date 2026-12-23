@@ -14,6 +14,18 @@ export const metadata = {
   openGraph: { siteName: 'NTCPWC', locale: 'en_IN', type: 'website' },
 };
 
+// viewportFit "cover" lets content paint under the iPhone notch/home-indicator area, so the
+// safe-area-inset-* vars in App.css actually have a non-zero value to pad against.
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0d1117' },
+  ],
+};
+
 // Applies saved theme/font size before first paint (AppContext takes over after hydration),
 // but only when the consent cookie (or the legacy localStorage record) allows functional storage.
 const prefsScript = `(function(){try{var m=document.cookie.match(/(?:^|; )ntcpwc_consent=([^;]*)/);var c=m?JSON.parse(decodeURIComponent(m[1])):JSON.parse(localStorage.getItem('ntcpwc-cookie-consent')||'null');if(!c||c.functional!==true)return;var d=document.documentElement;var t=localStorage.getItem('ntcpwc-theme');if(t)d.setAttribute('data-theme',t);var f=parseInt(localStorage.getItem('ntcpwc-fontsize')||'',10);if(f){d.style.setProperty('--fs-base',f+'px');d.style.fontSize=f+'px';}}catch(e){}})();`;

@@ -76,17 +76,43 @@ export default function Navbar({ facilitiesItems, productsItems }) {
   const { theme, toggleTheme, changeFontSize } = useApp();
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const [mobFontOpen, setMobFontOpen] = useState(false);
   const navRef = useRef(null);
   const langRef = useRef(null);
   const path = usePathname();
   const isActive = (href) =>
     href !== "#" && (path === href || path.startsWith(href + "/"));
 
-  // Lock body scroll when mobile menu open
+  // Lock body scroll when mobile menu open.
+  // Plain `overflow: hidden` on body doesn't reliably stop touch-scroll on
+  // iOS Safari (it keeps rubber-banding the page behind a fixed overlay), so
+  // pin body in place with position:fixed and restore the scroll position on close.
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "auto";
+    if (!menuOpen) return;
+    const scrollY = window.scrollY;
+    const { style } = document.body;
+    const prev = {
+      position: style.position,
+      top: style.top,
+      left: style.left,
+      right: style.right,
+      width: style.width,
+      overflow: style.overflow,
+    };
+    style.position = "fixed";
+    style.top = `-${scrollY}px`;
+    style.left = "0";
+    style.right = "0";
+    style.width = "100%";
+    style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "auto";
+      style.position = prev.position;
+      style.top = prev.top;
+      style.left = prev.left;
+      style.right = prev.right;
+      style.width = prev.width;
+      style.overflow = prev.overflow;
+      window.scrollTo(0, scrollY);
     };
   }, [menuOpen]);
 
@@ -101,7 +127,7 @@ export default function Navbar({ facilitiesItems, productsItems }) {
   }, []);
 
   const openMenu = () => setMenuOpen(true);
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = () => { setMenuOpen(false); setMobFontOpen(false); };
   const toggleMenu = () => setMenuOpen((o) => !o);
 
   const languages = [
@@ -572,6 +598,97 @@ export default function Navbar({ facilitiesItems, productsItems }) {
         aria-hidden={!menuOpen}
       >
         <div className="mob-menu-container">
+          <div className="mob-top-row">
+            <div
+              className="mob-acc-grid mob-acc-grid--top"
+              style={{ gridTemplateColumns: `repeat(${2 + (tts?.supported ? 1 : 0) + (canFullscreen ? 1 : 0)}, 1fr)` }}
+            >
+            <button
+              className="mob-btn"
+              aria-expanded={mobFontOpen}
+              aria-controls="mob-font-options"
+              onClick={() => setMobFontOpen((o) => !o)}
+            >
+              A <i className={`mob-font-chevron ${mobFontOpen ? "open" : ""}`} />
+            </button>
+            <button
+              className="mob-btn"
+              onClick={() => {
+                toggleTheme();
+                closeMenu();
+              }}
+            >
+              {theme === "light" ? "🌙 Dark" : "☀️ Light"}
+            </button>
+            {tts?.supported && (
+              <button
+                className="mob-btn mob-tts-btn"
+                aria-label={tts.playing && !tts.paused ? "Stop Speech" : "Read Aloud"}
+                onClick={() => {
+                  // Unlike the desktop nav icon (which opens the settings panel), this
+                  // quick-action button is meant to read the page immediately on tap —
+                  // its own icon already swaps to "Stop" once playing, so it must
+                  // actually start speech here rather than just open the panel.
+                  if (tts.playing || tts.paused) { tts.stop(); }
+                  else { tts.readPage(); }
+                  closeMenu();
+                }}
+              >
+                {tts.playing && !tts.paused ? (
+                  <>
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                      <rect x="6" y="6" width="12" height="12" rx="2"/>
+                    </svg>
+                    Stop
+                  </>
+                ) : (
+                  <>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="14" height="14">
+                      <path d="M11 5L6 9H2v6h4l5 4V5z" strokeLinecap="round" strokeLinejoin="round"/>
+                      <path d="M15.54 8.46a5 5 0 010 7.07" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                    Read
+                  </>
+                )}
+              </button>
+            )}
+            {canFullscreen && (
+              <button
+                className="mob-btn mob-fullscreen-btn"
+                aria-label={fullscreenLabel}
+                onClick={() => {
+                  toggleFullscreen();
+                  closeMenu();
+                }}
+              >
+                <FullscreenIcon exit={isFullscreen} />
+                Full
+              </button>
+            )}
+            </div>
+            <button
+              type="button"
+              className="mob-close-btn"
+              aria-label="Close menu"
+              onClick={closeMenu}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                <line x1="4" y1="4" x2="20" y2="20" />
+                <line x1="20" y1="4" x2="4" y2="20" />
+              </svg>
+            </button>
+          </div>
+          <div id="mob-font-options" className={`mob-font-options ${mobFontOpen ? "open" : ""}`}>
+            <button className="mob-btn" onClick={() => changeFontSize(-2)}>
+              A-
+            </button>
+            <button className="mob-btn" onClick={() => changeFontSize("reset")}>
+              A
+            </button>
+            <button className="mob-btn" onClick={() => changeFontSize(2)}>
+              A+
+            </button>
+          </div>
           <SmartLink href="/" className="mob-link home-link" onClick={closeMenu}>
             Home
           </SmartLink>
@@ -636,70 +753,11 @@ export default function Navbar({ facilitiesItems, productsItems }) {
           </MobAccordion>
         </div>
 
-        {/* MOBILE FOOTER (A11Y + LOGIN) */}
+        {/* MOBILE FOOTER (LOGIN) */}
         <div className="mob-footer">
-          <div className="mob-acc-grid">
-            <button className="mob-btn" onClick={() => changeFontSize(-2)}>
-              A-
-            </button>
-            <button className="mob-btn" onClick={() => changeFontSize("reset")}>
-              A
-            </button>
-            <button className="mob-btn" onClick={() => changeFontSize(2)}>
-              A+
-            </button>
-            <button
-              className="mob-btn"
-              onClick={() => {
-                toggleTheme();
-                closeMenu();
-              }}
-            >
-              {theme === "light" ? "🌙 Dark" : "☀️ Light"}
-            </button>
-          </div>
-          {tts?.supported && (
-            <button
-              className="mob-btn mob-tts-btn"
-              onClick={() => {
-                if (tts.playing || tts.paused) { tts.stop(); }
-                else { tts.toggle(); }
-                closeMenu();
-              }}
-            >
-              {tts.playing && !tts.paused ? (
-                <>
-                  <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
-                    <rect x="6" y="6" width="12" height="12" rx="2"/>
-                  </svg>
-                  Stop Speech
-                </>
-              ) : (
-                <>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="14" height="14">
-                    <path d="M11 5L6 9H2v6h4l5 4V5z" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M15.54 8.46a5 5 0 010 7.07" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  Read Aloud
-                </>
-              )}
-            </button>
-          )}
-          {canFullscreen && (
-            <button
-              className="mob-btn mob-fullscreen-btn"
-              onClick={() => {
-                toggleFullscreen();
-                closeMenu();
-              }}
-            >
-              <FullscreenIcon exit={isFullscreen} />
-              {fullscreenLabel}
-            </button>
-          )}
-          <button className="mob-btn staff-login-mobile" onClick={closeMenu}>
+          <SmartLink href="/login" className="mob-btn staff-login-mobile" onClick={closeMenu}>
             Staff Login
-          </button>
+          </SmartLink>
         </div>
       </nav>
     </>

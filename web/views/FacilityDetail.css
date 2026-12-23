@@ -169,6 +169,40 @@
 }
 @media (max-width: 640px) {
   .fac-photo-grid { grid-template-columns: 1fr 1fr; }
+  /* -40px keeps the close button clear of the image on desktop; on short mobile viewports that can push
+     it above the visible area, so pin it to the viewport corner instead and enlarge the hit target. */
+  .fac-lightbox__close {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top, 0px));
+    right: max(12px, env(safe-area-inset-right, 0px));
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.45); border-radius: 50%;
+  }
+  .fac-lightbox__nav button { width: 40px; height: 40px; }
+
+  /* smaller type + tighter button sizing on mobile */
+  .fd-eyebrow { font-size: 10px; margin-bottom: 10px; }
+  .fd-heading { font-size: clamp(20px, 6.5vw, 26px); margin-bottom: 14px; }
+  .fac-detail__tag { font-size: 9px; }
+  .fac-detail__name { font-size: clamp(22px, 7.5vw, 32px); }
+  .fac-detail__back { font-size: 11px; }
+  .fac-detail__para { font-size: 13.5px; line-height: 1.7; }
+  .spec-row__label { font-size: 11px; }
+  .spec-row__value { font-size: 13.5px; }
+  .research-item__n { font-size: 10px; width: 22px; }
+  .research-item__text { font-size: 13.5px; line-height: 1.6; }
+  .fac-back-btn { font-size: 13px; }
+  .fac-detail__name--gallery { font-size: clamp(24px, 8vw, 34px); }
+  .fac-hero-tagline { font-size: 13.5px; margin-top: 8px; }
+  .fac-research-card { padding: 20px 18px; }
+  .fac-research-card__n { font-size: 10px; }
+  .fac-research-card__text { font-size: 13px; }
+  .fac-compact-title { font-size: clamp(22px, 7vw, 28px); }
+  .fac-compact-research__item { font-size: 13px; }
+  .fac-compact-specs { padding: 18px; }
+  .fac-compact-spec__label { font-size: 10px; }
+  .fac-compact-spec__value { font-size: 13.5px; }
 }
 
 /* ═══════════════════════════════════════════

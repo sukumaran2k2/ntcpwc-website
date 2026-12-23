@@ -4,6 +4,7 @@
 
 export const TYPES = {
   products: { uid: 'api::product.product', kind: 'collection', label: 'Products', singular: 'product', preview: 'product', columns: ['tag', 'order'] },
+  'solution-areas': { uid: 'api::solution-area.solution-area', kind: 'collection', label: 'Solution areas', singular: 'solution area', columns: ['order'] },
   services: { uid: 'api::service.service', kind: 'collection', label: 'Services', singular: 'service', preview: 'service', columns: ['tag', 'order'] },
   research: { uid: 'api::research.research', kind: 'collection', label: 'Research', singular: 'research topic', preview: 'research', columns: ['tag', 'order'] },
   facilities: { uid: 'api::facility.facility', kind: 'collection', label: 'Facilities', singular: 'facility', preview: 'facility', columns: ['tag', 'order'] },
@@ -20,7 +21,7 @@ export const TYPES = {
 };
 
 export const GROUPS = [
-  { title: 'Website content', keys: ['products', 'services', 'research', 'facilities', 'training', 'programs'] },
+  { title: 'Website content', keys: ['products', 'solution-areas', 'services', 'research', 'facilities', 'training', 'programs'] },
   { title: 'Media & people', keys: ['news', 'gallery-albums', 'people', 'jobs'] },
   { title: 'Site', keys: ['home-page', 'gallery-page', 'site-settings'] },
   { title: 'Audience', keys: ['subscribers'] },

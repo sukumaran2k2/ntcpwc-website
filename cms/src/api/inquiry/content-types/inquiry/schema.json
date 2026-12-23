@@ -1,0 +1,19 @@
+{
+  "kind": "collectionType",
+  "collectionName": "inquiries",
+  "info": {
+    "singularName": "inquiry",
+    "pluralName": "inquiries",
+    "displayName": "Product Inquiry",
+    "description": "Inquiries submitted through product page contact forms. Not readable through the public API."
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "email": { "type": "email", "required": true },
+    "message": { "type": "text", "required": true },
+    "productName": { "type": "string" },
+    "productSlug": { "type": "string" },
+    "status": { "type": "enumeration", "enum": ["new", "contacted", "closed"], "default": "new" }
+  }
+}

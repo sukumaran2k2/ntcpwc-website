@@ -32,6 +32,31 @@ export default function StaffShell({ children }) {
 
   useEffect(() => setMenuOpen(false), [pathname]);
 
+  // Lock body scroll while the off-canvas sidebar is open on mobile, same fixed-body
+  // technique as the public navbar drawer (plain overflow:hidden doesn't reliably stop
+  // touch-scroll on iOS Safari).
+  useEffect(() => {
+    if (!menuOpen) return;
+    const scrollY = window.scrollY;
+    const { style } = document.body;
+    const prev = { position: style.position, top: style.top, left: style.left, right: style.right, width: style.width, overflow: style.overflow };
+    style.position = 'fixed';
+    style.top = `-${scrollY}px`;
+    style.left = '0';
+    style.right = '0';
+    style.width = '100%';
+    style.overflow = 'hidden';
+    return () => {
+      style.position = prev.position;
+      style.top = prev.top;
+      style.left = prev.left;
+      style.right = prev.right;
+      style.width = prev.width;
+      style.overflow = prev.overflow;
+      window.scrollTo(0, scrollY);
+    };
+  }, [menuOpen]);
+
   // Editors report unsaved changes here so leaving the page can ask first.
   const setDirty = useCallback((dirty) => {
     window.__staffDirty = dirty;
@@ -93,8 +118,12 @@ export default function StaffShell({ children }) {
       <div className="staff">
         <header className="staff-header">
           <div className="staff-header__inner">
-            <button type="button" className="st-btn st-btn--ghost staff-menu-btn" onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-controls="staff-sidebar">
-              Menu
+            <button type="button" className="st-btn st-btn--ghost staff-menu-btn" onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-controls="staff-sidebar" aria-label="Toggle menu">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
             </button>
             <SmartLink href="/" className="staff-brand" aria-label="NTCPWC home">
               <img src="/assets/logo-light.png" alt="NTCPWC" className="staff-logo logo-light" />
@@ -102,19 +131,22 @@ export default function StaffShell({ children }) {
             </SmartLink>
             <span className="staff-title">Staff dashboard</span>
             <div className="staff-header__spacer" />
-            <div className="staff-user">
-              <span className="staff-user__name">{name}</span>
-              {me.user.roles?.length ? <span className="staff-user__role">{me.user.roles.join(', ')}</span> : null}
+            <div className="staff-header__actions">
+              <div className="staff-user">
+                <span className="staff-user__name">{name}</span>
+                {me.user.roles?.length ? <span className="staff-user__role">{me.user.roles.join(', ')}</span> : null}
+              </div>
+              <button type="button" className="st-btn st-btn--ghost" onClick={toggleTheme} aria-label="Switch between light and dark mode">
+                {theme === 'light' ? 'Dark' : 'Light'}
+              </button>
+              <SmartLink href="/" className="st-btn st-btn--ghost">View website</SmartLink>
+              <button type="button" className="st-btn" onClick={signOut}>Sign out</button>
             </div>
-            <button type="button" className="st-btn st-btn--ghost" onClick={toggleTheme} aria-label="Switch between light and dark mode">
-              {theme === 'light' ? 'Dark' : 'Light'}
-            </button>
-            <SmartLink href="/" className="st-btn st-btn--ghost">View website</SmartLink>
-            <button type="button" className="st-btn" onClick={signOut}>Sign out</button>
           </div>
         </header>
 
         <div className="staff-body">
+          {menuOpen && <div className="staff-side-overlay" onClick={() => setMenuOpen(false)} aria-hidden="true" />}
           <nav id="staff-sidebar" className={`staff-side ${menuOpen ? 'is-open' : ''}`} aria-label="Staff sections">
             <a href="/staff" className={`staff-side__link ${pathname === '/staff' ? 'is-on' : ''}`} onClick={navClick('/staff')}>
               Dashboard
@@ -136,6 +168,19 @@ export default function StaffShell({ children }) {
                 </div>
               );
             })}
+
+            {/* Mobile-only: mirrors the header actions hidden off-canvas at this width */}
+            <div className="staff-side__footer">
+              <div className="staff-user staff-user--side">
+                <span className="staff-user__name">{name}</span>
+                {me.user.roles?.length ? <span className="staff-user__role">{me.user.roles.join(', ')}</span> : null}
+              </div>
+              <button type="button" className="st-btn st-btn--ghost" onClick={toggleTheme} aria-label="Switch between light and dark mode">
+                {theme === 'light' ? 'Dark mode' : 'Light mode'}
+              </button>
+              <SmartLink href="/" className="st-btn st-btn--ghost">View website</SmartLink>
+              <button type="button" className="st-btn" onClick={signOut}>Sign out</button>
+            </div>
           </nav>
           <main className="staff-main">{children}</main>
         </div>

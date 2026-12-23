@@ -12,6 +12,24 @@
     },
     "description": {
       "type": "text"
+    },
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "waves",
+        "ship",
+        "chart",
+        "calendar",
+        "pilot",
+        "mobile",
+        "gear",
+        "shield",
+        "trending-up",
+        "package",
+        "clock",
+        "leaf",
+        "crane"
+      ]
     }
   }
 }

@@ -141,7 +141,7 @@
   background: #fff;
   border-bottom: 1px solid #e8eaed;
   position: sticky;
-  top: 80px; /* match navbar height */
+  top: calc(80px + env(safe-area-inset-top, 0px)); /* match navbar height */
   z-index: 100;
   box-shadow: 0 2px 12px rgba(0,0,0,0.05);
 }
@@ -980,7 +980,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: max(20px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
   backdrop-filter: blur(8px);
 }
 
@@ -1128,15 +1128,39 @@
   .gal-filterbar__inner { flex-direction: column; align-items: flex-start; padding: 12px var(--page-gutter); gap: 10px; }
   .gal-filterbar__right { width: 100%; flex-wrap: wrap; }
   .gal-search { flex: 1; }
-  .gal-search__input { width: 100%; }
+  .gal-search__input { width: 100%; font-size: max(16px, 13px); }
+  .gal-tab { padding: 7px 11px; min-height: 38px; font-size: 12px; }
+  .gal-year { padding: 6px 10px; min-height: 36px; font-size: 11px; }
+  .gal-view-btn,
+  .gal-layout-btn { padding: 8px 10px; }
+  .gal-layout-btn { font-size: 11px; }
+  .gal-hero__chip { padding: 12px 18px; }
   .gal-hero__chips { flex-wrap: wrap; }
-  .lightbox { padding: 10px; }
+  .lightbox { padding-left: max(10px, env(safe-area-inset-left, 0px)); padding-right: max(10px, env(safe-area-inset-right, 0px)); padding-top: max(10px, env(safe-area-inset-top, 0px)); padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)); }
   .lightbox__inner { gap: 8px; }
-  .lightbox__arrow { width: 36px; height: 36px; }
+  .lightbox__close { width: 38px; height: 38px; }
+  .lightbox__arrow { width: 38px; height: 38px; }
   .gal-grid--list .gal-tile { grid-template-columns: 1fr; grid-template-rows: auto; }
   .gal-grid--list .gal-tile__media { grid-row: auto; height: 200px; }
   .gal-grid--list .gal-tile__top,
   .gal-grid--list .gal-tile__body { grid-column: 1; grid-row: auto; }
+
+  /* smaller type on mobile */
+  .gal-hero__eyebrow { font-size: 9.5px; margin-bottom: 10px; }
+  .gal-hero__heading { font-size: clamp(26px, 8vw, 36px); letter-spacing: -1px; }
+  .gal-hero__sub { font-size: 13px; }
+  .gal-hero__chip-n { font-size: 22px; }
+  .gal-hero__chip-l { font-size: 9.5px; }
+  .gal-card__title { font-size: 13.5px; }
+  .gal-card__tag { font-size: 9px; padding: 2px 7px; }
+  .gal-card__date, .gal-card__count { font-size: 10.5px; }
+  .gal-tile__title { font-size: 14.5px; }
+  .gal-tile--feature .gal-tile__title { font-size: clamp(18px, 6vw, 24px); }
+  .gal-tile__tag { font-size: 9px; padding: 4px 9px; }
+  .gal-tile__date { font-size: 10px; }
+  .gal-tile__cta { font-size: 11.5px; }
+  .lightbox__event-title { font-size: 12.5px; }
+  .lightbox__caption { font-size: 12px; }
 }
 
 /* Single-column mosaic: wide/feature tiles would otherwise create extra columns */
@@ -1146,8 +1170,8 @@
   .gal-tile--wide { grid-column: auto; }
   .gal-tile--feature,
   .gal-tile--tall { grid-row: auto; }
-  .gal-tile--feature .gal-tile__body { padding: 24px; }
-  .gal-tile--feature .gal-tile__title { font-size: 22px; }
+  .gal-tile--feature .gal-tile__body { padding: 20px; }
+  .gal-tile--feature .gal-tile__title { font-size: 19px; }
 }
 
 @media (max-width: 768px) {

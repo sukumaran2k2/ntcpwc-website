@@ -4,11 +4,13 @@
 .nf-page {
   font-family: 'Nunito Sans', sans-serif;
   height: 100vh;
+  height: 100dvh;
   width: 100%;
   background: linear-gradient(160deg, #0d1f3c 0%, #0a1628 60%, #061020 100%);
   display: flex; align-items: center; justify-content: center;
   position: fixed; inset: 0;
   overflow: hidden;
+  overflow-y: auto;
   text-align: center;
 }
 
@@ -83,5 +85,9 @@
 
 @media (max-width: 480px) {
   .nf-btns { flex-direction: column; width: 100%; }
-  .nf-btn { justify-content: center; }
+  .nf-btn { justify-content: center; padding: 11px 24px; font-size: 13px; }
+  .nf-code { font-size: clamp(72px, 24vw, 110px); letter-spacing: -5px; }
+  .nf-title { font-size: clamp(22px, 7vw, 28px); }
+  .nf-sub { font-size: 13.5px; }
+  .nf-eyebrow { font-size: 10px; }
 }

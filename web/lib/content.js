@@ -5,7 +5,7 @@ const BY_ORDER = ['order:asc', 'id:asc'];
 const NEWEST_FIRST = (dateField) => ['order:asc', `${dateField}:desc`, 'id:desc'];
 const IMAGE = { populate: { image: true } };
 
-const specs = (list) => (list ?? []).map(({ label, value }) => ({ label, value }));
+const specs = (list) => (list ?? []).map(({ label, value, logo }) => ({ label, value, logo: mediaUrl(logo) }));
 const photos = (list) => (list ?? []).map((p) => ({ src: mediaUrl(p.image), caption: p.caption ?? '' }));
 
 function seoOf(entry, fallback) {
@@ -77,21 +77,76 @@ export async function getProducts() {
   return items.map((p) => card(p, 'name'));
 }
 
+// Solution Area -> Subcategory (a plain label on the product) -> Products, for the category-based browsing views.
+// Products not yet assigned a category simply don't appear here (they still show in the flat list above).
+export async function getProductCategories() {
+  const [areas, products] = await Promise.all([
+    findMany('solution-areas', { sort: BY_ORDER }),
+    findMany('products', {
+      sort: BY_ORDER,
+      populate: { coverImage: true, category: { fields: ['name'] } },
+    }),
+  ]);
+
+  // Group by category name (populated field), then by subcategoryName, preserving each product's own sort order.
+  const byCategoryName = new Map(areas.map((a) => [a.name, { area: a, subcats: new Map() }]));
+  for (const p of products) {
+    if (!p.category || !p.subcategoryName) continue;
+    const entry = byCategoryName.get(p.category.name);
+    if (!entry) continue;
+    if (!entry.subcats.has(p.subcategoryName)) entry.subcats.set(p.subcategoryName, []);
+    entry.subcats.get(p.subcategoryName).push(card(p, 'name'));
+  }
+
+  return areas.map((a) => {
+    const entry = byCategoryName.get(a.name);
+    const subcats = entry ? [...entry.subcats.entries()] : [];
+    return {
+      id: a.slug,
+      name: a.name,
+      description: a.description ?? '',
+      subcategories: subcats.map(([name, prods]) => ({
+        id: `${a.slug}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`,
+        name,
+        products: prods,
+      })),
+    };
+  });
+}
+
 export async function getProduct(slug) {
   const p = await findBySlug('products', slug, {
-    populate: { ...DETAIL_POPULATE, bannerImage: true, implementations: true, features: true, videos: { populate: { file: true } } },
+    populate: {
+      ...DETAIL_POPULATE,
+      specs: { populate: { logo: true } },
+      bannerImage: true,
+      brochure: true,
+      implementations: { populate: { logo: true } },
+      features: true,
+      faqs: true,
+      featureCards: true,
+      benefitCards: true,
+      videos: { populate: { file: true } },
+    },
   });
   if (!p) return null;
   return {
+    slug: p.slug,
     name: p.name,
     tag: p.tag,
+    tagline: p.tagline ?? '',
     accent: p.accent,
     layout: p.layout ?? 'standard',
+    cover: mediaUrl(p.coverImage),
     bannerImage: mediaUrl(p.bannerImage),
+    brochure: mediaUrl(p.brochure),
     overview: p.overview ?? '',
     specs: specs(p.specs),
     implementations: specs(p.implementations),
     features: (p.features ?? []).map((f) => f.text),
+    faqs: (p.faqs ?? []).map((f) => ({ question: f.question, answer: f.answer })),
+    featureCards: (p.featureCards ?? []).map((c) => ({ title: c.title, description: c.description ?? '', icon: c.icon ?? null })),
+    benefitCards: (p.benefitCards ?? []).map((c) => ({ title: c.title, description: c.description ?? '', icon: c.icon ?? null })),
     photos: photos(p.photos),
     video: p.videos?.length ? p.videos.map((v) => ({ src: mediaUrl(v.file), caption: v.caption ?? '' })) : null,
     seo: detailSeo(p, p.name),
@@ -289,7 +344,7 @@ export async function getHome() {
       slides: IMAGE,
       features: true,
       facilityTiles: IMAGE,
-      clients: true,
+      clients: { populate: { logo: true } },
       faqs: true,
       seo: { populate: { shareImage: true } },
     },
@@ -307,7 +362,7 @@ export async function getHome() {
     })),
     features: (h?.features ?? []).map((f) => ({ icon: f.icon, title: f.title, body: f.body ?? '' })),
     facilities: (h?.facilityTiles ?? []).map((t) => ({ name: t.name, tag: t.tag, img: mediaUrl(t.image), href: t.link })),
-    clients: (h?.clients ?? []).map((c) => ({ name: c.name })),
+    clients: (h?.clients ?? []).map((c) => ({ name: c.name, logo: mediaUrl(c.logo) })),
     faqs: (h?.faqs ?? []).map((f) => ({ q: f.question, a: f.answer })),
     seo: h?.seo ? seoOf(h, {}) : null,
   };

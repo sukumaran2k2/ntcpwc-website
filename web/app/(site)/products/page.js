@@ -1,5 +1,5 @@
 import Products from '@/views/Products';
-import { getProducts } from '@/lib/content';
+import { getProducts, getProductCategories } from '@/lib/content';
 import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata({
@@ -9,5 +9,6 @@ export const metadata = pageMetadata({
 });
 
 export default async function Page() {
-  return <Products products={await getProducts()} />;
+  const [products, categories] = await Promise.all([getProducts(), getProductCategories()]);
+  return <Products products={products} categories={categories} />;
 }

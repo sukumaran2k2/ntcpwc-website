@@ -5,7 +5,8 @@
 /* TRIGGER */
 .nami-trigger {
   position: absolute;
-  bottom: 28px; right: 28px;
+  bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  right: calc(28px + env(safe-area-inset-right, 0px));
   width: 58px; height: 58px;
   border-radius: 50%;
   background: linear-gradient(135deg, #0d1f3c 0%, #0067b8 100%);
@@ -36,8 +37,10 @@
 /* WINDOW */
 .nami-window {
   position: absolute;
-  bottom: 96px; right: 28px;
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  right: calc(28px + env(safe-area-inset-right, 0px));
   width: 360px; height: 520px;
+  max-height: calc(100dvh - 140px - env(safe-area-inset-bottom, 0px));
   background: #fff;
   border-radius: 20px;
   overflow: hidden;
@@ -204,6 +207,26 @@
 
 /* MOBILE */
 @media (max-width: 480px) {
-  .nami-window { right: 10px; left: 10px; width: auto; bottom: 90px; }
-  .nami-trigger { bottom: 20px; right: 14px; }
+  .nami-trigger {
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    right: calc(14px + env(safe-area-inset-right, 0px));
+  }
+  .nami-window {
+    right: 0; left: 0; bottom: 0;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    transform: translateY(12px);
+  }
+  .nami-window--open { transform: translateY(0); }
+  .nami-header { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+  .nami-header__close { width: 32px; height: 32px; }
+  .nami-header__name { font-size: 12.5px; }
+  .nami-header__sub { font-size: 10px; }
+  .nami-input-wrap { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .nami-send { width: 38px; height: 38px; }
+  .nami-input { padding: 8px 12px; } /* font-size stays >=16px here (global iOS zoom-prevention rule) */
+  .nami-msg__bubble { font-size: 12.5px; padding: 8px 12px; }
+  .nami-suggestion { padding: 8px 11px; font-size: 11.5px; }
 }

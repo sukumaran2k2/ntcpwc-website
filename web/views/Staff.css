@@ -26,6 +26,7 @@
   z-index: 20;
   background: var(--card-bg);
   border-bottom: 1px solid var(--border);
+  padding-top: env(safe-area-inset-top, 0px);
 }
 .staff-header__inner {
   /* the site navbar styles every <header> as a flex row, so fill it explicitly or this shrinks to its content */
@@ -34,7 +35,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px var(--page-gutter);
+  padding: 12px max(var(--page-gutter), env(safe-area-inset-right, 0px)) 12px max(var(--page-gutter), env(safe-area-inset-left, 0px));
 }
 .staff-brand { display: block; line-height: 0; }
 .staff-logo { height: 40px; width: auto; }
@@ -46,6 +47,7 @@
   border-left: 1px solid var(--border);
 }
 .staff-header__spacer { flex: 1; }
+.staff-header__actions { display: flex; align-items: center; gap: 12px; }
 .staff-user { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.25; margin-right: 6px; }
 .staff-user__name { font-size: 13px; font-weight: 800; }
 .staff-user__role { font-size: 11px; font-weight: 700; color: var(--text-muted); }
@@ -55,6 +57,7 @@
   gap: 4px;
   padding: 0 var(--page-gutter);
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .staff-tab {
   appearance: none;
@@ -101,6 +104,8 @@
 .st-btn--primary:hover { color: #fff; filter: brightness(1.1); }
 [data-theme="dark"] .st-btn--primary { color: #0d1117; }
 [data-theme="dark"] .st-btn--primary:hover { color: #0d1117; }
+.st-btn--danger { border-color: var(--staff-bad); color: var(--staff-bad); }
+.st-btn--danger:hover { background: var(--staff-bad); color: #fff; }
 .st-link { background: none; border: 0; padding: 0; font: inherit; font-weight: 800; color: var(--accent); cursor: pointer; text-decoration: underline; }
 
 /* ── layout blocks ── */
@@ -185,7 +190,7 @@
 .sb-row__value { flex-shrink: 0; font-size: 12.5px; color: var(--text-main); font-variant-numeric: tabular-nums; }
 
 /* ── tables ── */
-.st-table-wrap { max-height: 420px; overflow: auto; margin-top: 8px; }
+.st-table-wrap { max-height: 420px; overflow: auto; margin-top: 8px; -webkit-overflow-scrolling: touch; }
 .st-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .st-table th, .st-table td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
 .st-table th { position: sticky; top: 0; background: var(--card-bg); font-size: 12.5px; font-weight: 800; color: var(--text-muted); }
@@ -219,6 +224,33 @@ a.sq-item:hover { background: var(--bg-alt); }
   .staff-user { align-items: flex-end; margin-left: auto; }
   .sb-row { grid-template-columns: 1fr; gap: 4px; }
   .st-pair, .st-pair--three { grid-template-columns: 1fr; }
+  .staff-main { padding: 20px var(--page-gutter) calc(48px + env(safe-area-inset-bottom, 0px)); }
+
+  /* Tap targets stay usable once a mouse cursor can no longer be assumed, but trimmed down from the earlier 44px pass. */
+  .st-btn { padding: 9px 14px; min-height: 40px; font-size: 12.5px; }
+  .st-tab { padding: 10px 12px; min-height: 40px; font-size: 13px; }
+  .st-seg__btn { padding: 9px 12px; min-height: 38px; font-size: 12px; }
+
+  /* smaller type + tighter cards on mobile */
+  .staff-title { font-size: 13.5px; }
+  .staff-user__name { font-size: 12px; }
+  .staff-user__role { font-size: 10px; }
+  .st-card { padding: 16px 16px 18px; }
+  .st-card__title { font-size: 14px; }
+  .st-card__hint { font-size: 11.5px; }
+  .st-tile { padding: 12px 14px; }
+  .st-tile__label { font-size: 11px; }
+  .st-tile__value { font-size: 24px; }
+  .st-tile__delta { font-size: 11px; }
+  .sb-row { font-size: 12.5px; }
+  .sb-row__sub { font-size: 10.5px; }
+  .sb-row__value { font-size: 11.5px; }
+  .st-table { font-size: 12.5px; }
+  .st-table th, .st-table td { padding: 7px 9px; }
+  .st-table th { font-size: 11.5px; }
+  .sq-item { font-size: 13px; padding: 9px 4px; }
+  .sq-when { font-size: 11.5px; }
+  .st-roles { font-size: 12.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sb-bar { transition: none; }

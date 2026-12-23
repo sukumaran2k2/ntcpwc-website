@@ -59,7 +59,9 @@ function ClientsTicker({ clients }) {
           <div className="clients__track">
             {items.map((c, i) => (
               <div key={i} className="clients__item">
-                <span className="clients__name">{c.name}</span>
+                {c.logo
+                  ? <img src={c.logo} alt={c.name} className="clients__logo" />
+                  : <span className="clients__name">{c.name}</span>}
               </div>
             ))}
           </div>
@@ -261,17 +263,6 @@ enhance efficiency, sustainability, safety, and global competitiveness.</p>
           </div>
         </div>
       </section>
-
-      {/* ══ 5. FULL-WIDTH IMAGE BREAK ══ */}
-      <div className="img-break">
-        <img src="/assets/Wavebasin.jpg" alt="NTCPWC Research" className="img-break__img" />
-        <div className="img-break__over">
-          <blockquote className="img-break__quote">
-            "To drive innovation and technology for building smart, safe, sustainable, and future-ready ports, waterways, and coastal infrastructure."
-          </blockquote>
-          <cite className="img-break__cite">NTCPWC Mission Statement</cite>
-        </div>
-      </div>
 
       {/* ══ 6. FACILITIES ══ */}
       <section className="facilities">

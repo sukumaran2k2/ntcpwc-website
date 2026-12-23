@@ -46,10 +46,13 @@ body {
    HEADER
 ════════════════════════════════════ */
 header {
-  position: sticky !important;
+  position: fixed !important;
   top: 0 !important;
+  left: 0 !important;
   width: 100% !important;
-  height: 80px !important;
+  /* The extra inset only exists on a notched phone with viewport-fit=cover; elsewhere env() is 0. */
+  height: calc(80px + env(safe-area-inset-top, 0px)) !important;
+  padding-top: env(safe-area-inset-top, 0px) !important;
   background: var(--nav-bg) !important;
   backdrop-filter: blur(25px) !important;
   -webkit-backdrop-filter: blur(25px) !important;
@@ -62,7 +65,8 @@ header {
 
 .nav-inner {
   width: 100%;
-  padding: 0 var(--edge-gutter);
+  padding-left: max(var(--edge-gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--edge-gutter), env(safe-area-inset-right, 0px));
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -447,26 +451,76 @@ header {
   height: 100% !important;
   background: var(--white) !important;
   z-index: 9999 !important;
-  padding: 80px 25px 30px !important;
+  padding: calc(22px + env(safe-area-inset-top, 0px)) max(25px, env(safe-area-inset-right, 0px)) calc(30px + env(safe-area-inset-bottom, 0px)) 25px !important;
   transform: translateX(105%) !important;
   transition: transform 0.6s var(--ease) !important;
   display: flex !important;
   flex-direction: column !important;
+  overflow-y: auto !important;
+  scrollbar-width: none !important;
   box-shadow: -10px 0 40px rgba(0, 0, 0, 0.08) !important;
+}
+
+#mobile-nav::-webkit-scrollbar { display: none !important; }
+
+.mob-top-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+[data-theme="dark"] .mob-top-row { border-bottom-color: rgba(255, 255, 255, 0.08); }
+.mob-top-row .mob-acc-grid--top {
+  flex: 1;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom: none !important;
+}
+
+.mob-close-btn {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--ink, #111);
+  cursor: pointer;
+  transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.mob-close-btn:hover,
+.mob-close-btn:active {
+  background: rgba(0, 0, 0, 0.1);
+  transform: scale(0.95);
+}
+
+[data-theme="dark"] .mob-close-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white, #fff);
+}
+
+[data-theme="dark"] .mob-close-btn:hover,
+[data-theme="dark"] .mob-close-btn:active {
+  background: rgba(255, 255, 255, 0.14);
 }
 
 #mobile-nav.open {
   transform: translateX(0) !important;
 }
 
+/* flex:1 here used to stretch this to fill the drawer regardless of content length,
+   shoving the footer row down to the bottom edge with a big empty gap above it on
+   short menus — now it's just normal flow, so the footer sits right after the links,
+   and the whole drawer (not just this inner block) scrolls if content runs long. */
 .mob-menu-container {
-  flex: 1 !important;
-  overflow-y: auto !important;
   padding-right: 5px !important;
-  scrollbar-width: none !important;
 }
-
-.mob-menu-container::-webkit-scrollbar { display: none !important; }
 
 /* ── Mobile links ── */
 .mob-link {
@@ -574,6 +628,40 @@ header {
   gap: 8px !important;
   margin-bottom: 12px !important;
 }
+.mob-acc-grid--top {
+  margin-bottom: 16px !important;
+  padding-bottom: 14px !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+[data-theme="dark"] .mob-acc-grid--top { border-bottom-color: rgba(255, 255, 255, 0.08) !important; }
+.mob-font-chevron {
+  width: 6px !important;
+  height: 6px !important;
+  margin-left: 6px !important;
+  border-right: 2px solid currentColor !important;
+  border-bottom: 2px solid currentColor !important;
+  transform: rotate(45deg) !important;
+  transition: transform 0.25s var(--ease) !important;
+  display: inline-block !important;
+}
+.mob-font-chevron.open { transform: rotate(-135deg) !important; }
+
+/* Collapsed by default — tapping "A" above reveals the A-/A/A+ row (no hover on touch). */
+.mob-font-options {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 8px !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  margin-bottom: 0 !important;
+  opacity: 0 !important;
+  transition: max-height 0.3s var(--ease), opacity 0.2s var(--ease), margin-bottom 0.3s var(--ease) !important;
+}
+.mob-font-options.open {
+  max-height: 60px !important;
+  opacity: 1 !important;
+  margin-bottom: 12px !important;
+}
 
 .mob-btn {
   height: 44px !important;
@@ -591,19 +679,25 @@ header {
 [data-theme="dark"] .mob-btn { background: rgba(255,255,255,0.08) !important; }
 .mob-btn:hover { background: #e2e6ea !important; }
 
-.mob-fullscreen-btn {
-  width: 100% !important;
-  margin-bottom: 12px !important;
+.mob-fullscreen-btn,
+.mob-tts-btn {
   display: flex !important;
+  flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 8px !important;
+  gap: 2px !important;
+  font-size: 11px !important;
 }
 
 .staff-login-mobile {
   width: 100% !important;
   background: var(--primary) !important;
   color: white !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
 }
 
 .staff-login-mobile:hover { opacity: 0.9 !important; }
@@ -630,6 +724,20 @@ header {
 @media (max-width: 1100px) {
   .mega-products { right: 0 !important; width: 95vw !important; }
   .mega-facility  { right: 0 !important; }
+}
+/* The drawer's own 85vw/380px cap plus a 2-col sub-item grid and desktop-sized
+   text works on a mid-size phone but gets cramped on a narrow one — the rest of
+   the site shrinks here, the drawer's own content never did. */
+@media (max-width: 480px) {
+  #mobile-nav {
+    width: 100% !important; max-width: none !important;
+    padding: calc(18px + env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) 18px !important;
+  }
+  .mob-link, .mob-trigger { font-size: 1rem !important; padding: 9px 12px !important; }
+  .mob-content { grid-template-columns: 1fr !important; gap: 6px !important; }
+  .mob-sub-item { font-size: 0.82rem !important; padding: 9px 10px !important; }
+  .mob-acc-grid { gap: 6px !important; }
+  .mob-btn { height: 40px !important; font-size: 12px !important; }
 }
 /* ── HOVER BRIDGE — fills gap between trigger and dropdown ── */
 .nav-main > li > .mega-menu::before,

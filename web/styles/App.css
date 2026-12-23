@@ -37,17 +37,45 @@
 /* ── BASE ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { font-size: var(--fs-base); scroll-behavior: smooth; }
+html {
+  font-size: var(--fs-base);
+  scroll-behavior: smooth;
+  /* A long word/URL in body copy must wrap instead of forcing a horizontal scrollbar on narrow phones. */
+  overflow-wrap: break-word;
+}
+
+html, body { max-width: 100%; overflow-x: hidden; }
 
 body {
   font-family: 'Nunito Sans', sans-serif;
   background: var(--bg);
   color: var(--text-main);
   transition: background 0.3s ease, color 0.3s ease;
+  /* Removes the grey flash Android/iOS show on every tap, and the ~300ms delay before a tap
+     registers while the browser waits to see if it's actually a double-tap-to-zoom gesture —
+     both read as "sluggish web page" rather than "app" on a touchscreen. */
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 #root { display: flex; flex-direction: column; min-height: 100svh; }
 main  { flex: 1; }
+
+/* The header is position:fixed and no longer takes up space in document flow,
+   so this reserves its height for whatever renders first below it (the
+   announcement bar when present, or main directly when it isn't). */
+.site-body {
+  padding-top: calc(80px + env(safe-area-inset-top, 0px));
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Buttons and inputs below 16px make iOS Safari auto-zoom the page on focus, which then has to be
+   zoomed back out manually — a strong "this wasn't built for my phone" signal. */
+@media (max-width: 640px) {
+  input, select, textarea, button { font-size: max(16px, 1rem); }
+}
 
 /* ════════════════════════════════════════════
    DARK MODE — comprehensive overrides
