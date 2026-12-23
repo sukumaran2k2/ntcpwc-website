@@ -103,8 +103,7 @@
         "standard",
         "showcase",
         "compact",
-        "feature",
-        "portal"
+        "feature"
       ],
       "default": "standard"
     },

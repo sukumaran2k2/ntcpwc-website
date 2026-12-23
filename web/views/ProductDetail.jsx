@@ -1075,17 +1075,237 @@ function PortalLayout({ product, setLightbox }) {
         </section>
       )}
 
-      <ImplementationSection implementations={product.implementations} accent={product.accent} />
+      {/* GALLERY + VIDEO combined */}
+      <CompactMediaSection photos={product.photos} video={product.video} onSelect={setLightbox} />
 
-      {product.specs.length > 0 && (
-        <section className="pd-portal-specs">
-          <div className="pd-portal-specs__inner">
-            <p className="pd-eyebrow">At a Glance</p>
-            <div className="pd-portal-specs__grid">
-              {product.specs.map((s, i) => (
-                <div key={i} className="pd-portal-spec">
-                  <span className="pd-portal-spec__label">{s.label}</span>
-                  <span className="pd-portal-spec__value">{s.value}</span>
+      <section className="pd-compact-faq" style={{ "--accent": product.accent }}>
+        <div className="pd-compact-faq__row">
+          {product.faqs.length > 0 && (
+            <div className="pd-compact-faq__inner">
+              <p className="pd-eyebrow">FAQ</p>
+              <h2 className="pd-heading" style={{ marginBottom: 16 }}>Frequently asked questions.</h2>
+              {product.faqs.map((f, i) => (
+                <div key={i} className={`pd-compact-faq__item${openFaq === i ? ' pd-compact-faq__item--open' : ''}`}>
+                  <button
+                    type="button"
+                    className="pd-compact-faq__q"
+                    onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                  >
+                    <span>{f.question}</span>
+                    <span className="pd-compact-faq__icon">{openFaq === i ? '−' : '+'}</span>
+                  </button>
+                  <div className="pd-compact-faq__a-wrap">
+                    <p className="pd-compact-faq__a">{f.answer}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="pd-compact-cta">
+            <p className="pd-eyebrow">Contact</p>
+            <h2 className="pd-compact-cta__title">Interested in deploying {product.name} at your port?</h2>
+            <p className="pd-compact-cta__sub">Get in touch with our team to discuss your requirements.</p>
+            <InquiryForm productName={product.name} productSlug={product.slug} />
+          </div>
+        </div>
+      </section>
+
+      <BackButton />
+    </>
+  );
+}
+
+/* ── FEATURE layout (hero photo, icon grids, port map, benefits) ─────── */
+
+const FX_ICONS = {
+  waves: (
+    <>
+      <path d="M2 8c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0 3.2-1.6 4.8 0 3.2 1.6 4.8 0" />
+      <path d="M2 15c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0 3.2-1.6 4.8 0 3.2 1.6 4.8 0" />
+    </>
+  ),
+  ship: (
+    <>
+      <path d="M3 18l1.2-5.5h15.6L21 18" />
+      <path d="M6.5 12.5V5h4l3 3h4" />
+      <path d="M2 21c2 1 4 1 6 0s4-1 6 0 4 1 6 0 4-1 6 0" />
+    </>
+  ),
+  chart: (
+    <>
+      <rect x="4" y="13" width="3.2" height="7" rx="0.5" />
+      <rect x="10.4" y="9" width="3.2" height="11" rx="0.5" />
+      <rect x="16.8" y="4" width="3.2" height="16" rx="0.5" />
+    </>
+  ),
+  calendar: (
+    <>
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <line x1="3" y1="10" x2="21" y2="10" />
+      <line x1="8" y1="2.5" x2="8" y2="6.5" />
+      <line x1="16" y1="2.5" x2="16" y2="6.5" />
+    </>
+  ),
+  pilot: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" />
+    </>
+  ),
+  mobile: (
+    <>
+      <rect x="7" y="2" width="10" height="20" rx="2" />
+      <line x1="11" y1="18" x2="13" y2="18" />
+    </>
+  ),
+  gear: (
+    <>
+      <circle cx="12" cy="12" r="3.2" />
+      <path d="M12 3v3.4M12 17.6V21M4.9 4.9l2.4 2.4M16.7 16.7l2.4 2.4M3 12h3.4M17.6 12H21M4.9 19.1l2.4-2.4M16.7 7.3l2.4-2.4" />
+    </>
+  ),
+  shield: (
+    <>
+      <path d="M12 2.5l7.5 3.4v5.6c0 4.8-3.2 8-7.5 9.5-4.3-1.5-7.5-4.7-7.5-9.5V5.9L12 2.5z" />
+      <path d="M8.7 12l2.3 2.3 4.3-4.6" />
+    </>
+  ),
+  'trending-up': (
+    <>
+      <polyline points="3 17 9.5 10.5 13.5 14.5 21 7" />
+      <polyline points="14.5 7 21 7 21 13.5" />
+    </>
+  ),
+  package: (
+    <>
+      <path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+      <polyline points="3.3 7 12 12 20.7 7" />
+      <line x1="12" y1="22" x2="12" y2="12" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <polyline points="12 7 12 12 15.5 15" />
+    </>
+  ),
+  leaf: (
+    <>
+      <path d="M5 21c0-9.4 6.6-16 16-16 0 9.4-6.6 16-16 16z" />
+      <path d="M5 21c3.2-3.2 6.4-6.4 11-11" />
+    </>
+  ),
+  crane: (
+    <>
+      <path d="M4 20.5h16" />
+      <path d="M6.5 20.5V4l12 6" />
+      <path d="M18.5 10v5.5" />
+      <path d="M18.5 15.5l-2.3 2.3" />
+    </>
+  ),
+};
+
+function FxIcon({ name, size = 22 }) {
+  const body = FX_ICONS[name];
+  if (!body) return null;
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      {body}
+    </svg>
+  );
+}
+
+const FX_MAP_BOUNDS = { n: 37.5, s: 5.0, w: 67.0, e: 99.0 };
+const FX_PORT_COORDS = {
+  'chennai port': { lat: 13.0827, lon: 80.2707 },
+  'deendayal port': { lat: 23.0225, lon: 70.2208 },
+  'kandla port': { lat: 23.0225, lon: 70.2208 },
+  'kolkata port': { lat: 22.5726, lon: 88.3639 },
+  'paradip port': { lat: 20.2648, lon: 86.6947 },
+  'mumbai port': { lat: 18.948, lon: 72.837 },
+  'v.o. chidambaranar port': { lat: 8.7642, lon: 78.1348 },
+  'cochin port': { lat: 9.9658, lon: 76.2419 },
+  'visakhapatnam port': { lat: 17.6868, lon: 83.2185 },
+};
+
+function fxMapPin(label) {
+  const coords = FX_PORT_COORDS[(label || '').trim().toLowerCase()];
+  if (!coords) return null;
+  return {
+    x: ((coords.lon - FX_MAP_BOUNDS.w) / (FX_MAP_BOUNDS.e - FX_MAP_BOUNDS.w)) * 100,
+    y: ((FX_MAP_BOUNDS.n - coords.lat) / (FX_MAP_BOUNDS.n - FX_MAP_BOUNDS.s)) * 100,
+  };
+}
+
+function FeatureLayout({ product, setLightbox }) {
+  const overviewParagraphs = product.overview.split('\n\n').filter(Boolean).slice(0, 2);
+  const aboutHighlights = [product.featureCards[0], product.featureCards[3], product.benefitCards[5]].filter(Boolean);
+  const heroImg = product.bannerImage || product.cover;
+  const [openFaq, setOpenFaq] = useState(null);
+  const portsRef = useRef(null);
+  const canSlidePorts = product.implementations.length > 4;
+  const scrollPorts = (dir) => {
+    const el = portsRef.current;
+    if (!el) return;
+    const card = el.querySelector('.pd-fx-port-card');
+    const step = (card?.offsetWidth || 240) + 16;
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
+  useAutoScroll(portsRef, canSlidePorts);
+  const portCards = canSlidePorts ? [...product.implementations, ...product.implementations] : product.implementations;
+
+  return (
+    <>
+      <section className="pd-fx-hero" style={{ "--accent": product.accent }}>
+        {heroImg && <img src={heroImg} alt="" className="pd-fx-hero__img" />}
+        <div className="pd-fx-hero__scrim" />
+        <div className="pd-fx-hero__inner">
+          <BackLink />
+          <h1 className="pd-fx-hero__title">{product.name}</h1>
+          {product.tag && <p className="pd-fx-hero__eyebrow">{product.tag}</p>}
+          {product.tagline && <p className="pd-fx-hero__sub">{product.tagline}</p>}
+          <div className="pd-fx-hero__ctas">
+            <a href="#fx-features" className="pd-fx-hero__btn pd-fx-hero__btn--solid">Explore Features</a>
+            <a href="#fx-contact" className="pd-fx-hero__btn pd-fx-hero__btn--outline">Contact Us</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="pd-fx-about">
+        <div className="pd-fx-about__inner">
+          <div className="pd-fx-about__text">
+            <p className="pd-eyebrow">About the Product</p>
+            <h2 className="pd-heading">Smarter insights for safer navigation.</h2>
+            {overviewParagraphs.map((p, i) => <p key={i} className="pd-fx-about__p">{p}</p>)}
+          </div>
+          {aboutHighlights.length > 0 && (
+            <div className="pd-fx-about__panel">
+              {aboutHighlights.map((h, i) => (
+                <div key={i} className="pd-fx-about__item">
+                  <span className="pd-fx-about__icon"><FxIcon name={h.icon} /></span>
+                  <div>
+                    <p className="pd-fx-about__item-title">{h.title}</p>
+                    <p className="pd-fx-about__item-desc">{h.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {product.featureCards.length > 0 && (
+        <section className="pd-fx-features" id="fx-features">
+          <div className="pd-fx-features__inner">
+            <p className="pd-eyebrow">Key Features &amp; Capabilities</p>
+            <h2 className="pd-heading">Powerful features for port operations.</h2>
+            <div className="pd-fx-features__grid">
+              {product.featureCards.map((f, i) => (
+                <div key={i} className="pd-fx-feature-card">
+                  <span className="pd-fx-feature-card__icon"><FxIcon name={f.icon} /></span>
+                  <p className="pd-fx-feature-card__title">{f.title}</p>
+                  <p className="pd-fx-feature-card__desc">{f.description}</p>
                 </div>
               ))}
             </div>
@@ -1093,9 +1313,99 @@ function PortalLayout({ product, setLightbox }) {
         </section>
       )}
 
+      {product.implementations.length > 0 && (
+        <section className="pd-fx-impl">
+          <div className="pd-fx-impl__inner">
+            <div className="pd-fx-impl__layout">
+              <div className="pd-fx-impl__col">
+                <p className="pd-eyebrow">Current Implementation &amp; Deployment</p>
+                <h2 className="pd-heading">Proven across {product.implementations.length} major ports.</h2>
+                <p className="pd-fx-impl__desc">
+                  Implemented across {product.implementations.map((p) => p.label).join(', ')}, demonstrating real-world applicability across varied port conditions.
+                </p>
+              </div>
+              <div className="pd-fx-impl__row">
+                <div className="pd-fx-impl__ports-wrap">
+                  {canSlidePorts && (
+                    <button type="button" className="pd-fx-impl__arrow pd-fx-impl__arrow--prev" onClick={() => scrollPorts(-1)} aria-label="Previous ports">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    </button>
+                  )}
+                  <div className={`pd-fx-impl__ports${canSlidePorts ? ' pd-fx-impl__ports--scroll' : ''}`} ref={portsRef}>
+                    {portCards.map((p, i) => (
+                      <div key={i} className="pd-fx-port-card">
+                        {p.logo && <img src={p.logo} alt="" className="pd-fx-port-card__img" />}
+                        <p className="pd-fx-port-card__name">{p.label}</p>
+                        <p className="pd-fx-port-card__loc">{p.value}</p>
+                      </div>
+                    ))}
+                  </div>
+                  {canSlidePorts && (
+                    <button type="button" className="pd-fx-impl__arrow pd-fx-impl__arrow--next" onClick={() => scrollPorts(1)} aria-label="Next ports">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    </button>
+                  )}
+                </div>
+                <div className="pd-fx-map">
+                  <img src="/assets/india-map.svg" alt="Map of India showing deployment locations" className="pd-fx-map__img" />
+                  {product.implementations.map((p, i) => {
+                    const pos = fxMapPin(p.label);
+                    if (!pos) return null;
+                    return (
+                      <div key={i} className="pd-fx-map__pin" style={{ left: `${pos.x}%`, top: `${pos.y}%` }}>
+                        <svg className="pd-fx-map__pin-icon" viewBox="0 0 24 28" width="14" height="16">
+                          <path d="M12 0C6.48 0 2 4.48 2 10c0 7.5 10 18 10 18s10-10.5 10-18c0-5.52-4.48-10-10-10z" fill="currentColor" />
+                          <circle cx="12" cy="10" r="4" fill="#fff" />
+                        </svg>
+                        <span className="pd-fx-map__label">{p.label}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {product.benefitCards.length > 0 && (
+        <section className="pd-fx-benefits">
+          <div className="pd-fx-benefits__inner">
+            <div className="pd-fx-benefits__col">
+              <p className="pd-eyebrow">Operational Benefits</p>
+              <h2 className="pd-heading" style={{ marginBottom: 20 }}>Driving greater value.</h2>
+              <div className="pd-fx-benefits__grid">
+                {product.benefitCards.map((b, i) => (
+                  <div key={i} className="pd-fx-benefit-item">
+                    <span className="pd-fx-benefit-item__icon"><FxIcon name={b.icon} /></span>
+                    <div>
+                      <p className="pd-fx-benefit-item__title">{b.title}</p>
+                      <p className="pd-fx-benefit-item__desc">{b.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="pd-fx-stat-card" style={{ "--accent": product.accent }}>
+              <p className="pd-fx-stat-card__num">Real-Time, Every Transit</p>
+              <p className="pd-fx-stat-card__desc">
+                Continuously forecasts the maximum and minimum permissible under-keel clearance from live
+                tide, wave, current and vessel motion data &mdash; giving pilots real-time visibility from
+                berth to open water.
+              </p>
+              <div className="pd-fx-stat-card__footer">
+                <p>Developed by</p>
+                <p>National Technology Centre for Ports, Waterways and Coasts (NTCPWC)</p>
+                <p>Indian Institute of Technology Madras</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       <CompactMediaSection photos={product.photos} video={product.video} onSelect={setLightbox} />
 
-      <section className="pd-fx-contact" id="portal-contact">
+      <section className="pd-fx-contact" id="fx-contact">
         <div className="pd-compact-faq__row">
           {product.faqs.length > 0 && (
             <div className="pd-compact-faq__inner">
@@ -1120,8 +1430,8 @@ function PortalLayout({ product, setLightbox }) {
           )}
           <div className="pd-compact-cta">
             <p className="pd-eyebrow">Contact</p>
-            <h2 className="pd-compact-cta__title">Interested in {product.name}?</h2>
-            <p className="pd-compact-cta__sub">Get in touch with our team to learn more or request a walkthrough.</p>
+            <h2 className="pd-compact-cta__title">Interested in deploying {product.name} at your port?</h2>
+            <p className="pd-compact-cta__sub">Get in touch with our team to discuss your requirements.</p>
             <InquiryForm productName={product.name} productSlug={product.slug} />
           </div>
         </div>
@@ -1139,7 +1449,6 @@ const LAYOUTS = {
   showcase: ShowcaseLayout,
   compact: CompactLayout,
   feature: FeatureLayout,
-  portal: PortalLayout,
 };
 
 /* ── Root component ───────────────────────────────────────────────────── */

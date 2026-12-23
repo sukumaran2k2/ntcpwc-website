@@ -611,12 +611,8 @@
 }
 .pd-compact-spec__value { font-size: 15px; font-weight: 600; color: var(--pd-heading); }
 
-@media (max-width: 1100px) {
-  /* 1100px, not 900px: the fixed 420px sidebar + 64px gap eats most of a
-     medium/tablet-width viewport, squeezing the main column (and the
-     Current Implementation section bleeding from it) far short of full
-     width — stacking to one column earlier gives it the room back.
-     minmax(0, 1fr), not a bare 1fr: a plain 1fr track still respects its
+@media (max-width: 900px) {
+  /* minmax(0, 1fr), not a bare 1fr: a plain 1fr track still respects its
      widest child's min-content size, so the sliding implementation row (wide,
      non-wrapping, doubled content) would blow this track — and with it every
      other flattened child sharing it, including Specs/Brochure/Key Features —
@@ -649,80 +645,39 @@
    FEATURE layout — hero photo, icon grids, port map
    ══════════════════════════════════════════════ */
 
-/* HERO — photo band on top, text panel below it (not overlaid). Banner photos here
-   can be very wide (the UKC one is 4000×1000, a 4:1 panorama); keeping the photo in
-   its own band sized close to its native ratio means it's never squeezed to also
-   host the text, so it shows close to full-width with only a slight crop. The text
-   panel uses the page's own background/text tokens (not a dark band) so it reads as
-   part of the page rather than a separate dark strip. */
-.pd-fx-hero { position: relative; width: 100%; background: var(--pd-bg); }
-.pd-fx-hero__media { position: relative; width: 100%; aspect-ratio: 3.8 / 1; min-height: 90px; max-height: 520px; overflow: hidden; }
+/* HERO */
+.pd-fx-hero { position: relative; min-height: 460px; overflow: hidden; width: 100%; background: var(--pd-band); }
 .pd-fx-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.pd-fx-hero__back {
-  position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); left: max(14px, env(safe-area-inset-left, 0px));
-  z-index: 2;
+.pd-fx-hero__scrim {
+  position: absolute; inset: 0;
+  background: none;
 }
-.pd-fx-hero__back .pd-back {
-  margin-bottom: 0; padding: 7px 14px 7px 10px; border-radius: 999px;
-  background: rgba(13,31,60,0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  color: #fff; transition: background 0.2s;
-}
-.pd-fx-hero__back .pd-back:hover { background: rgba(13,31,60,0.75); color: #fff; }
 .pd-fx-hero__inner {
-  width: 100%; max-width: 640px;
-  padding: 28px var(--pd-gutter) 20px;
-  display: flex; flex-direction: column; gap: 6px;
+  position: relative; width: 100%; max-width: 640px;
+  padding: 100px var(--pd-gutter) 64px;
+  display: flex; flex-direction: column; gap: 10px;
 }
+.pd-fx-hero__title { font-size: clamp(30px,4.5vw,48px); font-weight: 900; color: #fff; line-height: 1.12; letter-spacing: -1px; margin: 4px 0 0; text-shadow: 0 2px 4px rgba(0,0,0,0.95), 0 4px 14px rgba(0,0,0,0.9), 0 8px 28px rgba(0,0,0,0.8), 0 0 60px rgba(0,0,0,0.6); }
 .pd-fx-hero__eyebrow {
-  font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
-  color: var(--pd-link); margin: 0;
+  font-size: 11.5px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--accent, #58a6ff); margin: 14px 0 2px; text-shadow: 0 2px 4px rgba(0,0,0,0.95), 0 4px 14px rgba(0,0,0,0.85), 0 0 40px rgba(0,0,0,0.6);
 }
-.pd-fx-hero__title { font-size: clamp(22px,3vw,36px); font-weight: 900; color: var(--pd-heading); line-height: 1.15; letter-spacing: -1px; margin: 0; }
-.pd-fx-hero__sub { font-size: 13.5px; color: var(--pd-text); line-height: 1.6; max-width: 520px; margin: 2px 0 2px; }
-.pd-fx-hero__ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.pd-fx-hero__sub { font-size: 14.5px; color: rgba(255,255,255,0.82); line-height: 1.7; max-width: 520px; margin: 0 0 8px; text-shadow: 0 2px 4px rgba(0,0,0,0.95), 0 4px 14px rgba(0,0,0,0.85), 0 0 40px rgba(0,0,0,0.6); }
+.pd-fx-hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
 .pd-fx-hero__btn {
   display: inline-flex; align-items: center; justify-content: center;
-  padding: 10px 20px; border-radius: 999px; font-size: 12.5px; font-weight: 800; text-decoration: none;
-  transition: opacity 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
+  padding: 11px 24px; border-radius: 999px; font-size: 13.5px; font-weight: 800; text-decoration: none;
+  transition: opacity 0.2s, background 0.2s;
 }
-.pd-fx-hero__btn--solid { background: var(--accent, var(--pd-link)); color: #fff; }
+.pd-fx-hero__btn--solid { background: #fff; color: var(--accent, #0067b8); }
 .pd-fx-hero__btn--solid:hover { opacity: 0.88; }
-.pd-fx-hero__btn--outline { border: 1.5px solid var(--pd-line); color: var(--pd-heading); }
-.pd-fx-hero__btn--outline:hover { border-color: var(--accent, var(--pd-link)); color: var(--accent, var(--pd-link)); }
-
-/* On medium and large screens there's enough width (and so enough aspect-ratio-driven
-   height) to overlay the text on the banner photo instead of stacking it below —
-   a dark scrim keeps it legible over whatever the photo shows. Mobile keeps the
-   separate panel below the image, since the box is too short there for both. */
-@media (min-width: 641px) {
-  .pd-fx-hero__media { min-height: 380px; }
-  .pd-fx-hero__media::after {
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.2) 55%, rgba(0,0,0,0) 80%);
-  }
-  .pd-fx-hero__inner {
-    position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
-    padding: 0 var(--pd-gutter) 44px;
-  }
-  .pd-fx-hero__eyebrow { text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
-  .pd-fx-hero__title { color: #fff; text-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.6); }
-  .pd-fx-hero__sub { color: rgba(255,255,255,0.82); text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
-  .pd-fx-hero__btn--solid { background: #fff; color: var(--accent, #0067b8); }
-  .pd-fx-hero__btn--outline { border-color: rgba(255,255,255,0.6); color: #fff; }
-  .pd-fx-hero__btn--outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); color: #fff; }
-}
-
-/* Tablet range: the 380px floor above is sized for desktop's wider canvas and crops
-   this very wide photo hard here — a shorter floor keeps it close to full width
-   while still leaving enough room for the overlaid title/tagline/CTAs. */
-@media (min-width: 641px) and (max-width: 1100px) {
-  .pd-fx-hero__media { min-height: 220px; }
-}
+.pd-fx-hero__btn--outline { border: 1.5px solid rgba(255,255,255,0.5); color: #fff; }
+.pd-fx-hero__btn--outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
 
 /* ABOUT */
 .pd-fx-about { background: var(--pd-bg); border-bottom: 1px solid var(--pd-border); width: 100%; }
 .pd-fx-about__inner {
-  width: 100%; padding: 16px var(--pd-gutter) 72px;
+  width: 100%; padding: 72px var(--pd-gutter);
   display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: start;
 }
 .pd-fx-about__p { font-size: 14.5px; color: var(--pd-text); line-height: 1.8; margin-bottom: 16px; }
@@ -863,121 +818,7 @@
   .pd-fx-impl__ports--scroll { flex-wrap: nowrap; max-width: 100%; }
   .pd-fx-impl__ports--scroll .pd-fx-port-card { flex: 0 0 220px; }
   .pd-fx-impl__arrow { display: none; }
-  .pd-fx-map { align-self: center; }
+  .pd-fx-map { align-self: flex-start; }
   .pd-fx-stat-card { position: static; }
-}
-
-/* ══════════════════════════════════════════════
-   PORTAL layout — e-governance / digital platform
-   products (dashboards, MIS tools), not physical
-   hardware: the hero stays photo-driven, but the
-   overview renders as structured capability/scheme
-   blocks instead of a flat paragraph dump, and specs
-   double as an "at a glance" strip rather than a
-   technical sheet. Base rules and every breakpoint
-   for this layout live together in this one section
-   (not split into the shared RESPONSIVE block above)
-   so a later override here can never lose a cascade
-   tie to a base rule defined further down the file —
-   the exact bug fixed with !important in the feature
-   (fx) layout's mobile block earlier in this file.
-   ══════════════════════════════════════════════ */
-.pd-portal-hero { position: relative; width: 100%; height: 460px; overflow: hidden; background: var(--pd-band); }
-.pd-portal-hero__media { position: absolute; inset: 0; }
-.pd-portal-hero__img { width: 100%; height: 100%; object-fit: cover; }
-.pd-portal-hero__scrim {
-  position: absolute; inset: 0;
-  background:
-    linear-gradient(to right, rgba(5,8,15,0.88) 0%, rgba(5,8,15,0.55) 45%, rgba(5,8,15,0.15) 100%),
-    linear-gradient(to top, rgba(5,8,15,0.75) 0%, transparent 55%);
-}
-.pd-portal-hero__back {
-  position: absolute; top: max(18px, env(safe-area-inset-top, 0px)); left: max(18px, env(safe-area-inset-left, 0px));
-  z-index: 2;
-}
-.pd-portal-hero__back .pd-back { margin-bottom: 0; color: rgba(255,255,255,0.8); }
-.pd-portal-hero__back .pd-back:hover { color: #fff; }
-.pd-portal-hero__inner {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
-  padding: 0 var(--pd-gutter) 44px;
-  max-width: 760px;
-  display: flex; flex-direction: column; gap: 8px;
-}
-.pd-portal-hero__eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent, #e8a730); margin: 0; }
-.pd-portal-hero__title { font-size: clamp(26px, 4vw, 44px); font-weight: 900; color: #fff; line-height: 1.12; letter-spacing: -1px; margin: 0; }
-.pd-portal-hero__sub { font-size: 14.5px; color: rgba(255,255,255,0.82); line-height: 1.6; max-width: 560px; margin: 2px 0 0; }
-.pd-portal-hero__ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-.pd-portal-hero__btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 11px 22px; border-radius: 999px; font-size: 13px; font-weight: 800;
-  text-decoration: none; transition: opacity 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
-}
-.pd-portal-hero__btn--solid { background: var(--accent, #e8a730); color: #0d1f3c; }
-.pd-portal-hero__btn--solid:hover { opacity: 0.88; }
-.pd-portal-hero__btn--outline { border: 1.5px solid rgba(255,255,255,0.5); color: #fff; }
-.pd-portal-hero__btn--outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
-
-/* OVERVIEW — structured capability/scheme blocks rather than a paragraph dump */
-.pd-portal-overview { background: var(--pd-bg); border-bottom: 1px solid var(--pd-border); width: 100%; }
-.pd-portal-overview__inner { width: 100%; padding: 72px var(--pd-gutter); display: grid; grid-template-columns: 280px 1fr; gap: 56px; align-items: start; }
-.pd-portal-overview__head { position: sticky; top: 100px; }
-.pd-portal-overview__blocks { display: flex; flex-direction: column; gap: 32px; }
-.pd-portal-block { border-left: 2px solid var(--pd-border); padding-left: 20px; }
-.pd-portal-block__heading { font-size: 15px; font-weight: 800; color: var(--pd-heading); margin: 0 0 8px; }
-.pd-portal-block__p { font-size: 14.5px; color: var(--pd-text); line-height: 1.75; margin: 0 0 10px; }
-.pd-portal-block__p:last-child { margin-bottom: 0; }
-.pd-portal-block__list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.pd-portal-block__item { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--pd-text); line-height: 1.55; }
-.pd-portal-block__check { flex-shrink: 0; margin-top: 3px; color: var(--accent, #e8a730); }
-
-/* KEY FEATURES — checklist grid, not icon cards: this product type has no feature-card artwork */
-.pd-portal-feats { background: var(--pd-bg-alt); border-bottom: 1px solid var(--pd-border); width: 100%; }
-.pd-portal-feats__inner { width: 100%; padding: 72px var(--pd-gutter); }
-.pd-portal-feats__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 28px; }
-.pd-portal-feat {
-  display: flex; align-items: flex-start; gap: 12px;
-  background: var(--pd-card); border: 1px solid var(--pd-border); border-radius: 10px;
-  padding: 16px 18px;
-}
-.pd-portal-feat__icon {
-  flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; margin-top: 1px;
-  display: flex; align-items: center; justify-content: center;
-  background: color-mix(in srgb, var(--accent, #e8a730) 16%, transparent);
-  color: var(--accent, #e8a730);
-}
-.pd-portal-feat__text { font-size: 14px; color: var(--pd-text); line-height: 1.6; padding-top: 2px; }
-
-/* AT A GLANCE — a light strip of key facts, not a technical spec sheet */
-.pd-portal-specs { background: var(--pd-bg); border-bottom: 1px solid var(--pd-border); width: 100%; }
-.pd-portal-specs__inner { width: 100%; padding: 56px var(--pd-gutter); }
-.pd-portal-specs__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 24px; }
-.pd-portal-spec { display: flex; flex-direction: column; gap: 4px; padding: 0 20px; border-left: 2px solid var(--accent, #e8a730); }
-.pd-portal-spec__label { font-size: 11px; font-weight: 800; color: var(--pd-muted); text-transform: uppercase; letter-spacing: 0.5px; }
-.pd-portal-spec__value { font-size: 15px; font-weight: 600; color: var(--pd-heading); }
-
-@media (max-width: 900px) {
-  .pd-portal-overview__inner { grid-template-columns: 1fr; gap: 28px; }
-  .pd-portal-overview__head { position: static; }
-  .pd-portal-feats__grid { grid-template-columns: 1fr; }
-  .pd-portal-hero { height: 360px; }
-}
-
-@media (max-width: 640px) {
-  .pd-portal-hero { height: 300px; }
-  .pd-portal-hero__inner { padding: 0 var(--pd-gutter) 24px; gap: 6px; }
-  .pd-portal-hero__title { font-size: clamp(20px, 7.5vw, 28px); }
-  .pd-portal-hero__eyebrow { font-size: 10px; }
-  .pd-portal-hero__sub { font-size: 13px; }
-  .pd-portal-hero__ctas { gap: 8px; margin-top: 10px; }
-  .pd-portal-hero__btn { padding: 9px 18px; font-size: 12px; }
-  .pd-portal-overview__inner,
-  .pd-portal-feats__inner,
-  .pd-portal-specs__inner { padding-top: 40px; padding-bottom: 40px; }
-  .pd-portal-block { padding-left: 14px; }
-  .pd-portal-block__heading { font-size: 13.5px; }
-  .pd-portal-block__p,
-  .pd-portal-block__item { font-size: 13px; }
-  .pd-portal-feat { padding: 14px 16px; }
-  .pd-portal-feat__text { font-size: 13px; }
-  .pd-portal-specs__grid { grid-template-columns: 1fr; gap: 18px; }
+  .pd-fx-hero__inner { padding-top: 80px; }
 }
